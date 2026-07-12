@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>🌸 Research Survey</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         /* ===== GRADIENT BACKGROUND ===== */
         * {
@@ -25,7 +27,7 @@
         }
 
         .survey-container {
-            max-width: 920px;
+            max-width: 960px;
             width: 100%;
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
@@ -43,31 +45,31 @@
 
         .header-icon {
             font-size: 34px;
-            color: #e8a0b4;
+            color: #d4708a;
             margin-bottom: 6px;
         }
 
         h1 {
             font-size: clamp(22px, 4vw, 30px);
             font-weight: 600;
-            color: #4a3a3a;
+            color: #3d2a2a;
             margin-bottom: 6px;
         }
 
         h1 i {
-            color: #e8a0b4;
+            color: #d4708a;
             margin-right: 8px;
         }
 
         .subtitle {
-            color: #7a6a6a;
+            color: #6a5555;
             font-size: clamp(14px, 1.5vw, 16px);
             line-height: 1.6;
             margin: 6px 0 14px 0;
         }
 
         .subtitle i {
-            color: #e8a0b4;
+            color: #d4708a;
             margin-right: 6px;
         }
 
@@ -79,9 +81,9 @@
             flex-wrap: wrap;
             gap: 8px 18px;
             font-size: clamp(12px, 1.2vw, 14px);
-            color: #c28595;
+            color: #b06a7a;
             margin: 12px 0 5px 0;
-            border: 1px solid rgba(232, 160, 180, 0.3);
+            border: 1px solid rgba(212, 112, 138, 0.3);
         }
 
         .likert-scale span {
@@ -91,7 +93,7 @@
         }
 
         .likert-scale span strong {
-            color: #d4849a;
+            color: #c06078;
         }
 
         .section {
@@ -107,12 +109,12 @@
         .section h2 {
             font-size: clamp(18px, 2.5vw, 22px);
             font-weight: 500;
-            color: #4a3a3a;
+            color: #3d2a2a;
             margin-bottom: 4px;
         }
 
         .section h2 i {
-            color: #e8a0b4;
+            color: #d4708a;
             margin-right: 10px;
         }
 
@@ -123,15 +125,20 @@
         .form-group label {
             display: block;
             font-weight: 500;
-            color: #4a3a3a;
+            color: #3d2a2a;
             font-size: clamp(14px, 1.3vw, 15px);
             margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #d4708a;
+            font-weight: 600;
         }
 
         .form-group input[type="text"] {
             width: 100%;
             padding: 12px 16px;
-            border: 1px solid #f0d6d6;
+            border: 1px solid #e8c4c4;
             border-radius: 14px;
             font-size: clamp(14px, 1.2vw, 15px);
             background: rgba(252, 248, 248, 0.7);
@@ -140,8 +147,8 @@
 
         .form-group input[type="text"]:focus {
             outline: none;
-            border-color: #e8a0b4;
-            box-shadow: 0 0 0 4px rgba(232, 160, 180, 0.15);
+            border-color: #d4708a;
+            box-shadow: 0 0 0 4px rgba(212, 112, 138, 0.15);
             background: #ffffff;
         }
 
@@ -161,15 +168,16 @@
             align-items: center;
             gap: 12px;
             cursor: pointer;
-            padding: 6px 12px;
+            padding: 8px 14px;
             border-radius: 12px;
             transition: all 0.2s;
-            color: #4a3a3a;
+            color: #3d2a2a;
+            background: rgba(253, 246, 243, 0.3);
         }
 
         .radio-group label:hover,
         .checkbox-group label:hover {
-            background: rgba(253, 246, 243, 0.6);
+            background: rgba(212, 112, 138, 0.1);
         }
 
         .radio-group input[type="radio"],
@@ -177,7 +185,7 @@
             width: 18px;
             height: 18px;
             min-width: 18px;
-            accent-color: #e8a0b4;
+            accent-color: #d4708a;
             cursor: pointer;
         }
 
@@ -205,7 +213,7 @@
             padding: 10px 6px;
             text-align: center;
             font-weight: 500;
-            color: #4a3a3a;
+            color: #3d2a2a;
             border: 1px solid rgba(245, 228, 228, 0.6);
         }
 
@@ -219,7 +227,7 @@
         .likert-table td:first-child {
             font-weight: 500;
             width: 45px;
-            color: #4a3a3a;
+            color: #3d2a2a;
         }
 
         .likert-table td:nth-child(2) {
@@ -231,7 +239,7 @@
         .likert-table input[type="radio"] {
             width: 17px;
             height: 17px;
-            accent-color: #e8a0b4;
+            accent-color: #d4708a;
             cursor: pointer;
         }
 
@@ -245,7 +253,7 @@
         }
 
         .submit-btn {
-            background: linear-gradient(135deg, #e8a0b4, #d4849a);
+            background: linear-gradient(135deg, #d4708a, #c06078);
             color: white;
             border: none;
             padding: clamp(14px, 2vw, 18px) clamp(30px, 4vw, 50px);
@@ -256,12 +264,12 @@
             transition: all 0.3s;
             width: 100%;
             max-width: 400px;
-            box-shadow: 0 4px 20px rgba(232, 160, 180, 0.3);
+            box-shadow: 0 4px 20px rgba(212, 112, 138, 0.3);
         }
 
         .submit-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(232, 160, 180, 0.4);
+            box-shadow: 0 8px 30px rgba(212, 112, 138, 0.4);
         }
 
         .submit-btn:disabled {
@@ -274,10 +282,9 @@
             margin-right: 8px;
         }
 
-        /* ===== THANK YOU - FIXED ===== */
         .thank-you {
             background: linear-gradient(135deg, #fdf6f3, #fce4ec);
-            color: #4a3a3a;
+            color: #3d2a2a;
             padding: 45px 30px;
             border-radius: 18px;
             text-align: center;
@@ -289,7 +296,7 @@
 
         .thank-you i {
             font-size: 52px;
-            color: #e8a0b4;
+            color: #d4708a;
             display: block;
             margin-bottom: 12px;
         }
@@ -297,12 +304,12 @@
         .thank-you h2 {
             font-size: 26px;
             margin-bottom: 8px;
-            color: #4a3a3a;
+            color: #3d2a2a;
         }
 
         .thank-you p {
             font-size: 16px;
-            color: #7a6a6a;
+            color: #6a5555;
             max-width: 500px;
             margin: 0 auto;
             line-height: 1.6;
@@ -313,14 +320,14 @@
             padding-top: 18px;
             border-top: 1px solid rgba(245, 228, 228, 0.6);
             font-size: 14px;
-            color: #a08a8a;
+            color: #8a7070;
         }
 
         .thank-you .privacy-note i {
             font-size: 18px;
             display: inline;
             margin: 0 5px;
-            color: #e8a0b4;
+            color: #d4708a;
         }
 
         .survey-footer {
@@ -329,16 +336,33 @@
             border-top: 1px solid rgba(245, 228, 228, 0.6);
             text-align: center;
             font-size: 13px;
-            color: #b09a9a;
+            color: #8a7070;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .survey-footer .footer-icons {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 10px 20px;
         }
 
-        .survey-footer i {
+        .survey-footer .footer-icons i {
             margin-right: 5px;
-            color: #e8a0b4;
+            color: #d4708a;
+        }
+
+        .survey-footer .footer-credit {
+            font-size: 13px;
+            color: #b09090;
+            margin-top: 4px;
+        }
+
+        .survey-footer .footer-credit i {
+            color: #d4708a;
+            margin: 0 4px;
         }
 
         .choice-grid {
@@ -349,24 +373,23 @@
         }
 
         .choice-card {
-            background: rgba(253, 246, 243, 0.6);
+            background: #f5e4e8;
             border-radius: 18px;
             padding: 28px 22px;
             text-align: center;
-            border: 2px solid transparent;
+            border: 2px solid #e8c8d0;
             transition: all 0.3s ease;
             cursor: pointer;
             text-decoration: none;
             color: inherit;
             display: block;
-            backdrop-filter: blur(5px);
         }
 
         .choice-card:hover {
-            border-color: #e8a0b4;
+            border-color: #d4708a;
             transform: translateY(-4px);
-            box-shadow: 0 8px 35px rgba(232, 160, 180, 0.2);
-            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 35px rgba(212, 112, 138, 0.2);
+            background: #fce8ee;
         }
 
         .choice-card .card-icon {
@@ -375,27 +398,27 @@
         }
 
         .choice-card .card-icon.rose {
-            color: #e8a0b4;
+            color: #d4708a;
         }
         .choice-card .card-icon.peach {
-            color: #f0b8a0;
+            color: #e8987a;
         }
         .choice-card .card-icon.mint {
-            color: #a8c9b8;
+            color: #7ab8a0;
         }
         .choice-card .card-icon.lavender {
-            color: #c9b8d4;
+            color: #b8a0c8;
         }
 
         .choice-card h3 {
             font-size: 20px;
             font-weight: 600;
-            color: #4a3a3a;
+            color: #3d2a2a;
             margin-bottom: 6px;
         }
 
         .choice-card p {
-            color: #7a6a6a;
+            color: #6a5555;
             font-size: 14px;
             line-height: 1.5;
         }
@@ -410,16 +433,16 @@
         }
 
         .badge.rose {
-            background: rgba(253, 240, 238, 0.7);
-            color: #d4849a;
+            background: #f5d8e0;
+            color: #b06078;
         }
         .badge.peach {
-            background: rgba(253, 240, 234, 0.7);
-            color: #d48a6a;
+            background: #f5e0d8;
+            color: #c0705a;
         }
         .badge.mint {
-            background: rgba(234, 245, 240, 0.7);
-            color: #6a9a8a;
+            background: #d8eee8;
+            color: #5a8a7a;
         }
 
         .hidden {
@@ -428,7 +451,7 @@
 
         .back-btn {
             display: inline-block;
-            color: #d4849a;
+            color: #c06078;
             text-decoration: none;
             font-weight: 500;
             margin-bottom: 14px;
@@ -464,14 +487,14 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #e8a0b4, #d4849a);
+            background: linear-gradient(90deg, #d4708a, #c06078);
             border-radius: 10px;
             transition: width 0.5s ease;
         }
 
         #progressText {
             font-size: 13px;
-            color: #7a6a6a;
+            color: #6a5555;
             font-weight: 500;
             white-space: nowrap;
         }
@@ -494,12 +517,12 @@
         .stat-box .num {
             font-size: 30px;
             font-weight: 700;
-            color: #d4849a;
+            color: #c06078;
         }
 
         .stat-box .label {
             font-size: 13px;
-            color: #7a6a6a;
+            color: #6a5555;
             margin-top: 4px;
         }
 
@@ -508,18 +531,18 @@
             padding: 14px 18px;
             border-radius: 14px;
             margin-bottom: 10px;
-            border-left: 3px solid #e8a0b4;
+            border-left: 3px solid #d4708a;
         }
 
         .response-item .meta {
             font-size: 13px;
-            color: #7a6a6a;
+            color: #6a5555;
             margin-bottom: 4px;
         }
 
         .response-item .data {
             font-size: 14px;
-            color: #4a3a3a;
+            color: #3d2a2a;
         }
 
         .response-item .data .tag {
@@ -532,16 +555,16 @@
         }
 
         .tag-student {
-            background: rgba(234, 245, 240, 0.7);
-            color: #6a9a8a;
+            background: #d8eee8;
+            color: #5a8a7a;
         }
         .tag-employee {
-            background: rgba(253, 240, 238, 0.7);
-            color: #d4849a;
+            background: #f5d8e0;
+            color: #b06078;
         }
         .tag-org {
-            background: rgba(253, 240, 234, 0.7);
-            color: #d48a6a;
+            background: #f5e0d8;
+            color: #c0705a;
         }
 
         .dashboard-actions {
@@ -562,28 +585,28 @@
         }
 
         .btn-export {
-            background: linear-gradient(135deg, #e8a0b4, #d4849a);
+            background: linear-gradient(135deg, #d4708a, #c06078);
             color: white;
         }
         .btn-export:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(232, 160, 180, 0.3);
+            box-shadow: 0 4px 15px rgba(212, 112, 138, 0.3);
         }
 
         .btn-clear {
-            background: rgba(240, 214, 214, 0.6);
-            color: #7a5a5a;
+            background: #f0d8d8;
+            color: #6a4a4a;
         }
         .btn-clear:hover {
-            background: rgba(232, 196, 196, 0.8);
+            background: #e8c8c8;
         }
 
         .btn-back {
-            background: rgba(240, 234, 234, 0.6);
-            color: #4a3a3a;
+            background: #f0e8e8;
+            color: #3d2a2a;
         }
         .btn-back:hover {
-            background: rgba(228, 216, 216, 0.8);
+            background: #e4d8d8;
         }
 
         .password-box {
@@ -598,7 +621,7 @@
         .password-box input {
             width: 100%;
             padding: 12px 16px;
-            border: 1px solid #f0d6d6;
+            border: 1px solid #e8c4c4;
             border-radius: 14px;
             font-size: 16px;
             margin: 12px 0;
@@ -607,12 +630,12 @@
 
         .password-box input:focus {
             outline: none;
-            border-color: #e8a0b4;
-            box-shadow: 0 0 0 4px rgba(232, 160, 180, 0.15);
+            border-color: #d4708a;
+            box-shadow: 0 0 0 4px rgba(212, 112, 138, 0.15);
         }
 
         .password-box button {
-            background: linear-gradient(135deg, #e8a0b4, #d4849a);
+            background: linear-gradient(135deg, #d4708a, #c06078);
             color: white;
             border: none;
             padding: 12px 40px;
@@ -625,19 +648,137 @@
 
         .password-box button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(232, 160, 180, 0.3);
+            box-shadow: 0 4px 15px rgba(212, 112, 138, 0.3);
         }
 
         .password-error {
-            color: #d4849a;
+            color: #c06078;
             font-size: 14px;
             margin-top: 8px;
         }
 
-        .password-hint {
-            color: #b09a9a;
-            font-size: 13px;
-            margin-top: 10px;
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 28px;
+            border: 2px solid #e8c8d0;
+            border-radius: 50px;
+            background: transparent;
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #6a5555;
+        }
+
+        .tab-btn:hover {
+            border-color: #d4708a;
+            background: rgba(212, 112, 138, 0.05);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #d4708a, #c06078);
+            color: white;
+            border-color: #d4708a;
+            box-shadow: 0 4px 15px rgba(212, 112, 138, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: softFade 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes softFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 10px 0 15px 0;
+        }
+
+        .tab-stat-box {
+            background: rgba(253, 246, 243, 0.5);
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .tab-stat-box .num {
+            font-size: 24px;
+            font-weight: 700;
+            color: #c06078;
+        }
+
+        .tab-stat-box .label {
+            font-size: 12px;
+            color: #6a5555;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 15px rgba(212, 112, 138, 0.08);
+        }
+
+        .chart-container h3 {
+            color: #3d2a2a;
+            font-size: 16px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-box {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 2px 15px rgba(212, 112, 138, 0.08);
+        }
+
+        .chart-box h4 {
+            color: #3d2a2a;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .chart-box canvas {
+            max-height: 200px;
+            max-width: 100%;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8a7070;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #d4708a;
+            margin-bottom: 12px;
+            display: block;
         }
 
         @media (max-width: 768px) {
@@ -651,6 +792,9 @@
             .thank-you { padding: 28px 18px; }
             .thank-you h2 { font-size: 20px; }
             .dashboard-grid { grid-template-columns: 1fr 1fr; }
+            .chart-grid { grid-template-columns: 1fr; }
+            .tabs { justify-content: center; }
+            .tab-btn { padding: 8px 18px; font-size: 13px; }
         }
 
         @media (max-width: 480px) {
@@ -664,6 +808,7 @@
             .choice-card .card-icon { font-size: 28px; }
             .choice-card h3 { font-size: 17px; }
             .dashboard-grid { grid-template-columns: 1fr; }
+            .tab-stats { grid-template-columns: 1fr 1fr; }
         }
     </style>
 </head>
@@ -676,7 +821,8 @@
             <h1><i class="fas fa-clipboard-list"></i> Research Survey</h1>
             <p class="subtitle">
                 <i class="fas fa-seedling"></i>
-                <strong>IT's Impact on People &amp; Businesses</strong><br />
+                <strong>THE IMPACT OF INFORMATION TECHNOLOGY ON INDIVIDUALS AND ORGANIZATIONS</strong><br />
+                
                 Please pick the survey that fits you best.
             </p>
 
@@ -684,29 +830,33 @@
                 <div class="choice-card" onclick="showIndividualChoice()">
                     <div class="card-icon rose"><i class="fas fa-user-astronaut"></i></div>
                     <h3>For Individuals</h3>
-                    <p>Students or Employees. Share your tech journey.</p>
+                    <p>Students or Employees</p>
                     <span class="badge rose">🌸 Students &amp; Employees</span>
                 </div>
 
                 <div class="choice-card" onclick="showOrganizationSurvey()">
                     <div class="card-icon peach"><i class="fas fa-building-columns"></i></div>
                     <h3>For Organizations</h3>
-                    <p>Companies, Schools, or Government Offices.</p>
+                    <p>e.g., Companies, your Business</p>
                     <span class="badge peach">🏛️ Organizations</span>
                 </div>
 
                 <div class="choice-card" onclick="showDashboard()">
                     <div class="card-icon lavender"><i class="fas fa-chart-pie"></i></div>
                     <h3>📊 Admin Dashboard</h3>
-                    <p>View all responses &amp; analytics.</p>
+                    <p>View all responses &amp; analytics</p>
                     <span class="badge rose">🔐 Admin</span>
                 </div>
             </div>
 
             <div class="survey-footer">
-                <span><i class="fas fa-lock"></i> Secure &amp; private</span>
-                <span><i class="fas fa-clock"></i> Takes ~5–10 min</span>
-                <span><i class="fas fa-heart" style="color:#e8a0b4;"></i> Your voice matters</span>
+                <div class="footer-icons">
+                    <span><i class="fas fa-lock"></i> Research Purposes Only</span>
+                    <span><i class="fas fa-clock"></i> Takes ~5–10 min</span>
+                    <span><i class="fas fa-heart" style="color:#d4708a;"></i> Your voice matters</span>
+                </div>
+                <div class="footer-credit">
+                  </div>
             </div>
         </div>
 
@@ -740,7 +890,7 @@
         <div id="studentSurveyPage" class="hidden">
             <a class="back-btn" onclick="showIndividualChoice()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <h1><i class="fas fa-graduation-cap" style="color:#e8a0b4;"></i> Student Survey</h1>
+            <h1><i class="fas fa-graduation-cap" style="color:#d4708a;"></i> Student Survey</h1>
 
             <div class="likert-scale">
                 <span><strong>5</strong> Strongly Agree</span>
@@ -755,11 +905,11 @@
                 <div class="section">
                     <h2><i class="fas fa-id-card"></i> About You</h2>
                     <div class="form-group">
-                        <label>Name <span style="color:#b09a9a;font-weight:400;">(optional)</span></label>
+                        <label>Name <span style="color:#b09090;font-weight:400;">(optional)</span></label>
                         <input type="text" name="s_name" placeholder="Your name (optional)" />
                     </div>
                     <div class="form-group">
-                        <label>Age</label>
+                        <label>Age <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_age" value="15-20" required /> 15 – 20</label>
                             <label><input type="radio" name="s_age" value="21-25" /> 21 – 25</label>
@@ -767,11 +917,11 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Gender</label>
+                        <label>Gender <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_gender" value="Female" required /> Female</label>
                             <label><input type="radio" name="s_gender" value="Male" /> Male</label>
-                            <label><input type="radio" name="s_gender" value="BTO+" /> I ♥ BTO+</label>
+                            <label><input type="radio" name="s_gender" value="LGBTQ+" /> LGBTQ+</label>
                             <label><input type="radio" name="s_gender" value="Prefer not to say" /> Prefer not to say</label>
                         </div>
                     </div>
@@ -782,7 +932,7 @@
                     <h2><i class="fas fa-laptop"></i> Tech Habits</h2>
 
                     <div class="form-group">
-                        <label>1. Which devices do you own &amp; use daily? <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
+                        <label>1. Which devices do you own &amp; use daily? <span style="color:#b09090;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
                             <label><input type="checkbox" name="s_devices" value="Smartphone" /> Smartphone</label>
                             <label><input type="checkbox" name="s_devices" value="Smart Watch" /> Smart Watch</label>
@@ -792,7 +942,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>2. Daily IT usage for school?</label>
+                        <label>2. Daily IT usage for school? <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_hours" value="Less than 3" required /> Under 3 hours</label>
                             <label><input type="radio" name="s_hours" value="3 to 6" /> 3 – 6 hours</label>
@@ -802,7 +952,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>3. Who covers your internet?</label>
+                        <label>3. Who covers your internet? <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_internet_payer" value="Parents/Family" required /> Parents / Family</label>
                             <label><input type="radio" name="s_internet_payer" value="Personally funded" /> Myself</label>
@@ -811,7 +961,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Year Level</label>
+                        <label>Year Level <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_year_level" value="Junior High School" required /> Junior High School</label>
                             <label><input type="radio" name="s_year_level" value="Senior High School" /> Senior High School</label>
@@ -820,7 +970,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Learning Setup</label>
+                        <label>Learning Setup <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_setup" value="Pure Online" required /> Pure Online</label>
                             <label><input type="radio" name="s_setup" value="Face-to-Face" /> Face-to-Face</label>
@@ -831,71 +981,71 @@
 
                 <!-- Table I -->
                 <div class="section">
-                    <h3 style="font-size:18px;color:#4a3a3a;">📋 Table I. Tech Impact on Students</h3>
-                    <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate each statement honestly:</p>
+                    <h3 style="font-size:18px;color:#3d2a2a;">📋 Table I. Tech Impact on Students</h3>
+                    <p style="color:#6a5555;font-size:14px;margin-bottom:10px;">Rate each statement honestly: <span class="required">*</span></p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
                                 <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
                                     <tr><td>1</td><td>Using computers and the internet helps me finish my school assignments much faster.</td>
-                                        <td><input type="radio" name="s_q1" value="5" /></td>
+                                        <td><input type="radio" name="s_q1" value="5" required /></td>
                                         <td><input type="radio" name="s_q1" value="4" /></td>
                                         <td><input type="radio" name="s_q1" value="3" /></td>
                                         <td><input type="radio" name="s_q1" value="2" /></td>
                                         <td><input type="radio" name="s_q1" value="1" /></td>
                                     </tr>
                                     <tr><td>2</td><td>Online learning tools and educational websites make it easier for me to understand my lessons.</td>
-                                        <td><input type="radio" name="s_q2" value="5" /></td>
+                                        <td><input type="radio" name="s_q2" value="5" required /></td>
                                         <td><input type="radio" name="s_q2" value="4" /></td>
                                         <td><input type="radio" name="s_q2" value="3" /></td>
                                         <td><input type="radio" name="s_q2" value="2" /></td>
                                         <td><input type="radio" name="s_q2" value="1" /></td>
                                     </tr>
                                     <tr><td>3</td><td>I feel stressed or overwhelmed because of the constant notifications and online school tasks.</td>
-                                        <td><input type="radio" name="s_q3" value="5" /></td>
+                                        <td><input type="radio" name="s_q3" value="5" required /></td>
                                         <td><input type="radio" name="s_q3" value="4" /></td>
                                         <td><input type="radio" name="s_q3" value="3" /></td>
                                         <td><input type="radio" name="s_q3" value="2" /></td>
                                         <td><input type="radio" name="s_q3" value="1" /></td>
                                     </tr>
                                     <tr><td>4</td><td>I find it difficult to focus on studying because digital apps and social media distract me easily.</td>
-                                        <td><input type="radio" name="s_q4" value="5" /></td>
+                                        <td><input type="radio" name="s_q4" value="5" required /></td>
                                         <td><input type="radio" name="s_q4" value="4" /></td>
                                         <td><input type="radio" name="s_q4" value="3" /></td>
                                         <td><input type="radio" name="s_q4" value="2" /></td>
                                         <td><input type="radio" name="s_q4" value="1" /></td>
                                     </tr>
                                     <tr><td>5</td><td>I struggle to afford the internet load or data packages needed for my online requirements.</td>
-                                        <td><input type="radio" name="s_q5" value="5" /></td>
+                                        <td><input type="radio" name="s_q5" value="5" required /></td>
                                         <td><input type="radio" name="s_q5" value="4" /></td>
                                         <td><input type="radio" name="s_q5" value="3" /></td>
                                         <td><input type="radio" name="s_q5" value="2" /></td>
                                         <td><input type="radio" name="s_q5" value="1" /></td>
                                     </tr>
                                     <tr><td>6</td><td>Slow internet connections or power outages frequently disrupt my online classes.</td>
-                                        <td><input type="radio" name="s_q6" value="5" /></td>
+                                        <td><input type="radio" name="s_q6" value="5" required /></td>
                                         <td><input type="radio" name="s_q6" value="4" /></td>
                                         <td><input type="radio" name="s_q6" value="3" /></td>
                                         <td><input type="radio" name="s_q6" value="2" /></td>
                                         <td><input type="radio" name="s_q6" value="1" /></td>
                                     </tr>
                                     <tr><td>7</td><td>Spending too much time on my gadgets cuts into my sleep schedule and resting hours.</td>
-                                        <td><input type="radio" name="s_q7" value="5" /></td>
+                                        <td><input type="radio" name="s_q7" value="5" required /></td>
                                         <td><input type="radio" name="s_q7" value="4" /></td>
                                         <td><input type="radio" name="s_q7" value="3" /></td>
                                         <td><input type="radio" name="s_q7" value="2" /></td>
                                         <td><input type="radio" name="s_q7" value="1" /></td>
                                     </tr>
                                     <tr><td>8</td><td>I feel anxious or uncomfortable when I do not have access to my phone or the internet.</td>
-                                        <td><input type="radio" name="s_q8" value="5" /></td>
+                                        <td><input type="radio" name="s_q8" value="5" required /></td>
                                         <td><input type="radio" name="s_q8" value="4" /></td>
                                         <td><input type="radio" name="s_q8" value="3" /></td>
                                         <td><input type="radio" name="s_q8" value="2" /></td>
                                         <td><input type="radio" name="s_q8" value="1" /></td>
                                     </tr>
                                     <tr><td>9</td><td>Technology has improved my personal lifestyle, making shopping, banking, and entertainment much better.</td>
-                                        <td><input type="radio" name="s_q9" value="5" /></td>
+                                        <td><input type="radio" name="s_q9" value="5" required /></td>
                                         <td><input type="radio" name="s_q9" value="4" /></td>
                                         <td><input type="radio" name="s_q9" value="3" /></td>
                                         <td><input type="radio" name="s_q9" value="2" /></td>
@@ -912,7 +1062,6 @@
                 </div>
             </form>
 
-            <!-- THANK YOU - OUTSIDE FORM -->
             <div class="thank-you" id="studentThankYou">
                 <i class="fas fa-check-circle"></i>
                 <h2>Thank You! 🌸</h2>
@@ -930,7 +1079,7 @@
         <div id="employeeSurveyPage" class="hidden">
             <a class="back-btn" onclick="showIndividualChoice()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <h1><i class="fas fa-briefcase" style="color:#e8a0b4;"></i> Employee Survey</h1>
+            <h1><i class="fas fa-briefcase" style="color:#d4708a;"></i> Employee Survey</h1>
 
             <div class="likert-scale">
                 <span><strong>5</strong> Strongly Agree</span>
@@ -945,11 +1094,11 @@
                 <div class="section">
                     <h2><i class="fas fa-id-card"></i> About You</h2>
                     <div class="form-group">
-                        <label>Name <span style="color:#b09a9a;font-weight:400;">(optional)</span></label>
+                        <label>Name <span style="color:#b09090;font-weight:400;">(optional)</span></label>
                         <input type="text" name="e_name" placeholder="Your name (optional)" />
                     </div>
                     <div class="form-group">
-                        <label>Age</label>
+                        <label>Age <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="e_age" value="15-20" required /> 15 – 20</label>
                             <label><input type="radio" name="e_age" value="21-25" /> 21 – 25</label>
@@ -957,11 +1106,11 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Gender</label>
+                        <label>Gender <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="e_gender" value="Female" required /> Female</label>
                             <label><input type="radio" name="e_gender" value="Male" /> Male</label>
-                            <label><input type="radio" name="e_gender" value="BTO+" /> I ♥ BTO+</label>
+                            <label><input type="radio" name="e_gender" value="LGBTQ+" /> LGBTQ+</label>
                             <label><input type="radio" name="e_gender" value="Prefer not to say" /> Prefer not to say</label>
                         </div>
                     </div>
@@ -972,7 +1121,7 @@
                     <h2><i class="fas fa-laptop"></i> Tech Habits</h2>
 
                     <div class="form-group">
-                        <label>1. Which devices do you own &amp; use daily? <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
+                        <label>1. Which devices do you own &amp; use daily? <span style="color:#b09090;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
                             <label><input type="checkbox" name="e_devices" value="Smartphone" /> Smartphone</label>
                             <label><input type="checkbox" name="e_devices" value="Smart Watch" /> Smart Watch</label>
@@ -982,7 +1131,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>2. Daily IT usage for work?</label>
+                        <label>2. Daily IT usage for work? <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="e_hours" value="Less than 3" required /> Under 3 hours</label>
                             <label><input type="radio" name="e_hours" value="3 to 6" /> 3 – 6 hours</label>
@@ -992,7 +1141,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>3. Who covers your internet?</label>
+                        <label>3. Who covers your internet? <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="e_internet_payer" value="Parents/Family" required /> Parents / Family</label>
                             <label><input type="radio" name="e_internet_payer" value="Personally funded" /> Myself</label>
@@ -1001,12 +1150,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Job Title</label>
+                        <label>Job Title <span style="color:#b09090;font-weight:400;">(optional)</span></label>
                         <input type="text" name="e_job_title" placeholder="Your job title" />
                     </div>
 
                     <div class="form-group">
-                        <label>Industry <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
+                        <label>Industry <span style="color:#b09090;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
                             <label><input type="checkbox" name="e_industry" value="Education" /> Education</label>
                             <label><input type="checkbox" name="e_industry" value="BPO" /> BPO / Call Center</label>
@@ -1020,7 +1169,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Daily screen time</label>
+                        <label>Daily screen time <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="e_screen_hours" value="1-4" required /> 1 – 4 hours</label>
                             <label><input type="radio" name="e_screen_hours" value="5-8" /> 5 – 8 hours</label>
@@ -1031,64 +1180,64 @@
 
                 <!-- Table II -->
                 <div class="section">
-                    <h3 style="font-size:18px;color:#4a3a3a;">📋 Table II. Tech Impact on Employees</h3>
-                    <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate each statement honestly:</p>
+                    <h3 style="font-size:18px;color:#3d2a2a;">📋 Table II. Tech Impact on Employees</h3>
+                    <p style="color:#6a5555;font-size:14px;margin-bottom:10px;">Rate each statement honestly: <span class="required">*</span></p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
                                 <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
                                     <tr><td>1</td><td>Digital tools help me complete my daily jobs more efficiently.</td>
-                                        <td><input type="radio" name="e_q1" value="5" /></td>
+                                        <td><input type="radio" name="e_q1" value="5" required /></td>
                                         <td><input type="radio" name="e_q1" value="4" /></td>
                                         <td><input type="radio" name="e_q1" value="3" /></td>
                                         <td><input type="radio" name="e_q1" value="2" /></td>
                                         <td><input type="radio" name="e_q1" value="1" /></td>
                                     </tr>
                                     <tr><td>2</td><td>IT allows me to communicate and collaborate easily with co-workers.</td>
-                                        <td><input type="radio" name="e_q2" value="5" /></td>
+                                        <td><input type="radio" name="e_q2" value="5" required /></td>
                                         <td><input type="radio" name="e_q2" value="4" /></td>
                                         <td><input type="radio" name="e_q2" value="3" /></td>
                                         <td><input type="radio" name="e_q2" value="2" /></td>
                                         <td><input type="radio" name="e_q2" value="1" /></td>
                                     </tr>
                                     <tr><td>3</td><td>I worry that AI might replace my job in the future.</td>
-                                        <td><input type="radio" name="e_q3" value="5" /></td>
+                                        <td><input type="radio" name="e_q3" value="5" required /></td>
                                         <td><input type="radio" name="e_q3" value="4" /></td>
                                         <td><input type="radio" name="e_q3" value="3" /></td>
                                         <td><input type="radio" name="e_q3" value="2" /></td>
                                         <td><input type="radio" name="e_q3" value="1" /></td>
                                     </tr>
                                     <tr><td>4</td><td>I feel stress from after-hours work messages.</td>
-                                        <td><input type="radio" name="e_q4" value="5" /></td>
+                                        <td><input type="radio" name="e_q4" value="5" required /></td>
                                         <td><input type="radio" name="e_q4" value="4" /></td>
                                         <td><input type="radio" name="e_q4" value="3" /></td>
                                         <td><input type="radio" name="e_q4" value="2" /></td>
                                         <td><input type="radio" name="e_q4" value="1" /></td>
                                     </tr>
                                     <tr><td>5</td><td>I experience eye strain or back pain from screen time.</td>
-                                        <td><input type="radio" name="e_q5" value="5" /></td>
+                                        <td><input type="radio" name="e_q5" value="5" required /></td>
                                         <td><input type="radio" name="e_q5" value="4" /></td>
                                         <td><input type="radio" name="e_q5" value="3" /></td>
                                         <td><input type="radio" name="e_q5" value="2" /></td>
                                         <td><input type="radio" name="e_q5" value="1" /></td>
                                     </tr>
                                     <tr><td>6</td><td>Screen time cuts into my sleep schedule.</td>
-                                        <td><input type="radio" name="e_q6" value="5" /></td>
+                                        <td><input type="radio" name="e_q6" value="5" required /></td>
                                         <td><input type="radio" name="e_q6" value="4" /></td>
                                         <td><input type="radio" name="e_q6" value="3" /></td>
                                         <td><input type="radio" name="e_q6" value="2" /></td>
                                         <td><input type="radio" name="e_q6" value="1" /></td>
                                     </tr>
                                     <tr><td>7</td><td>I feel anxious without my phone or internet.</td>
-                                        <td><input type="radio" name="e_q7" value="5" /></td>
+                                        <td><input type="radio" name="e_q7" value="5" required /></td>
                                         <td><input type="radio" name="e_q7" value="4" /></td>
                                         <td><input type="radio" name="e_q7" value="3" /></td>
                                         <td><input type="radio" name="e_q7" value="2" /></td>
                                         <td><input type="radio" name="e_q7" value="1" /></td>
                                     </tr>
                                     <tr><td>8</td><td>Tech has improved my lifestyle (shopping, banking, etc.).</td>
-                                        <td><input type="radio" name="e_q8" value="5" /></td>
+                                        <td><input type="radio" name="e_q8" value="5" required /></td>
                                         <td><input type="radio" name="e_q8" value="4" /></td>
                                         <td><input type="radio" name="e_q8" value="3" /></td>
                                         <td><input type="radio" name="e_q8" value="2" /></td>
@@ -1105,7 +1254,6 @@
                 </div>
             </form>
 
-            <!-- THANK YOU - OUTSIDE FORM -->
             <div class="thank-you" id="employeeThankYou">
                 <i class="fas fa-check-circle"></i>
                 <h2>Thank You! 🌸</h2>
@@ -1123,7 +1271,7 @@
         <div id="organizationSurveyPage" class="hidden">
             <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <h1><i class="fas fa-building-columns" style="color:#e8a0b4;"></i> Organization Survey</h1>
+            <h1><i class="fas fa-building-columns" style="color:#d4708a;"></i> Organization Survey</h1>
 
             <div class="likert-scale">
                 <span><strong>5</strong> Strongly Agree</span>
@@ -1138,12 +1286,12 @@
                     <h2><i class="fas fa-id-card"></i> Organization Profile</h2>
 
                     <div class="form-group">
-                        <label>Organization Name <span style="color:#b09a9a;font-weight:400;">(optional)</span></label>
+                        <label>Organization Name <span style="color:#b09090;font-weight:400;">(optional)</span></label>
                         <input type="text" name="o_name" placeholder="Organization name (optional)" />
                     </div>
 
                     <div class="form-group">
-                        <label>Type of Organization</label>
+                        <label>Type of Organization <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="o_type" value="Company" required /> Private Company</label>
                             <label><input type="radio" name="o_type" value="Government" /> Government Office</label>
@@ -1154,7 +1302,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Industry / Sector</label>
+                        <label>Industry / Sector <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="o_industry" value="Education" required /> Education</label>
                             <label><input type="radio" name="o_industry" value="BPO" /> BPO</label>
@@ -1168,7 +1316,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Number of Employees</label>
+                        <label>Number of Employees <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="o_employees" value="1-10" required /> 1 – 10</label>
                             <label><input type="radio" name="o_employees" value="11-50" /> 11 – 50</label>
@@ -1179,7 +1327,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Years in Operation</label>
+                        <label>Years in Operation <span class="required">*</span></label>
                         <div class="radio-group">
                             <label><input type="radio" name="o_years" value="Less than 1" required /> Under 1 year</label>
                             <label><input type="radio" name="o_years" value="1-5" /> 1 – 5 years</label>
@@ -1191,78 +1339,78 @@
 
                 <!-- Table: Organization Impact -->
                 <div class="section">
-                    <h3 style="font-size:18px;color:#4a3a3a;">📋 Technology Impact on Organizations</h3>
-                    <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate each statement honestly:</p>
+                    <h3 style="font-size:18px;color:#3d2a2a;">📋 Technology Impact on Organizations</h3>
+                    <p style="color:#6a5555;font-size:14px;margin-bottom:10px;">Rate each statement honestly: <span class="required">*</span></p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
                                 <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
                                     <tr><td>1</td><td>Technology has significantly improved our organization's operational efficiency.</td>
-                                        <td><input type="radio" name="o_q1" value="5" /></td>
+                                        <td><input type="radio" name="o_q1" value="5" required /></td>
                                         <td><input type="radio" name="o_q1" value="4" /></td>
                                         <td><input type="radio" name="o_q1" value="3" /></td>
                                         <td><input type="radio" name="o_q1" value="2" /></td>
                                         <td><input type="radio" name="o_q1" value="1" /></td>
                                     </tr>
                                     <tr><td>2</td><td>IT systems have helped us serve our customers/clients better.</td>
-                                        <td><input type="radio" name="o_q2" value="5" /></td>
+                                        <td><input type="radio" name="o_q2" value="5" required /></td>
                                         <td><input type="radio" name="o_q2" value="4" /></td>
                                         <td><input type="radio" name="o_q2" value="3" /></td>
                                         <td><input type="radio" name="o_q2" value="2" /></td>
                                         <td><input type="radio" name="o_q2" value="1" /></td>
                                     </tr>
                                     <tr><td>3</td><td>Our organization has successfully adapted to digital transformation.</td>
-                                        <td><input type="radio" name="o_q3" value="5" /></td>
+                                        <td><input type="radio" name="o_q3" value="5" required /></td>
                                         <td><input type="radio" name="o_q3" value="4" /></td>
                                         <td><input type="radio" name="o_q3" value="3" /></td>
                                         <td><input type="radio" name="o_q3" value="2" /></td>
                                         <td><input type="radio" name="o_q3" value="1" /></td>
                                     </tr>
                                     <tr><td>4</td><td>High costs of IT infrastructure and maintenance are a challenge for our organization.</td>
-                                        <td><input type="radio" name="o_q4" value="5" /></td>
+                                        <td><input type="radio" name="o_q4" value="5" required /></td>
                                         <td><input type="radio" name="o_q4" value="4" /></td>
                                         <td><input type="radio" name="o_q4" value="3" /></td>
                                         <td><input type="radio" name="o_q4" value="2" /></td>
                                         <td><input type="radio" name="o_q4" value="1" /></td>
                                     </tr>
                                     <tr><td>5</td><td>Finding employees with the right technology skills is difficult for us.</td>
-                                        <td><input type="radio" name="o_q5" value="5" /></td>
+                                        <td><input type="radio" name="o_q5" value="5" required /></td>
                                         <td><input type="radio" name="o_q5" value="4" /></td>
                                         <td><input type="radio" name="o_q5" value="3" /></td>
                                         <td><input type="radio" name="o_q5" value="2" /></td>
                                         <td><input type="radio" name="o_q5" value="1" /></td>
                                     </tr>
                                     <tr><td>6</td><td>Cybersecurity and data privacy are major concerns for our organization.</td>
-                                        <td><input type="radio" name="o_q6" value="5" /></td>
+                                        <td><input type="radio" name="o_q6" value="5" required /></td>
                                         <td><input type="radio" name="o_q6" value="4" /></td>
                                         <td><input type="radio" name="o_q6" value="3" /></td>
                                         <td><input type="radio" name="o_q6" value="2" /></td>
                                         <td><input type="radio" name="o_q6" value="1" /></td>
                                     </tr>
                                     <tr><td>7</td><td>Technology has helped us reduce paper usage and become more environmentally friendly.</td>
-                                        <td><input type="radio" name="o_q7" value="5" /></td>
+                                        <td><input type="radio" name="o_q7" value="5" required /></td>
                                         <td><input type="radio" name="o_q7" value="4" /></td>
                                         <td><input type="radio" name="o_q7" value="3" /></td>
                                         <td><input type="radio" name="o_q7" value="2" /></td>
                                         <td><input type="radio" name="o_q7" value="1" /></td>
                                     </tr>
                                     <tr><td>8</td><td>Internet downtime and technical issues cause significant losses for our organization.</td>
-                                        <td><input type="radio" name="o_q8" value="5" /></td>
+                                        <td><input type="radio" name="o_q8" value="5" required /></td>
                                         <td><input type="radio" name="o_q8" value="4" /></td>
                                         <td><input type="radio" name="o_q8" value="3" /></td>
                                         <td><input type="radio" name="o_q8" value="2" /></td>
                                         <td><input type="radio" name="o_q8" value="1" /></td>
                                     </tr>
                                     <tr><td>9</td><td>Our organization provides adequate training for employees to use new technologies.</td>
-                                        <td><input type="radio" name="o_q9" value="5" /></td>
+                                        <td><input type="radio" name="o_q9" value="5" required /></td>
                                         <td><input type="radio" name="o_q9" value="4" /></td>
                                         <td><input type="radio" name="o_q9" value="3" /></td>
                                         <td><input type="radio" name="o_q9" value="2" /></td>
                                         <td><input type="radio" name="o_q9" value="1" /></td>
                                     </tr>
                                     <tr><td>10</td><td>Technology has helped our organization expand and reach more customers.</td>
-                                        <td><input type="radio" name="o_q10" value="5" /></td>
+                                        <td><input type="radio" name="o_q10" value="5" required /></td>
                                         <td><input type="radio" name="o_q10" value="4" /></td>
                                         <td><input type="radio" name="o_q10" value="3" /></td>
                                         <td><input type="radio" name="o_q10" value="2" /></td>
@@ -1279,7 +1427,6 @@
                 </div>
             </form>
 
-            <!-- THANK YOU - OUTSIDE FORM -->
             <div class="thank-you" id="orgThankYou">
                 <i class="fas fa-check-circle"></i>
                 <h2>Thank You! 🌸</h2>
@@ -1292,23 +1439,24 @@
         </div>
 
         <!-- ============================================================ -->
-        <!-- ===== ADMIN DASHBOARD ===== -->
+        <!-- ===== ADMIN DASHBOARD WITH TABS ===== -->
         <!-- ============================================================ -->
         <div id="dashboardPage" class="hidden">
             <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <h1><i class="fas fa-chart-pie" style="color:#e8a0b4;"></i> Admin Dashboard</h1>
-            <p class="subtitle"><i class="fas fa-lock"></i> View all survey responses</p>
+            <h1><i class="fas fa-chart-pie" style="color:#d4708a;"></i> Admin Dashboard</h1>
+            <p class="subtitle"><i class="fas fa-lock"></i> View all survey responses with analytics</p>
 
             <div id="passwordBox" class="password-box">
-                <i class="fas fa-lock" style="font-size:40px;color:#e8a0b4;"></i>
-                <h3 style="margin-top:10px;color:#4a3a3a;">Enter Password</h3>
+                <i class="fas fa-lock" style="font-size:40px;color:#d4708a;"></i>
+                <h3 style="margin-top:10px;color:#3d2a2a;">Enter Password</h3>
                 <input type="password" id="adminPassword" placeholder="Enter password..." />
                 <button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button>
                 <div id="passwordError" class="password-error"></div>
             </div>
 
             <div id="dashboardData" style="display:none;">
+                <!-- Overall Stats -->
                 <div class="dashboard-grid" id="statsGrid">
                     <div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div>
                     <div class="stat-box"><div class="num" id="studentCount">0</div><div class="label">Students</div></div>
@@ -1316,20 +1464,96 @@
                     <div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div>
                 </div>
 
+                <!-- TABS -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="tabIndividual" onclick="switchTab('tabIndividual')">
+                        <i class="fas fa-user"></i> Individual Results
+                    </button>
+                    <button class="tab-btn" data-tab="tabOrganization" onclick="switchTab('tabOrganization')">
+                        <i class="fas fa-building"></i> Organization Results
+                    </button>
+                </div>
+
+                <!-- TAB 1: INDIVIDUAL RESULTS -->
+                <div id="tabIndividual" class="tab-content active">
+                    <div class="tab-stats" id="individualStats">
+                        <div class="tab-stat-box"><div class="num" id="indTotal">0</div><div class="label">Total Individual</div></div>
+                        <div class="tab-stat-box"><div class="num" id="indStudents">0</div><div class="label">Students</div></div>
+                        <div class="tab-stat-box"><div class="num" id="indEmployees">0</div><div class="label">Employees</div></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>📊 Individual Survey Analytics</h3>
+                        <div class="chart-grid">
+                            <div class="chart-box">
+                                <h4>Student vs Employee</h4>
+                                <canvas id="indTypeChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <h4>Age Distribution</h4>
+                                <canvas id="indAgeChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <h4>Gender Distribution</h4>
+                                <canvas id="indGenderChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <h4>Daily Tech Usage</h4>
+                                <canvas id="indHoursChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="individualResponses"></div>
+                </div>
+
+                <!-- TAB 2: ORGANIZATION RESULTS -->
+                <div id="tabOrganization" class="tab-content">
+                    <div class="tab-stats" id="orgStats">
+                        <div class="tab-stat-box"><div class="num" id="orgTotal">0</div><div class="label">Total Organizations</div></div>
+                        <div class="tab-stat-box"><div class="num" id="orgTypes">0</div><div class="label">Types</div></div>
+                        <div class="tab-stat-box"><div class="num" id="orgEmployees">0</div><div class="label">Avg Employees</div></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>📊 Organization Survey Analytics</h3>
+                        <div class="chart-grid">
+                            <div class="chart-box">
+                                <h4>Organization Types</h4>
+                                <canvas id="orgTypeChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <h4>Industry Distribution</h4>
+                                <canvas id="orgIndustryChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <h4>Employee Size</h4>
+                                <canvas id="orgSizeChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <h4>Years in Operation</h4>
+                                <canvas id="orgYearsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="organizationResponses"></div>
+                </div>
+
                 <div class="dashboard-actions">
                     <button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
                     <button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button>
                     <button class="btn-back" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button>
                 </div>
-
-                <div id="responsesContainer"></div>
             </div>
         </div>
 
         <div class="survey-footer" style="margin-top:20px;">
-            <span><i class="fas fa-heart" style="color:#e8a0b4;"></i> Made with care</span>
-            <span><i class="fas fa-shield-alt"></i> Private &amp; secure</span>
-            <span><i class="fas fa-leaf"></i> Research purpose only</span>
+            <div class="footer-icons">
+                       </div>
+            <div class="footer-credit">
+                <i class="fas fa-pen-fancy"></i> Made by <strong>Len Len L. Dillo</strong>, 3NE-GROUP 9
+            </div>
         </div>
     </div>
 
@@ -1392,8 +1616,27 @@
         });
 
         // ================================================================
-        // DASHBOARD
+        // TAB SWITCHING
         // ================================================================
+
+        var currentTab = 'tabIndividual';
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-btn').forEach(function(btn) {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+            document.querySelectorAll('.tab-content').forEach(function(content) {
+                content.classList.toggle('active', content.id === tabId);
+            });
+            refreshDashboard();
+        }
+
+        // ================================================================
+        // DASHBOARD WITH TABS
+        // ================================================================
+
+        var charts = {};
 
         function refreshDashboard() {
             var data = localStorage.getItem('surveyResponses');
@@ -1402,53 +1645,292 @@
                 document.getElementById('studentCount').textContent = '0';
                 document.getElementById('employeeCount').textContent = '0';
                 document.getElementById('orgCount').textContent = '0';
-                document.getElementById('responsesContainer').innerHTML = '<div class="response-item"><p style="color:#7a6a6a;">📭 No responses yet.</p></div>';
+                document.getElementById('individualResponses').innerHTML =
+                    '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses yet</div>';
+                document.getElementById('organizationResponses').innerHTML =
+                    '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses yet</div>';
+                updateIndividualCharts([]);
+                updateOrganizationCharts([]);
                 return;
             }
 
-            var responses = JSON.parse(data);
-            var total = responses.length;
-            var students = 0,
-                employees = 0,
-                orgs = 0;
-            for (var i = 0; i < responses.length; i++) {
-                if (responses[i].survey_type === 'Individual - Student') students++;
-                else if (responses[i].survey_type === 'Individual - Employee') employees++;
-                else if (responses[i].survey_type === 'Organization') orgs++;
-            }
+            var allResponses = JSON.parse(data);
+            var total = allResponses.length;
+
+            var individualResponses = allResponses.filter(function(r) {
+                return r.survey_type === 'Individual - Student' || r.survey_type === 'Individual - Employee';
+            });
+            var orgResponses = allResponses.filter(function(r) {
+                return r.survey_type === 'Organization';
+            });
+
+            var students = individualResponses.filter(function(r) { return r.survey_type === 'Individual - Student'; }).length;
+            var employees = individualResponses.filter(function(r) { return r.survey_type === 'Individual - Employee'; }).length;
+            var orgs = orgResponses.length;
 
             document.getElementById('totalCount').textContent = total;
             document.getElementById('studentCount').textContent = students;
             document.getElementById('employeeCount').textContent = employees;
             document.getElementById('orgCount').textContent = orgs;
 
-            var container = document.getElementById('responsesContainer');
-            var html = '';
-            var recent = responses.slice(-10).reverse();
-            for (var i = 0; i < recent.length; i++) {
-                var r = recent[i];
-                var name = r.s_name || r.e_name || r.o_name || 'Anonymous';
-                var type = r.survey_type || 'Unknown';
-                var time = r.timestamp || 'N/A';
+            document.getElementById('indTotal').textContent = individualResponses.length;
+            document.getElementById('indStudents').textContent = students;
+            document.getElementById('indEmployees').textContent = employees;
 
-                var tagClass = '';
-                var tagText = '';
-                if (type === 'Individual - Student') { tagClass = 'tag-student';
-                    tagText = 'Student'; } else if (type === 'Individual - Employee') { tagClass = 'tag-employee';
-                    tagText = 'Employee'; } else if (type === 'Organization') { tagClass = 'tag-org';
-                    tagText = 'Organization'; } else { tagText = 'Unknown'; }
+            document.getElementById('orgTotal').textContent = orgResponses.length;
+            document.getElementById('orgTypes').textContent = orgResponses.length > 0 ? 'Various' : '0';
 
-                html += '<div class="response-item">';
-                html += '<div class="meta">#' + (total - i) + ' · <span class="tag ' + tagClass + '">' + tagText + '</span> · ' +
-                    time + '</div>';
-                html += '<div class="data">👤 ' + name + '</div>';
-                html += '</div>';
+            // Individual responses
+            var indContainer = document.getElementById('individualResponses');
+            if (individualResponses.length === 0) {
+                indContainer.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses yet</div>';
+            } else {
+                var html = '';
+                var recentInd = individualResponses.slice(-10).reverse();
+                for (var i = 0; i < recentInd.length; i++) {
+                    var r = recentInd[i];
+                    var name = r.s_name || r.e_name || 'Anonymous';
+                    var type = r.survey_type || 'Unknown';
+                    var time = r.timestamp || 'N/A';
+                    var tagClass = (type === 'Individual - Student') ? 'tag-student' : 'tag-employee';
+                    var tagText = (type === 'Individual - Student') ? 'Student' : 'Employee';
+                    html += '<div class="response-item">';
+                    html += '<div class="meta">#' + (individualResponses.length - i) + ' · <span class="tag ' + tagClass +
+                        '">' + tagText + '</span> · ' + time + '</div>';
+                    html += '<div class="data">👤 ' + name + '</div>';
+                    html += '</div>';
+                }
+                indContainer.innerHTML = html;
             }
-            container.innerHTML = html;
+
+            // Organization responses
+            var orgContainer = document.getElementById('organizationResponses');
+            if (orgResponses.length === 0) {
+                orgContainer.innerHTML =
+                    '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses yet</div>';
+            } else {
+                var html2 = '';
+                var recentOrg = orgResponses.slice(-10).reverse();
+                for (var i = 0; i < recentOrg.length; i++) {
+                    var r = recentOrg[i];
+                    var name = r.o_name || 'Anonymous Organization';
+                    var time = r.timestamp || 'N/A';
+                    var type = r.o_type || 'N/A';
+                    html2 += '<div class="response-item">';
+                    html2 += '<div class="meta">#' + (orgResponses.length - i) + ' · <span class="tag tag-org">' + type +
+                        '</span> · ' + time + '</div>';
+                    html2 += '<div class="data">🏛️ ' + name + '</div>';
+                    html2 += '</div>';
+                }
+                orgContainer.innerHTML = html2;
+            }
+
+            updateIndividualCharts(individualResponses);
+            updateOrganizationCharts(orgResponses);
         }
 
         // ================================================================
-        // FORM SUBMISSIONS - FIXED
+        // INDIVIDUAL CHARTS
+        // ================================================================
+
+        function updateIndividualCharts(responses) {
+            for (var key in charts) {
+                if (charts[key] && key.startsWith('ind')) {
+                    charts[key].destroy();
+                    delete charts[key];
+                }
+            }
+
+            if (responses.length === 0) {
+                document.querySelectorAll('#tabIndividual .chart-box canvas').forEach(function(c) {
+                    var ctx = c.getContext('2d');
+                    ctx.clearRect(0, 0, c.width, c.height);
+                    ctx.fillStyle = '#b09090';
+                    ctx.font = '14px Poppins';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('No data available', c.width / 2, c.height / 2);
+                });
+                return;
+            }
+
+            var colors = ['#d4708a', '#7ab8a0', '#e8987a', '#b8a0c8'];
+
+            // 1. Student vs Employee
+            var students = responses.filter(function(r) { return r.survey_type === 'Individual - Student'; }).length;
+            var employees = responses.filter(function(r) { return r.survey_type === 'Individual - Employee'; }).length;
+
+            charts.indType = new Chart(document.getElementById('indTypeChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Students', 'Employees'],
+                    datasets: [{ data: [students, employees], backgroundColor: ['#7ab8a0', '#d4708a'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom',
+                            labels: { boxWidth: 12, padding: 8 } } } }
+            });
+
+            // 2. Age Distribution
+            var ages = { '15-20': 0, '21-25': 0, '26-above': 0 };
+            for (var i = 0; i < responses.length; i++) {
+                var age = responses[i].s_age || responses[i].e_age || '21-25';
+                if (ages[age] !== undefined) ages[age]++;
+            }
+
+            charts.indAge = new Chart(document.getElementById('indAgeChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['15-20', '21-25', '26+'],
+                    datasets: [{ label: 'Respondents', data: [ages['15-20'], ages['21-25'], ages['26-above']],
+                        backgroundColor: ['#d4708a', '#7ab8a0', '#b8a0c8'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+            });
+
+            // 3. Gender Distribution
+            var genders = { 'Female': 0, 'Male': 0, 'LGBTQ+': 0, 'Prefer not to say': 0 };
+            for (var i = 0; i < responses.length; i++) {
+                var gender = responses[i].s_gender || responses[i].e_gender || 'Prefer not to say';
+                if (genders[gender] !== undefined) genders[gender]++;
+            }
+            var genderLabels = Object.keys(genders).filter(function(k) { return genders[k] > 0; });
+            var genderData = genderLabels.map(function(k) { return genders[k]; });
+
+            charts.indGender = new Chart(document.getElementById('indGenderChart'), {
+                type: 'pie',
+                data: {
+                    labels: genderLabels,
+                    datasets: [{ data: genderData, backgroundColor: ['#d4708a', '#7ab8a0', '#e8987a', '#b8a0c8'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom',
+                            labels: { boxWidth: 12, padding: 8 } } } }
+            });
+
+            // 4. Daily Tech Usage
+            var hours = { 'Less than 3': 0, '3 to 6': 0, '7 to 10': 0, 'More than 10': 0 };
+            for (var i = 0; i < responses.length; i++) {
+                var h = responses[i].s_hours || responses[i].e_hours || '3 to 6';
+                if (hours[h] !== undefined) hours[h]++;
+            }
+
+            charts.indHours = new Chart(document.getElementById('indHoursChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['<3 hrs', '3-6 hrs', '7-10 hrs', '10+ hrs'],
+                    datasets: [{ label: 'Respondents', data: [hours['Less than 3'], hours['3 to 6'], hours['7 to 10'],
+                            hours['More than 10']
+                        ], backgroundColor: ['#d4708a', '#7ab8a0', '#e8987a', '#b8a0c8'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+            });
+        }
+
+        // ================================================================
+        // ORGANIZATION CHARTS
+        // ================================================================
+
+        function updateOrganizationCharts(responses) {
+            for (var key in charts) {
+                if (charts[key] && key.startsWith('org')) {
+                    charts[key].destroy();
+                    delete charts[key];
+                }
+            }
+
+            if (responses.length === 0) {
+                document.querySelectorAll('#tabOrganization .chart-box canvas').forEach(function(c) {
+                    var ctx = c.getContext('2d');
+                    ctx.clearRect(0, 0, c.width, c.height);
+                    ctx.fillStyle = '#b09090';
+                    ctx.font = '14px Poppins';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('No data available', c.width / 2, c.height / 2);
+                });
+                return;
+            }
+
+            // 1. Organization Types
+            var types = {};
+            for (var i = 0; i < responses.length; i++) {
+                var type = responses[i].o_type || 'Other';
+                if (!types[type]) types[type] = 0;
+                types[type]++;
+            }
+            var typeLabels = Object.keys(types);
+            var typeData = Object.values(types);
+
+            charts.orgType = new Chart(document.getElementById('orgTypeChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: typeLabels,
+                    datasets: [{ data: typeData, backgroundColor: ['#d4708a', '#7ab8a0', '#e8987a', '#b8a0c8', '#f0c8a0'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom',
+                            labels: { boxWidth: 12, padding: 8 } } } }
+            });
+
+            // 2. Industry Distribution
+            var industries = {};
+            for (var i = 0; i < responses.length; i++) {
+                var ind = responses[i].o_industry || 'Other';
+                if (!industries[ind]) industries[ind] = 0;
+                industries[ind]++;
+            }
+            var indLabels = Object.keys(industries);
+            var indData = Object.values(industries);
+
+            charts.orgIndustry = new Chart(document.getElementById('orgIndustryChart'), {
+                type: 'bar',
+                data: {
+                    labels: indLabels,
+                    datasets: [{ label: 'Organizations', data: indData, backgroundColor: '#d4708a' }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+            });
+
+            // 3. Employee Size
+            var sizes = { '1-10': 0, '11-50': 0, '51-200': 0, '201-1000': 0, '1000+': 0 };
+            for (var i = 0; i < responses.length; i++) {
+                var size = responses[i].o_employees || '1-10';
+                if (sizes[size] !== undefined) sizes[size]++;
+            }
+
+            charts.orgSize = new Chart(document.getElementById('orgSizeChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['1-10', '11-50', '51-200', '201-1000', '1000+'],
+                    datasets: [{ label: 'Organizations', data: [sizes['1-10'], sizes['11-50'], sizes['51-200'],
+                            sizes['201-1000'], sizes['1000+']
+                        ], backgroundColor: ['#d4708a', '#7ab8a0', '#e8987a', '#b8a0c8', '#f0c8a0'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+            });
+
+            // 4. Years in Operation
+            var years = { 'Less than 1': 0, '1-5': 0, '6-10': 0, 'More than 10': 0 };
+            for (var i = 0; i < responses.length; i++) {
+                var y = responses[i].o_years || '1-5';
+                if (years[y] !== undefined) years[y]++;
+            }
+
+            charts.orgYears = new Chart(document.getElementById('orgYearsChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['<1 yr', '1-5 yrs', '6-10 yrs', '10+ yrs'],
+                    datasets: [{ label: 'Organizations', data: [years['Less than 1'], years['1-5'], years['6-10'],
+                            years['More than 10']
+                        ], backgroundColor: ['#d4708a', '#7ab8a0', '#e8987a', '#b8a0c8'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+            });
+        }
+
+        // ================================================================
+        // FORM SUBMISSIONS WITH VALIDATION
         // ================================================================
 
         function handleSubmit(formId, thankYouId, surveyType) {
@@ -1457,6 +1939,35 @@
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
+
+                var required = form.querySelectorAll('[required]');
+                var missing = [];
+                for (var i = 0; i < required.length; i++) {
+                    var el = required[i];
+                    if (el.type === 'radio') {
+                        var name = el.name;
+                        var checked = form.querySelector('input[name="' + name + '"]:checked');
+                        if (!checked) {
+                            if (missing.indexOf(name) === -1) missing.push(name);
+                        }
+                    } else if (el.value.trim() === '') {
+                        missing.push(el.name || 'field');
+                    }
+                }
+
+                if (missing.length > 0) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Oops! 🌸',
+                        text: 'Please answer all required questions before submitting.',
+                        confirmButtonColor: '#d4708a',
+                        confirmButtonText: 'Okay, I\'ll check!',
+                        background: '#fff5f7',
+                        timer: 3000,
+                        timerProgressBar: true
+                    });
+                    return;
+                }
 
                 var btn = this.querySelector('.submit-btn');
                 btn.disabled = true;
@@ -1490,15 +2001,33 @@
                     all.push(submission);
                     localStorage.setItem('surveyResponses', JSON.stringify(all));
 
-                    // HIDE FORM, SHOW THANK YOU
                     form.style.display = 'none';
                     thankYou.style.display = 'block';
 
                     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thank You! 🌸',
+                        text: 'Your response has been recorded successfully!',
+                        confirmButtonColor: '#d4708a',
+                        confirmButtonText: '💖 Done',
+                        background: '#fff5f7',
+                        timer: 3000,
+                        timerProgressBar: true
+                    });
+
                     console.log('✅ Response saved:', submission);
 
                 } catch (error) {
-                    alert('Error saving. Please try again.');
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error! 😢',
+                        text: 'Something went wrong. Please try again.',
+                        confirmButtonColor: '#d4708a',
+                        confirmButtonText: 'Okay',
+                        background: '#fff5f7'
+                    });
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit';
                 }
@@ -1516,7 +2045,14 @@
         function exportCSV() {
             var data = localStorage.getItem('surveyResponses');
             if (!data || JSON.parse(data).length === 0) {
-                alert('No responses to export.');
+                Swal.fire({
+                    icon: 'info',
+                    title: 'No Data 📭',
+                    text: 'There are no responses to export yet.',
+                    confirmButtonColor: '#d4708a',
+                    confirmButtonText: 'Okay',
+                    background: '#fff5f7'
+                });
                 return;
             }
             var responses = JSON.parse(data);
@@ -1547,14 +2083,46 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Exported! 📊',
+                text: 'CSV file downloaded successfully.',
+                confirmButtonColor: '#d4708a',
+                confirmButtonText: 'Great!',
+                background: '#fff5f7',
+                timer: 2000,
+                timerProgressBar: true
+            });
         }
 
         function clearAllResponses() {
-            if (confirm('⚠️ Delete ALL responses? This cannot be undone.')) {
-                localStorage.removeItem('surveyResponses');
-                alert('All responses cleared.');
-                refreshDashboard();
-            }
+            Swal.fire({
+                title: '⚠️ Delete All Responses?',
+                text: 'This action cannot be undone!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d4708a',
+                cancelButtonColor: '#b09090',
+                confirmButtonText: 'Yes, delete all',
+                cancelButtonText: 'Cancel',
+                background: '#fff5f7'
+            }).then(function(result) {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('surveyResponses');
+                    refreshDashboard();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Cleared! 🗑️',
+                        text: 'All responses have been deleted.',
+                        confirmButtonColor: '#d4708a',
+                        confirmButtonText: 'Okay',
+                        background: '#fff5f7',
+                        timer: 2000,
+                        timerProgressBar: true
+                    });
+                }
+            });
         }
 
         console.log('🌸 Survey loaded!');
