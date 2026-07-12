@@ -11,7 +11,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
         }
 
         body {
@@ -20,7 +20,7 @@
             justify-content: center;
             align-items: flex-start;
             padding: 20px;
-            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 30%, #e8eaf6 60%, #e0f7fa 100%);
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 40%, #e8eaf6 70%, #e0f7fa 100%);
             background-attachment: fixed;
         }
 
@@ -52,7 +52,6 @@
             font-weight: 600;
             color: #4a3a3a;
             margin-bottom: 6px;
-            letter-spacing: -0.3px;
         }
 
         h1 i {
@@ -89,7 +88,6 @@
             background: rgba(255, 255, 255, 0.7);
             padding: 3px 14px;
             border-radius: 20px;
-            box-shadow: 0 2px 8px rgba(232, 160, 180, 0.08);
         }
 
         .likert-scale span strong {
@@ -118,12 +116,6 @@
             margin-right: 10px;
         }
 
-        .section-note {
-            color: #a08a8a;
-            font-size: clamp(13px, 1.2vw, 14px);
-            margin-bottom: 18px;
-        }
-
         .form-group {
             margin-bottom: 20px;
         }
@@ -144,7 +136,6 @@
             font-size: clamp(14px, 1.2vw, 15px);
             background: rgba(252, 248, 248, 0.7);
             transition: all 0.3s;
-            -webkit-appearance: none;
         }
 
         .form-group input[type="text"]:focus {
@@ -173,7 +164,6 @@
             padding: 6px 12px;
             border-radius: 12px;
             transition: all 0.2s;
-            line-height: 1.4;
             color: #4a3a3a;
         }
 
@@ -189,43 +179,11 @@
             min-width: 18px;
             accent-color: #e8a0b4;
             cursor: pointer;
-            margin: 0;
-        }
-
-        .radio-group i,
-        .checkbox-group i {
-            color: #d4849a;
-            width: 20px;
-            text-align: center;
-        }
-
-        .status-hint {
-            color: #d4849a;
-            font-size: clamp(11px, 1vw, 13px);
-            font-weight: 500;
-            background: rgba(253, 240, 238, 0.7);
-            padding: 2px 12px;
-            border-radius: 20px;
-            white-space: nowrap;
-        }
-
-        .conditional-section {
-            animation: softFade 0.4s ease;
-            background: rgba(253, 246, 243, 0.5);
-            padding: 20px;
-            border-radius: 16px;
-            border-left: 4px solid #e8a0b4;
-        }
-
-        @keyframes softFade {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .table-wrapper {
             overflow-x: auto;
             margin: 12px 0 10px 0;
-            -webkit-overflow-scrolling: touch;
             border-radius: 14px;
         }
 
@@ -296,7 +254,6 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s;
-            letter-spacing: 0.3px;
             width: 100%;
             max-width: 400px;
             box-shadow: 0 4px 20px rgba(232, 160, 180, 0.3);
@@ -317,6 +274,7 @@
             margin-right: 8px;
         }
 
+        /* ===== THANK YOU - FIXED ===== */
         .thank-you {
             background: linear-gradient(135deg, #fdf6f3, #fce4ec);
             color: #4a3a3a;
@@ -381,16 +339,6 @@
         .survey-footer i {
             margin-right: 5px;
             color: #e8a0b4;
-        }
-
-        .survey-footer a {
-            color: #d4849a;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .survey-footer a:hover {
-            text-decoration: underline;
         }
 
         .choice-grid {
@@ -528,7 +476,7 @@
             white-space: nowrap;
         }
 
-        /* ===== DASHBOARD STYLES ===== */
+        /* ===== DASHBOARD ===== */
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -572,7 +520,6 @@
         .response-item .data {
             font-size: 14px;
             color: #4a3a3a;
-            word-break: break-word;
         }
 
         .response-item .data .tag {
@@ -694,87 +641,29 @@
         }
 
         @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-            .survey-container {
-                padding: 18px;
-                border-radius: 16px;
-            }
-            .mobile-progress {
-                display: flex;
-            }
-            .choice-grid {
-                grid-template-columns: 1fr;
-            }
-            .likert-table {
-                min-width: 480px;
-            }
-            .likert-table td:nth-child(2) {
-                min-width: 120px;
-                font-size: 12px;
-            }
-            .likert-table td,
-            .likert-table th {
-                padding: 6px 4px;
-                font-size: 11px;
-            }
-            .conditional-section {
-                padding: 14px;
-                margin: 0 -8px;
-                border-radius: 0;
-            }
-            .status-hint {
-                font-size: 10px;
-                white-space: normal;
-            }
-            .thank-you {
-                padding: 28px 18px;
-            }
-            .thank-you h2 {
-                font-size: 20px;
-            }
-            .dashboard-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+            body { padding: 10px; }
+            .survey-container { padding: 18px; border-radius: 16px; }
+            .mobile-progress { display: flex; }
+            .choice-grid { grid-template-columns: 1fr; }
+            .likert-table { min-width: 480px; }
+            .likert-table td:nth-child(2) { min-width: 120px; font-size: 12px; }
+            .likert-table td, .likert-table th { padding: 6px 4px; font-size: 11px; }
+            .thank-you { padding: 28px 18px; }
+            .thank-you h2 { font-size: 20px; }
+            .dashboard-grid { grid-template-columns: 1fr 1fr; }
         }
 
         @media (max-width: 480px) {
-            .survey-container {
-                padding: 12px;
-                border-radius: 12px;
-            }
-            h1 {
-                font-size: 18px;
-            }
-            .likert-table {
-                min-width: 360px;
-            }
-            .likert-table td:nth-child(2) {
-                min-width: 90px;
-                font-size: 11px;
-            }
-            .likert-table td,
-            .likert-table th {
-                padding: 4px 3px;
-                font-size: 10px;
-            }
-            .likert-table input[type="radio"] {
-                width: 14px;
-                height: 14px;
-            }
-            .choice-card {
-                padding: 18px 14px;
-            }
-            .choice-card .card-icon {
-                font-size: 28px;
-            }
-            .choice-card h3 {
-                font-size: 17px;
-            }
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
+            .survey-container { padding: 12px; border-radius: 12px; }
+            h1 { font-size: 18px; }
+            .likert-table { min-width: 360px; }
+            .likert-table td:nth-child(2) { min-width: 90px; font-size: 11px; }
+            .likert-table td, .likert-table th { padding: 4px 3px; font-size: 10px; }
+            .likert-table input[type="radio"] { width: 14px; height: 14px; }
+            .choice-card { padding: 18px 14px; }
+            .choice-card .card-icon { font-size: 28px; }
+            .choice-card h3 { font-size: 17px; }
+            .dashboard-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -851,11 +740,6 @@
         <div id="studentSurveyPage" class="hidden">
             <a class="back-btn" onclick="showIndividualChoice()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <div class="mobile-progress" id="studentProgress">
-                <div class="progress-bar"><div class="progress-fill" id="studentProgressFill"></div></div>
-                <span id="studentProgressText">0% Complete</span>
-            </div>
-
             <h1><i class="fas fa-graduation-cap" style="color:#e8a0b4;"></i> Student Survey</h1>
 
             <div class="likert-scale">
@@ -900,10 +784,10 @@
                     <div class="form-group">
                         <label>1. Which devices do you own &amp; use daily? <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
-                            <label><input type="checkbox" name="s_devices" value="Smartphone" /> <i class="fas fa-mobile-alt"></i> Smartphone</label>
-                            <label><input type="checkbox" name="s_devices" value="Smart Watch" /> <i class="fas fa-clock"></i> Smart Watch</label>
-                            <label><input type="checkbox" name="s_devices" value="Laptop/Desktop" /> <i class="fas fa-laptop"></i> Laptop / Desktop</label>
-                            <label><input type="checkbox" name="s_devices" value="Tablet/iPad" /> <i class="fas fa-tablet-alt"></i> Tablet / iPad</label>
+                            <label><input type="checkbox" name="s_devices" value="Smartphone" /> Smartphone</label>
+                            <label><input type="checkbox" name="s_devices" value="Smart Watch" /> Smart Watch</label>
+                            <label><input type="checkbox" name="s_devices" value="Laptop/Desktop" /> Laptop / Desktop</label>
+                            <label><input type="checkbox" name="s_devices" value="Tablet/iPad" /> Tablet / iPad</label>
                         </div>
                     </div>
 
@@ -952,9 +836,7 @@
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
-                                <thead>
-                                    <tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
-                                </thead>
+                                <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
                                     <tr><td>1</td><td>Using computers and the internet helps me finish my school assignments much faster.</td>
                                         <td><input type="radio" name="s_q1" value="5" /></td>
@@ -1028,29 +910,25 @@
                 <div class="form-actions">
                     <button type="submit" class="submit-btn" id="studentSubmitBtn"><i class="fas fa-paper-plane"></i> Submit</button>
                 </div>
-
-                <div class="thank-you" id="studentThankYou">
-                    <i class="fas fa-check-circle"></i>
-                    <h2>Thank You! 🌸</h2>
-                    <p>Your voice matters. Your response has been recorded.</p>
-                    <div class="privacy-note">
-                        <i class="fas fa-shield-alt"></i>
-                        <strong>Privacy:</strong> Your answers are confidential and anonymous.
-                    </div>
-                </div>
             </form>
+
+            <!-- THANK YOU - OUTSIDE FORM -->
+            <div class="thank-you" id="studentThankYou">
+                <i class="fas fa-check-circle"></i>
+                <h2>Thank You! 🌸</h2>
+                <p>Your voice matters. Your response has been recorded.</p>
+                <div class="privacy-note">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>Privacy:</strong> Your answers are confidential and anonymous.
+                </div>
+            </div>
         </div>
 
         <!-- ============================================================ -->
-        <!-- ===== EMPLOYEE SURVEY (NO TABLE III) ===== -->
+        <!-- ===== EMPLOYEE SURVEY ===== -->
         <!-- ============================================================ -->
         <div id="employeeSurveyPage" class="hidden">
             <a class="back-btn" onclick="showIndividualChoice()"><i class="fas fa-arrow-left"></i> Back</a>
-
-            <div class="mobile-progress" id="employeeProgress">
-                <div class="progress-bar"><div class="progress-fill" id="employeeProgressFill"></div></div>
-                <span id="employeeProgressText">0% Complete</span>
-            </div>
 
             <h1><i class="fas fa-briefcase" style="color:#e8a0b4;"></i> Employee Survey</h1>
 
@@ -1096,10 +974,10 @@
                     <div class="form-group">
                         <label>1. Which devices do you own &amp; use daily? <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
-                            <label><input type="checkbox" name="e_devices" value="Smartphone" /> <i class="fas fa-mobile-alt"></i> Smartphone</label>
-                            <label><input type="checkbox" name="e_devices" value="Smart Watch" /> <i class="fas fa-clock"></i> Smart Watch</label>
-                            <label><input type="checkbox" name="e_devices" value="Laptop/Desktop" /> <i class="fas fa-laptop"></i> Laptop / Desktop</label>
-                            <label><input type="checkbox" name="e_devices" value="Tablet/iPad" /> <i class="fas fa-tablet-alt"></i> Tablet / iPad</label>
+                            <label><input type="checkbox" name="e_devices" value="Smartphone" /> Smartphone</label>
+                            <label><input type="checkbox" name="e_devices" value="Smart Watch" /> Smart Watch</label>
+                            <label><input type="checkbox" name="e_devices" value="Laptop/Desktop" /> Laptop / Desktop</label>
+                            <label><input type="checkbox" name="e_devices" value="Tablet/iPad" /> Tablet / iPad</label>
                         </div>
                     </div>
 
@@ -1151,67 +1029,65 @@
                     </div>
                 </div>
 
-                <!-- Table II ONLY -->
+                <!-- Table II -->
                 <div class="section">
                     <h3 style="font-size:18px;color:#4a3a3a;">📋 Table II. Tech Impact on Employees</h3>
                     <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate each statement honestly:</p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
-                                <thead>
-                                    <tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
-                                </thead>
+                                <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
-                                    <tr><td>1</td><td>Digital tools (like email and work software) help me complete my daily jobs more efficiently.</td>
+                                    <tr><td>1</td><td>Digital tools help me complete my daily jobs more efficiently.</td>
                                         <td><input type="radio" name="e_q1" value="5" /></td>
                                         <td><input type="radio" name="e_q1" value="4" /></td>
                                         <td><input type="radio" name="e_q1" value="3" /></td>
                                         <td><input type="radio" name="e_q1" value="2" /></td>
                                         <td><input type="radio" name="e_q1" value="1" /></td>
                                     </tr>
-                                    <tr><td>2</td><td>Information technology allows me to communicate and collaborate easily with my co-workers.</td>
+                                    <tr><td>2</td><td>IT allows me to communicate and collaborate easily with co-workers.</td>
                                         <td><input type="radio" name="e_q2" value="5" /></td>
                                         <td><input type="radio" name="e_q2" value="4" /></td>
                                         <td><input type="radio" name="e_q2" value="3" /></td>
                                         <td><input type="radio" name="e_q2" value="2" /></td>
                                         <td><input type="radio" name="e_q2" value="1" /></td>
                                     </tr>
-                                    <tr><td>3</td><td>I feel worried that new technologies, like artificial intelligence, might replace my job in the future.</td>
+                                    <tr><td>3</td><td>I worry that AI might replace my job in the future.</td>
                                         <td><input type="radio" name="e_q3" value="5" /></td>
                                         <td><input type="radio" name="e_q3" value="4" /></td>
                                         <td><input type="radio" name="e_q3" value="3" /></td>
                                         <td><input type="radio" name="e_q3" value="2" /></td>
                                         <td><input type="radio" name="e_q3" value="1" /></td>
                                     </tr>
-                                    <tr><td>4</td><td>I experience workplace stress because I am expected to answer work messages even after office hours.</td>
+                                    <tr><td>4</td><td>I feel stress from after-hours work messages.</td>
                                         <td><input type="radio" name="e_q4" value="5" /></td>
                                         <td><input type="radio" name="e_q4" value="4" /></td>
                                         <td><input type="radio" name="e_q4" value="3" /></td>
                                         <td><input type="radio" name="e_q4" value="2" /></td>
                                         <td><input type="radio" name="e_q4" value="1" /></td>
                                     </tr>
-                                    <tr><td>5</td><td>I frequently experience physical discomfort, like eye strain or back pain, due to using IT tools at work.</td>
+                                    <tr><td>5</td><td>I experience eye strain or back pain from screen time.</td>
                                         <td><input type="radio" name="e_q5" value="5" /></td>
                                         <td><input type="radio" name="e_q5" value="4" /></td>
                                         <td><input type="radio" name="e_q5" value="3" /></td>
                                         <td><input type="radio" name="e_q5" value="2" /></td>
                                         <td><input type="radio" name="e_q5" value="1" /></td>
                                     </tr>
-                                    <tr><td>6</td><td>Spending too much time on my gadgets cuts into my sleep schedule and resting hours.</td>
+                                    <tr><td>6</td><td>Screen time cuts into my sleep schedule.</td>
                                         <td><input type="radio" name="e_q6" value="5" /></td>
                                         <td><input type="radio" name="e_q6" value="4" /></td>
                                         <td><input type="radio" name="e_q6" value="3" /></td>
                                         <td><input type="radio" name="e_q6" value="2" /></td>
                                         <td><input type="radio" name="e_q6" value="1" /></td>
                                     </tr>
-                                    <tr><td>7</td><td>I feel anxious or uncomfortable when I do not have access to my phone or the internet.</td>
+                                    <tr><td>7</td><td>I feel anxious without my phone or internet.</td>
                                         <td><input type="radio" name="e_q7" value="5" /></td>
                                         <td><input type="radio" name="e_q7" value="4" /></td>
                                         <td><input type="radio" name="e_q7" value="3" /></td>
                                         <td><input type="radio" name="e_q7" value="2" /></td>
                                         <td><input type="radio" name="e_q7" value="1" /></td>
                                     </tr>
-                                    <tr><td>8</td><td>Technology has improved my personal lifestyle, making shopping, banking, and entertainment much better.</td>
+                                    <tr><td>8</td><td>Tech has improved my lifestyle (shopping, banking, etc.).</td>
                                         <td><input type="radio" name="e_q8" value="5" /></td>
                                         <td><input type="radio" name="e_q8" value="4" /></td>
                                         <td><input type="radio" name="e_q8" value="3" /></td>
@@ -1227,29 +1103,25 @@
                 <div class="form-actions">
                     <button type="submit" class="submit-btn" id="employeeSubmitBtn"><i class="fas fa-paper-plane"></i> Submit</button>
                 </div>
-
-                <div class="thank-you" id="employeeThankYou">
-                    <i class="fas fa-check-circle"></i>
-                    <h2>Thank You! 🌸</h2>
-                    <p>Your voice matters. Your response has been recorded.</p>
-                    <div class="privacy-note">
-                        <i class="fas fa-shield-alt"></i>
-                        <strong>Privacy:</strong> Your answers are confidential and anonymous.
-                    </div>
-                </div>
             </form>
+
+            <!-- THANK YOU - OUTSIDE FORM -->
+            <div class="thank-you" id="employeeThankYou">
+                <i class="fas fa-check-circle"></i>
+                <h2>Thank You! 🌸</h2>
+                <p>Your voice matters. Your response has been recorded.</p>
+                <div class="privacy-note">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>Privacy:</strong> Your answers are confidential and anonymous.
+                </div>
+            </div>
         </div>
 
         <!-- ============================================================ -->
-        <!-- ===== ORGANIZATION SURVEY (WITH TABLE III) ===== -->
+        <!-- ===== ORGANIZATION SURVEY ===== -->
         <!-- ============================================================ -->
         <div id="organizationSurveyPage" class="hidden">
             <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
-
-            <div class="mobile-progress" id="orgProgress">
-                <div class="progress-bar"><div class="progress-fill" id="orgProgressFill"></div></div>
-                <span id="orgProgressText">0% Complete</span>
-            </div>
 
             <h1><i class="fas fa-building-columns" style="color:#e8a0b4;"></i> Organization Survey</h1>
 
@@ -1324,9 +1196,7 @@
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
-                                <thead>
-                                    <tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
-                                </thead>
+                                <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
                                     <tr><td>1</td><td>Technology has significantly improved our organization's operational efficiency.</td>
                                         <td><input type="radio" name="o_q1" value="5" /></td>
@@ -1407,17 +1277,18 @@
                 <div class="form-actions">
                     <button type="submit" class="submit-btn" id="orgSubmitBtn"><i class="fas fa-paper-plane"></i> Submit</button>
                 </div>
-
-                <div class="thank-you" id="orgThankYou">
-                    <i class="fas fa-check-circle"></i>
-                    <h2>Thank You! 🌸</h2>
-                    <p>Your valuable feedback about your organization has been recorded.</p>
-                    <div class="privacy-note">
-                        <i class="fas fa-shield-alt"></i>
-                        <strong>Privacy:</strong> Your answers are confidential and anonymous.
-                    </div>
-                </div>
             </form>
+
+            <!-- THANK YOU - OUTSIDE FORM -->
+            <div class="thank-you" id="orgThankYou">
+                <i class="fas fa-check-circle"></i>
+                <h2>Thank You! 🌸</h2>
+                <p>Your valuable feedback about your organization has been recorded.</p>
+                <div class="privacy-note">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>Privacy:</strong> Your answers are confidential and anonymous.
+                </div>
+            </div>
         </div>
 
         <!-- ============================================================ -->
@@ -1429,37 +1300,29 @@
             <h1><i class="fas fa-chart-pie" style="color:#e8a0b4;"></i> Admin Dashboard</h1>
             <p class="subtitle"><i class="fas fa-lock"></i> View all survey responses</p>
 
-            <div id="dashboardContent">
-                <!-- Password Protected -->
-                <div id="passwordBox" class="password-box">
-                    <i class="fas fa-lock" style="font-size:40px;color:#e8a0b4;"></i>
-                    <h3 style="margin-top:10px;color:#4a3a3a;">Enter Password</h3>
-                    <input type="password" id="adminPassword" placeholder="Enter password..." />
-                    <button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button>
-                    <div id="passwordError" class="password-error"></div>
-                    <div class="password-hint">🔐 Contact admin if you forgot the password</div>
+            <div id="passwordBox" class="password-box">
+                <i class="fas fa-lock" style="font-size:40px;color:#e8a0b4;"></i>
+                <h3 style="margin-top:10px;color:#4a3a3a;">Enter Password</h3>
+                <input type="password" id="adminPassword" placeholder="Enter password..." />
+                <button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button>
+                <div id="passwordError" class="password-error"></div>
+            </div>
+
+            <div id="dashboardData" style="display:none;">
+                <div class="dashboard-grid" id="statsGrid">
+                    <div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div>
+                    <div class="stat-box"><div class="num" id="studentCount">0</div><div class="label">Students</div></div>
+                    <div class="stat-box"><div class="num" id="employeeCount">0</div><div class="label">Employees</div></div>
+                    <div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div>
                 </div>
 
-                <!-- Dashboard Data -->
-                <div id="dashboardData" style="display:none;">
-                    <div class="dashboard-grid" id="statsGrid">
-                        <div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div>
-                        <div class="stat-box"><div class="num" id="studentCount">0</div><div class="label">Students</div></div>
-                        <div class="stat-box"><div class="num" id="employeeCount">0</div><div class="label">Employees</div></div>
-                        <div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div>
-                    </div>
-
-                    <div class="dashboard-actions">
-                        <button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
-                        <button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button>
-                        <button class="btn-back" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button>
-                    </div>
-
-                    <div id="responseList">
-                        <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;"><i class="fas fa-list"></i> Recent Responses</p>
-                        <div id="responsesContainer"></div>
-                    </div>
+                <div class="dashboard-actions">
+                    <button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+                    <button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button>
+                    <button class="btn-back" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button>
                 </div>
+
+                <div id="responsesContainer"></div>
             </div>
         </div>
 
@@ -1476,10 +1339,17 @@
         // ================================================================
 
         function showPage(pageId) {
-            const pages = ['homePage', 'individualChoicePage', 'studentSurveyPage', 'employeeSurveyPage', 'organizationSurveyPage', 'dashboardPage'];
-            pages.forEach(id => {
-                document.getElementById(id).classList.toggle('hidden', id !== pageId);
-            });
+            var pages = ['homePage', 'individualChoicePage', 'studentSurveyPage', 'employeeSurveyPage', 'organizationSurveyPage', 'dashboardPage'];
+            for (var i = 0; i < pages.length; i++) {
+                var el = document.getElementById(pages[i]);
+                if (el) {
+                    if (pages[i] === pageId) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1487,20 +1357,11 @@
 
         function showIndividualChoice() { showPage('individualChoicePage'); }
 
-        function showStudentSurvey() {
-            showPage('studentSurveyPage');
-            setTimeout(initStudentProgress, 100);
-        }
+        function showStudentSurvey() { showPage('studentSurveyPage'); }
 
-        function showEmployeeSurvey() {
-            showPage('employeeSurveyPage');
-            setTimeout(initEmployeeProgress, 100);
-        }
+        function showEmployeeSurvey() { showPage('employeeSurveyPage'); }
 
-        function showOrganizationSurvey() {
-            showPage('organizationSurveyPage');
-            setTimeout(initOrgProgress, 100);
-        }
+        function showOrganizationSurvey() { showPage('organizationSurveyPage'); }
 
         function showDashboard() {
             showPage('dashboardPage');
@@ -1511,12 +1372,12 @@
         }
 
         // ================================================================
-        // PASSWORD PROTECTION - HIDDEN
+        // PASSWORD
         // ================================================================
 
         function checkPassword() {
-            const input = document.getElementById('adminPassword').value;
-            const correct = '09123456789';
+            var input = document.getElementById('adminPassword').value;
+            var correct = '09123456789';
             if (input === correct) {
                 document.getElementById('passwordBox').style.display = 'none';
                 document.getElementById('dashboardData').style.display = 'block';
@@ -1531,140 +1392,83 @@
         });
 
         // ================================================================
-        // DASHBOARD FUNCTIONS
+        // DASHBOARD
         // ================================================================
 
         function refreshDashboard() {
-            const data = localStorage.getItem('surveyResponses');
+            var data = localStorage.getItem('surveyResponses');
             if (!data) {
                 document.getElementById('totalCount').textContent = '0';
                 document.getElementById('studentCount').textContent = '0';
                 document.getElementById('employeeCount').textContent = '0';
                 document.getElementById('orgCount').textContent = '0';
-                document.getElementById('responsesContainer').innerHTML =
-                    '<div class="response-item"><p style="color:#7a6a6a;">📭 No responses yet.</p></div>';
+                document.getElementById('responsesContainer').innerHTML = '<div class="response-item"><p style="color:#7a6a6a;">📭 No responses yet.</p></div>';
                 return;
             }
 
-            const responses = JSON.parse(data);
-            const total = responses.length;
-            const students = responses.filter(r => r.survey_type === 'Individual - Student').length;
-            const employees = responses.filter(r => r.survey_type === 'Individual - Employee').length;
-            const orgs = responses.filter(r => r.survey_type === 'Organization').length;
+            var responses = JSON.parse(data);
+            var total = responses.length;
+            var students = 0,
+                employees = 0,
+                orgs = 0;
+            for (var i = 0; i < responses.length; i++) {
+                if (responses[i].survey_type === 'Individual - Student') students++;
+                else if (responses[i].survey_type === 'Individual - Employee') employees++;
+                else if (responses[i].survey_type === 'Organization') orgs++;
+            }
 
             document.getElementById('totalCount').textContent = total;
             document.getElementById('studentCount').textContent = students;
             document.getElementById('employeeCount').textContent = employees;
             document.getElementById('orgCount').textContent = orgs;
 
-            const container = document.getElementById('responsesContainer');
-            const recent = responses.slice(-10).reverse();
-            container.innerHTML = recent.map((r, i) => {
-                const name = r.s_name || r.e_name || r.o_name || 'Anonymous';
-                const type = r.survey_type || 'Unknown';
-                const time = r.timestamp || 'N/A';
+            var container = document.getElementById('responsesContainer');
+            var html = '';
+            var recent = responses.slice(-10).reverse();
+            for (var i = 0; i < recent.length; i++) {
+                var r = recent[i];
+                var name = r.s_name || r.e_name || r.o_name || 'Anonymous';
+                var type = r.survey_type || 'Unknown';
+                var time = r.timestamp || 'N/A';
 
-                let tagClass = '';
-                let tagText = '';
+                var tagClass = '';
+                var tagText = '';
                 if (type === 'Individual - Student') { tagClass = 'tag-student';
                     tagText = 'Student'; } else if (type === 'Individual - Employee') { tagClass = 'tag-employee';
                     tagText = 'Employee'; } else if (type === 'Organization') { tagClass = 'tag-org';
-                    tagText = 'Organization'; } else { tagClass = '';
-                    tagText = 'Unknown'; }
+                    tagText = 'Organization'; } else { tagText = 'Unknown'; }
 
-                return `
-                            <div class="response-item">
-                                <div class="meta">#${total - i} · <span class="tag ${tagClass}">${tagText}</span> · ${time}</div>
-                                <div class="data">👤 ${name}</div>
-                            </div>
-                        `;
-            }).join('');
+                html += '<div class="response-item">';
+                html += '<div class="meta">#' + (total - i) + ' · <span class="tag ' + tagClass + '">' + tagText + '</span> · ' +
+                    time + '</div>';
+                html += '<div class="data">👤 ' + name + '</div>';
+                html += '</div>';
+            }
+            container.innerHTML = html;
         }
 
         // ================================================================
-        // PROGRESS BARS
-        // ================================================================
-
-        function initStudentProgress() {
-            const form = document.getElementById('studentForm');
-            const fill = document.getElementById('studentProgressFill');
-            const text = document.getElementById('studentProgressText');
-
-            function update() {
-                const inputs = form.querySelectorAll(
-                    'input[type="radio"]:checked, input[type="text"]:not([name="s_name"]), input[type="checkbox"]:checked'
-                    );
-                const total = form.querySelectorAll(
-                    'input[type="radio"], input[type="text"]:not([name="s_name"]), input[type="checkbox"]');
-                const pct = total.length ? Math.min(Math.round((inputs.length / total.length) * 100), 100) : 0;
-                fill.style.width = pct + '%';
-                text.textContent = pct + '% Complete';
-            }
-            form.querySelectorAll('input').forEach(el => { el.addEventListener('change', update);
-                el.addEventListener('input', update); });
-            update();
-        }
-
-        function initEmployeeProgress() {
-            const form = document.getElementById('employeeForm');
-            const fill = document.getElementById('employeeProgressFill');
-            const text = document.getElementById('employeeProgressText');
-
-            function update() {
-                const inputs = form.querySelectorAll(
-                    'input[type="radio"]:checked, input[type="text"]:not([name="e_name"]):not([name="e_job_title"]):not([name="e_industry_other"]), input[type="checkbox"]:checked'
-                    );
-                const total = form.querySelectorAll(
-                    'input[type="radio"], input[type="text"]:not([name="e_name"]):not([name="e_job_title"]):not([name="e_industry_other"]), input[type="checkbox"]'
-                    );
-                const pct = total.length ? Math.min(Math.round((inputs.length / total.length) * 100), 100) : 0;
-                fill.style.width = pct + '%';
-                text.textContent = pct + '% Complete';
-            }
-            form.querySelectorAll('input').forEach(el => { el.addEventListener('change', update);
-                el.addEventListener('input', update); });
-            update();
-        }
-
-        function initOrgProgress() {
-            const form = document.getElementById('orgForm');
-            const fill = document.getElementById('orgProgressFill');
-            const text = document.getElementById('orgProgressText');
-
-            function update() {
-                const inputs = form.querySelectorAll(
-                    'input[type="radio"]:checked, input[type="text"]:not([name="o_name"]):not([name="o_industry_other"]), input[type="checkbox"]:checked'
-                    );
-                const total = form.querySelectorAll(
-                    'input[type="radio"], input[type="text"]:not([name="o_name"]):not([name="o_industry_other"]), input[type="checkbox"]'
-                    );
-                const pct = total.length ? Math.min(Math.round((inputs.length / total.length) * 100), 100) : 0;
-                fill.style.width = pct + '%';
-                text.textContent = pct + '% Complete';
-            }
-            form.querySelectorAll('input').forEach(el => { el.addEventListener('change', update);
-                el.addEventListener('input', update); });
-            update();
-        }
-
-        // ================================================================
-        // FORM SUBMISSIONS - FIXED THANK YOU
+        // FORM SUBMISSIONS - FIXED
         // ================================================================
 
         function handleSubmit(formId, thankYouId, surveyType) {
-            const form = document.getElementById(formId);
-            const formContainer = form.closest('div[id$="SurveyPage"]');
+            var form = document.getElementById(formId);
+            var thankYou = document.getElementById(thankYouId);
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
-                const btn = this.querySelector('.submit-btn');
+
+                var btn = this.querySelector('.submit-btn');
                 btn.disabled = true;
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
 
                 try {
-                    const formData = new FormData(this);
-                    const responses = {};
-                    for (let [key, value] of formData.entries()) {
+                    var formData = new FormData(this);
+                    var responses = {};
+
+                    for (var pair of formData.entries()) {
+                        var key = pair[0];
+                        var value = pair[1];
                         if (key === 's_devices' || key === 'e_devices' || key === 'e_industry') {
                             if (!responses[key]) responses[key] = [];
                             responses[key].push(value);
@@ -1672,23 +1476,27 @@
                             responses[key] = value;
                         }
                     }
-                    const submission = {
+
+                    var submission = {
                         timestamp: new Date().toLocaleString(),
-                        survey_type: surveyType,
-                        ...responses
+                        survey_type: surveyType
                     };
-                    let all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
+
+                    for (var key2 in responses) {
+                        submission[key2] = responses[key2];
+                    }
+
+                    var all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
                     all.push(submission);
                     localStorage.setItem('surveyResponses', JSON.stringify(all));
 
                     // HIDE FORM, SHOW THANK YOU
-                    this.style.display = 'none';
-                    const thankYou = document.getElementById(thankYouId);
-                    if (thankYou) {
-                        thankYou.style.display = 'block';
-                    }
+                    form.style.display = 'none';
+                    thankYou.style.display = 'block';
+
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                     console.log('✅ Response saved:', submission);
+
                 } catch (error) {
                     alert('Error saving. Please try again.');
                     btn.disabled = false;
@@ -1705,42 +1513,36 @@
         // UTILITY FUNCTIONS
         // ================================================================
 
-        function viewResponses() {
-            const data = localStorage.getItem('surveyResponses');
-            if (data) {
-                const parsed = JSON.parse(data);
-                console.table(parsed);
-                alert(`📊 Total: ${parsed.length}\nCheck console (F12) for details.`);
-                return parsed;
-            }
-            alert('No responses yet.');
-            return [];
-        }
-
         function exportCSV() {
-            const data = localStorage.getItem('surveyResponses');
+            var data = localStorage.getItem('surveyResponses');
             if (!data || JSON.parse(data).length === 0) {
                 alert('No responses to export.');
                 return;
             }
-            const responses = JSON.parse(data);
-            const allKeys = new Set();
-            responses.forEach(r => Object.keys(r).forEach(k => allKeys.add(k)));
-            const headers = Array.from(allKeys);
-            let csv = headers.join(',') + '\n';
-            responses.forEach(r => {
-                const row = headers.map(h => {
-                    let val = r[h] || '';
+            var responses = JSON.parse(data);
+            var allKeys = new Set();
+            for (var i = 0; i < responses.length; i++) {
+                var keys = Object.keys(responses[i]);
+                for (var j = 0; j < keys.length; j++) {
+                    allKeys.add(keys[j]);
+                }
+            }
+            var headers = Array.from(allKeys);
+            var csv = headers.join(',') + '\n';
+            for (var i = 0; i < responses.length; i++) {
+                var row = [];
+                for (var j = 0; j < headers.length; j++) {
+                    var val = responses[i][headers[j]] || '';
                     if (Array.isArray(val)) val = val.join('; ');
-                    return `"${String(val).replace(/"/g, '""')}"`;
-                });
+                    row.push('"' + String(val).replace(/"/g, '""') + '"');
+                }
                 csv += row.join(',') + '\n';
-            });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
+            }
+            var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
             a.href = url;
-            a.download = `survey_responses_${new Date().toISOString().slice(0,10)}.csv`;
+            a.download = 'survey_responses_' + new Date().toISOString().slice(0, 10) + '.csv';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -1756,8 +1558,7 @@
         }
 
         console.log('🌸 Survey loaded!');
-        console.log('📌 Commands: viewResponses() | exportCSV() | clearAllResponses()');
-        console.log('🔐 Admin password set');
+        console.log('🔐 Admin password: 09123456789');
 
         // Start on Home
         showPage('homePage');
