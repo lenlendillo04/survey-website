@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>Research Survey - IT Impact Study</title>
+    <title>🌸 Research Survey</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
-        /* ===== COMPLETE STYLES ===== */
+        /* ===== SOFT PINK & PASTEL THEME ===== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-family: 'Segoe UI', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         body {
-            background: #f0f4f9;
+            background: #fdf6f0;
             padding: 20px;
             min-height: 100vh;
             display: flex;
@@ -24,65 +24,83 @@
         }
 
         .survey-container {
-            max-width: 900px;
+            max-width: 920px;
             width: 100%;
-            background: white;
-            border-radius: 12px;
+            background: #ffffff;
+            border-radius: 24px;
             padding: 30px 35px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            border: 1px solid #dadce0;
-            animation: slideUp 0.5s ease;
+            box-shadow: 0 8px 40px rgba(233, 196, 196, 0.2);
+            border: 1px solid #fce4e4;
+            animation: softRise 0.6s ease;
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
+        @keyframes softRise {
+            from { opacity: 0; transform: translateY(25px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ===== HEADER ===== */
         .header-icon {
             font-size: 32px;
-            color: #1a73e8;
-            margin-bottom: 10px;
+            color: #e8a0b4;
+            margin-bottom: 6px;
         }
 
         h1 {
-            font-size: clamp(22px, 4vw, 28px);
-            font-weight: 500;
-            color: #202124;
-            margin-bottom: 10px;
-            line-height: 1.3;
+            font-size: clamp(22px, 4vw, 30px);
+            font-weight: 600;
+            color: #4a3a3a;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        h1 i {
+            color: #e8a0b4;
+            margin-right: 8px;
         }
 
         .subtitle {
-            color: #3c4043;
-            font-size: clamp(13px, 1.5vw, 15px);
+            color: #7a6a6a;
+            font-size: clamp(14px, 1.5vw, 16px);
             line-height: 1.6;
-            margin: 8px 0 12px 0;
+            margin: 6px 0 14px 0;
         }
 
+        .subtitle i {
+            color: #e8a0b4;
+            margin-right: 6px;
+        }
+
+        /* ===== LIKERT SCALE ===== */
         .likert-scale {
-            background: #f8f9fa;
-            padding: 10px 16px;
-            border-radius: 8px;
+            background: #fdf6f3;
+            padding: 10px 18px;
+            border-radius: 14px;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 20px;
+            gap: 8px 18px;
             font-size: clamp(12px, 1.2vw, 14px);
-            color: #1a73e8;
+            color: #c28595;
             margin: 12px 0 5px 0;
-            border: 1px solid #e8eaed;
+            border: 1px solid #fce4e4;
         }
 
         .likert-scale span {
-            background: white;
-            padding: 3px 10px;
-            border-radius: 4px;
+            background: #fff;
+            padding: 3px 12px;
+            border-radius: 20px;
+            box-shadow: 0 1px 4px rgba(232, 160, 180, 0.1);
         }
 
+        .likert-scale span strong {
+            color: #d4849a;
+        }
+
+        /* ===== SECTIONS ===== */
         .section {
-            margin-bottom: 30px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #e8eaed;
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #f5e4e4;
         }
 
         .section:last-child {
@@ -92,57 +110,59 @@
         .section h2 {
             font-size: clamp(18px, 2.5vw, 22px);
             font-weight: 500;
-            color: #202124;
-            margin-bottom: 5px;
+            color: #4a3a3a;
+            margin-bottom: 4px;
         }
 
         .section h2 i {
-            color: #1a73e8;
+            color: #e8a0b4;
             margin-right: 10px;
         }
 
         .section-note {
-            color: #5f6368;
+            color: #a08a8a;
             font-size: clamp(13px, 1.2vw, 14px);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
+        /* ===== FORM GROUPS ===== */
         .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .form-group label {
             display: block;
             font-weight: 500;
-            color: #202124;
+            color: #4a3a3a;
             font-size: clamp(14px, 1.3vw, 15px);
             margin-bottom: 8px;
         }
 
         .form-group input[type="text"] {
             width: 100%;
-            padding: 12px 14px;
-            border: 1px solid #dadce0;
-            border-radius: 6px;
+            padding: 12px 16px;
+            border: 1px solid #f0d6d6;
+            border-radius: 12px;
             font-size: clamp(14px, 1.2vw, 15px);
-            background: #fafafa;
+            background: #fcf8f8;
             transition: all 0.2s;
             -webkit-appearance: none;
         }
 
         .form-group input[type="text"]:focus {
             outline: none;
-            border-color: #1a73e8;
-            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
-            background: white;
+            border-color: #e8a0b4;
+            box-shadow: 0 0 0 4px rgba(232, 160, 180, 0.15);
+            background: #ffffff;
         }
 
+        /* ===== RADIO & CHECKBOX ===== */
         .radio-group,
         .checkbox-group {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            padding: 4px 0;
+            gap: 8px;
+            padding: 2px 0;
         }
 
         .radio-group label,
@@ -153,55 +173,65 @@
             align-items: center;
             gap: 12px;
             cursor: pointer;
-            padding: 6px 10px;
-            border-radius: 6px;
+            padding: 6px 12px;
+            border-radius: 10px;
             transition: background 0.2s;
             line-height: 1.4;
+            color: #4a3a3a;
         }
 
         .radio-group label:hover,
         .checkbox-group label:hover {
-            background: #f8f9fa;
+            background: #fdf6f3;
         }
 
         .radio-group input[type="radio"],
         .checkbox-group input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            min-width: 20px;
-            accent-color: #1a73e8;
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            accent-color: #e8a0b4;
             cursor: pointer;
             margin: 0;
         }
 
+        .radio-group i,
+        .checkbox-group i {
+            color: #d4849a;
+            width: 20px;
+            text-align: center;
+        }
+
         .status-hint {
-            color: #d93025;
+            color: #d4849a;
             font-size: clamp(11px, 1vw, 13px);
             font-weight: 500;
-            background: #fce8e6;
-            padding: 2px 10px;
-            border-radius: 12px;
+            background: #fdf0ee;
+            padding: 2px 12px;
+            border-radius: 20px;
             white-space: nowrap;
         }
 
+        /* ===== CONDITIONAL SECTIONS ===== */
         .conditional-section {
-            animation: fadeIn 0.4s ease;
-            background: #f8f9fa;
+            animation: softFade 0.4s ease;
+            background: #fdf6f3;
             padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #1a73e8;
+            border-radius: 16px;
+            border-left: 4px solid #e8a0b4;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+        @keyframes softFade {
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ===== TABLES ===== */
         .table-wrapper {
             overflow-x: auto;
-            margin: 15px 0 10px 0;
+            margin: 12px 0 10px 0;
             -webkit-overflow-scrolling: touch;
-            border-radius: 8px;
+            border-radius: 12px;
         }
 
         .likert-table {
@@ -213,23 +243,22 @@
             border-collapse: collapse;
             font-size: clamp(12px, 1.1vw, 14px);
             background: white;
+            border-radius: 12px;
+            overflow: hidden;
         }
 
         .likert-table th {
-            background: #f1f3f4;
+            background: #fdf6f3;
             padding: 10px 6px;
             text-align: center;
             font-weight: 500;
-            color: #202124;
-            border: 1px solid #dadce0;
-            position: sticky;
-            top: 0;
-            z-index: 5;
+            color: #4a3a3a;
+            border: 1px solid #f5e4e4;
         }
 
         .likert-table td {
             padding: 10px 5px;
-            border: 1px solid #dadce0;
+            border: 1px solid #f5e4e4;
             text-align: center;
             vertical-align: middle;
         }
@@ -237,53 +266,56 @@
         .likert-table td:first-child {
             font-weight: 500;
             width: 45px;
+            color: #4a3a3a;
         }
 
         .likert-table td:nth-child(2) {
             text-align: left;
-            padding: 10px 12px;
+            padding: 10px 14px;
             min-width: 180px;
         }
 
         .likert-table input[type="radio"] {
-            width: 18px;
-            height: 18px;
-            accent-color: #1a73e8;
+            width: 17px;
+            height: 17px;
+            accent-color: #e8a0b4;
             cursor: pointer;
         }
 
         .likert-table tr:hover {
-            background: #f8f9fa;
+            background: #fdf6f3;
         }
 
+        /* ===== BUTTONS ===== */
         .form-actions {
             margin-top: 25px;
             text-align: center;
         }
 
         .submit-btn {
-            background: #1a73e8;
+            background: #e8a0b4;
             color: white;
             border: none;
             padding: clamp(14px, 2vw, 18px) clamp(30px, 4vw, 50px);
             font-size: clamp(16px, 1.5vw, 18px);
             font-weight: 500;
-            border-radius: 8px;
+            border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s;
             letter-spacing: 0.3px;
             width: 100%;
             max-width: 400px;
+            box-shadow: 0 4px 15px rgba(232, 160, 180, 0.25);
         }
 
         .submit-btn:hover {
-            background: #1557b0;
+            background: #d4849a;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+            box-shadow: 0 6px 25px rgba(232, 160, 180, 0.35);
         }
 
         .submit-btn:disabled {
-            opacity: 0.7;
+            opacity: 0.6;
             cursor: not-allowed;
             transform: none;
         }
@@ -292,71 +324,95 @@
             margin-right: 8px;
         }
 
+        /* ===== THANK YOU ===== */
         .thank-you {
-            background: #e6f4ea;
-            color: #1e7e34;
+            background: #fdf6f3;
+            color: #4a3a3a;
             padding: 40px 30px;
-            border-radius: 8px;
+            border-radius: 16px;
             text-align: center;
             margin-top: 20px;
-            border: 1px solid #b7e1cd;
+            border: 1px solid #f5e4e4;
             display: none;
         }
 
         .thank-you i {
             font-size: 48px;
+            color: #e8a0b4;
             display: block;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .thank-you h2 {
             font-size: 24px;
-            margin-bottom: 10px;
-            color: #1e7e34;
+            margin-bottom: 8px;
+            color: #4a3a3a;
         }
 
         .thank-you p {
             font-size: 16px;
-            color: #2d7a4a;
+            color: #7a6a6a;
             max-width: 500px;
             margin: 0 auto;
             line-height: 1.6;
         }
 
         .thank-you .privacy-note {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #b7e1cd;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #f5e4e4;
             font-size: 14px;
-            color: #3c8d5a;
+            color: #a08a8a;
         }
 
         .thank-you .privacy-note i {
             font-size: 18px;
             display: inline;
             margin: 0 5px;
+            color: #e8a0b4;
         }
 
+        /* ===== FOOTER ===== */
         .survey-footer {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #e8eaed;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #f5e4e4;
             text-align: center;
             font-size: 13px;
-            color: #5f6368;
+            color: #b09a9a;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 20px;
         }
 
+        .survey-footer i {
+            margin-right: 5px;
+            color: #e8a0b4;
+        }
+
+        .survey-footer a {
+            color: #d4849a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .survey-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== CHOICE CARDS ===== */
         .choice-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
             margin: 15px 0 10px 0;
         }
 
         .choice-card {
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 30px 20px;
+            background: #fdf6f3;
+            border-radius: 16px;
+            padding: 28px 22px;
             text-align: center;
             border: 2px solid transparent;
             transition: all 0.3s ease;
@@ -367,38 +423,39 @@
         }
 
         .choice-card:hover {
-            border-color: #1a73e8;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.12);
+            border-color: #e8a0b4;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(232, 160, 180, 0.15);
             background: white;
         }
 
         .choice-card .card-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
+            font-size: 38px;
+            margin-bottom: 8px;
         }
 
-        .choice-card .card-icon.blue {
-            color: #1a73e8;
+        .choice-card .card-icon.rose {
+            color: #e8a0b4;
         }
-
-        .choice-card .card-icon.orange {
-            color: #ea8600;
+        .choice-card .card-icon.peach {
+            color: #f0b8a0;
         }
-
-        .choice-card .card-icon.green {
-            color: #34a853;
+        .choice-card .card-icon.mint {
+            color: #a8c9b8;
+        }
+        .choice-card .card-icon.lavender {
+            color: #c9b8d4;
         }
 
         .choice-card h3 {
             font-size: 20px;
             font-weight: 600;
-            color: #202124;
-            margin-bottom: 8px;
+            color: #4a3a3a;
+            margin-bottom: 6px;
         }
 
         .choice-card p {
-            color: #5f6368;
+            color: #7a6a6a;
             font-size: 14px;
             line-height: 1.5;
         }
@@ -408,33 +465,34 @@
             padding: 4px 14px;
             border-radius: 20px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             margin-top: 8px;
         }
 
-        .badge.blue {
-            background: #e8f0fe;
-            color: #1a73e8;
+        .badge.rose {
+            background: #fdf0ee;
+            color: #d4849a;
         }
-        .badge.orange {
-            background: #fef3e2;
-            color: #ea8600;
+        .badge.peach {
+            background: #fdf0ea;
+            color: #d48a6a;
         }
-        .badge.green {
-            background: #e6f4ea;
-            color: #34a853;
+        .badge.mint {
+            background: #eaf5f0;
+            color: #6a9a8a;
         }
 
         .hidden {
             display: none !important;
         }
 
+        /* ===== BACK BUTTON ===== */
         .back-btn {
             display: inline-block;
-            color: #1a73e8;
+            color: #d4849a;
             text-decoration: none;
             font-weight: 500;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             font-size: 14px;
             cursor: pointer;
         }
@@ -447,45 +505,183 @@
             margin-right: 6px;
         }
 
+        /* ===== MOBILE PROGRESS ===== */
         .mobile-progress {
             display: none;
-            background: #f8f9fa;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            background: #fdf6f3;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
         }
 
         .progress-bar {
             flex: 1;
             height: 6px;
-            background: #e8eaed;
-            border-radius: 3px;
+            background: #f0d6d6;
+            border-radius: 10px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #1a73e8, #34a853);
-            border-radius: 3px;
+            background: linear-gradient(90deg, #e8a0b4, #d4849a);
+            border-radius: 10px;
             transition: width 0.5s ease;
         }
 
         #progressText {
             font-size: 13px;
-            color: #5f6368;
+            color: #7a6a6a;
             font-weight: 500;
             white-space: nowrap;
         }
 
+        /* ===== DASHBOARD STYLES ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin: 15px 0;
+        }
+
+        .stat-box {
+            background: #fdf6f3;
+            padding: 18px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .stat-box .num {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4849a;
+        }
+
+        .stat-box .label {
+            font-size: 13px;
+            color: #7a6a6a;
+            margin-top: 4px;
+        }
+
+        .response-item {
+            background: #fdf6f3;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 3px solid #e8a0b4;
+        }
+
+        .response-item .meta {
+            font-size: 13px;
+            color: #7a6a6a;
+            margin-bottom: 4px;
+        }
+
+        .response-item .data {
+            font-size: 14px;
+            color: #4a3a3a;
+            word-break: break-word;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .dashboard-actions button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-export {
+            background: #e8a0b4;
+            color: white;
+        }
+        .btn-export:hover {
+            background: #d4849a;
+        }
+
+        .btn-clear {
+            background: #f0d6d6;
+            color: #7a5a5a;
+        }
+        .btn-clear:hover {
+            background: #e8c4c4;
+        }
+
+        .btn-back {
+            background: #f0eaea;
+            color: #4a3a3a;
+        }
+        .btn-back:hover {
+            background: #e4d8d8;
+        }
+
+        /* ===== PASSWORD ===== */
+        .password-box {
+            background: #fdf6f3;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .password-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #f0d6d6;
+            border-radius: 12px;
+            font-size: 16px;
+            margin: 12px 0;
+            background: white;
+        }
+
+        .password-box input:focus {
+            outline: none;
+            border-color: #e8a0b4;
+            box-shadow: 0 0 0 4px rgba(232, 160, 180, 0.15);
+        }
+
+        .password-box button {
+            background: #e8a0b4;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .password-box button:hover {
+            background: #d4849a;
+        }
+
+        .password-error {
+            color: #d4849a;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             body {
                 padding: 10px;
-                background: white;
+                background: #ffffff;
             }
             .survey-container {
-                padding: 20px;
+                padding: 18px;
                 border-radius: 0;
                 box-shadow: none;
                 border: none;
@@ -497,10 +693,10 @@
                 grid-template-columns: 1fr;
             }
             .likert-table {
-                min-width: 500px;
+                min-width: 480px;
             }
             .likert-table td:nth-child(2) {
-                min-width: 140px;
+                min-width: 120px;
                 font-size: 12px;
             }
             .likert-table td,
@@ -509,19 +705,22 @@
                 font-size: 11px;
             }
             .conditional-section {
-                padding: 15px;
-                margin: 0 -10px;
+                padding: 14px;
+                margin: 0 -8px;
                 border-radius: 0;
             }
             .status-hint {
-                font-size: 11px;
+                font-size: 10px;
                 white-space: normal;
             }
             .thank-you {
-                padding: 30px 20px;
+                padding: 28px 18px;
             }
             .thank-you h2 {
                 font-size: 20px;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
             }
         }
 
@@ -533,10 +732,10 @@
                 font-size: 18px;
             }
             .likert-table {
-                min-width: 400px;
+                min-width: 360px;
             }
             .likert-table td:nth-child(2) {
-                min-width: 100px;
+                min-width: 90px;
                 font-size: 11px;
             }
             .likert-table td,
@@ -549,13 +748,16 @@
                 height: 14px;
             }
             .choice-card {
-                padding: 20px 15px;
+                padding: 18px 14px;
             }
             .choice-card .card-icon {
-                font-size: 32px;
+                font-size: 28px;
             }
             .choice-card h3 {
                 font-size: 17px;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -563,109 +765,107 @@
 <body>
     <div class="survey-container" id="app">
 
-        <!-- ============================================================ -->
-        <!-- SECTION 1: HOME PAGE (CHOICE: INDIVIDUAL OR ORGANIZATION)     -->
-        <!-- ============================================================ -->
+        <!-- ===== HOME PAGE ===== -->
         <div id="homePage">
-            <div class="header-icon"><i class="fas fa-clipboard-list"></i></div>
-            <h1>📊 Research Survey</h1>
+            <div class="header-icon"><i class="fas fa-leaf"></i></div>
+            <h1><i class="fas fa-clipboard-list"></i> Research Survey</h1>
             <p class="subtitle">
-                <strong>IT's Impact on People and Businesses</strong><br />
-                Please select the survey that applies to you:
+                <i class="fas fa-seedling"></i>
+                <strong>IT's Impact on People &amp; Businesses</strong><br />
+                Please pick the survey that fits you best.
             </p>
 
             <div class="choice-grid">
-                <!-- INDIVIDUAL SURVEY -->
                 <div class="choice-card" onclick="showIndividualChoice()">
-                    <div class="card-icon blue"><i class="fas fa-user"></i></div>
+                    <div class="card-icon rose"><i class="fas fa-user-astronaut"></i></div>
                     <h3>For Individuals</h3>
-                    <p>Students or Employees. Share your personal experience with technology.</p>
-                    <span class="badge blue">👨‍🎓 Students &amp; 👨‍💼 Employees</span>
+                    <p>Students or Employees. Share your tech journey.</p>
+                    <span class="badge rose">🌸 Students &amp; Employees</span>
                 </div>
 
-                <!-- ORGANIZATION SURVEY -->
                 <div class="choice-card" onclick="showOrganizationSurvey()">
-                    <div class="card-icon orange"><i class="fas fa-building"></i></div>
+                    <div class="card-icon peach"><i class="fas fa-building-columns"></i></div>
                     <h3>For Organizations</h3>
                     <p>Companies, Schools, or Government Offices.</p>
-                    <span class="badge orange">🏢 Organizations</span>
+                    <span class="badge peach">🏛️ Organizations</span>
+                </div>
+
+                <div class="choice-card" onclick="showDashboard()">
+                    <div class="card-icon lavender"><i class="fas fa-chart-pie"></i></div>
+                    <h3>📊 Admin Dashboard</h3>
+                    <p>View all responses &amp; analytics.</p>
+                    <span class="badge rose">🔐 Admin</span>
                 </div>
             </div>
 
             <div class="survey-footer">
-                <i class="fas fa-lock"></i> Responses are secure &amp; confidential
-                &nbsp;|&nbsp; <i class="fas fa-clock"></i> 5-10 minutes
+                <span><i class="fas fa-lock"></i> Secure &amp; private</span>
+                <span><i class="fas fa-clock"></i> Takes ~5–10 min</span>
+                <span><i class="fas fa-heart" style="color:#e8a0b4;"></i> Your voice matters</span>
             </div>
         </div>
 
-        <!-- ============================================================ -->
-        <!-- SECTION 2: INDIVIDUAL CHOICE (STUDENT OR EMPLOYEE)           -->
-        <!-- ============================================================ -->
+        <!-- ===== INDIVIDUAL CHOICE ===== -->
         <div id="individualChoicePage" class="hidden">
-            <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back to Home</a>
-            <div class="header-icon"><i class="fas fa-user"></i></div>
+            <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
+            <div class="header-icon"><i class="fas fa-user-astronaut"></i></div>
             <h1>👤 Individual Survey</h1>
-            <p class="subtitle">Please select your status to continue:</p>
+            <p class="subtitle">Choose your role to continue:</p>
 
             <div class="choice-grid">
                 <div class="choice-card" onclick="showStudentSurvey()">
-                    <div class="card-icon green"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="card-icon mint"><i class="fas fa-graduation-cap"></i></div>
                     <h3>Student</h3>
-                    <p>For students currently enrolled in school.</p>
-                    <span class="badge green">📚 Student</span>
+                    <p>Currently enrolled in school.</p>
+                    <span class="badge mint">📚 Student</span>
                 </div>
 
                 <div class="choice-card" onclick="showEmployeeSurvey()">
-                    <div class="card-icon blue"><i class="fas fa-briefcase"></i></div>
+                    <div class="card-icon rose"><i class="fas fa-briefcase"></i></div>
                     <h3>Employee</h3>
-                    <p>For employees currently working.</p>
-                    <span class="badge blue">💼 Employee</span>
+                    <p>Currently working.</p>
+                    <span class="badge rose">💼 Employee</span>
                 </div>
             </div>
         </div>
 
-        <!-- ============================================================ -->
-        <!-- SECTION 3: INDIVIDUAL - STUDENT SURVEY                       -->
-        <!-- ============================================================ -->
+        <!-- ===== STUDENT SURVEY ===== -->
         <div id="studentSurveyPage" class="hidden">
             <a class="back-btn" onclick="showIndividualChoice()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <!-- Mobile Progress Bar -->
             <div class="mobile-progress" id="studentProgress">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="studentProgressFill" style="width: 0%;"></div>
-                </div>
+                <div class="progress-bar"><div class="progress-fill" id="studentProgressFill"></div></div>
                 <span id="studentProgressText">0% Complete</span>
             </div>
 
-            <h1><i class="fas fa-graduation-cap" style="color:#1a73e8;"></i> Student Survey</h1>
+            <h1><i class="fas fa-graduation-cap" style="color:#e8a0b4;"></i> Student Survey</h1>
 
             <div class="likert-scale">
-                <span><strong>5</strong> - Strongly Agree</span>
-                <span><strong>4</strong> - Agree</span>
-                <span><strong>3</strong> - Neutral</span>
-                <span><strong>2</strong> - Disagree</span>
-                <span><strong>1</strong> - Strongly Disagree</span>
+                <span><strong>5</strong> Strongly Agree</span>
+                <span><strong>4</strong> Agree</span>
+                <span><strong>3</strong> Neutral</span>
+                <span><strong>2</strong> Disagree</span>
+                <span><strong>1</strong> Strongly Disagree</span>
             </div>
 
             <form id="studentForm" novalidate>
-                <!-- Demographic Profile -->
+                <!-- Profile -->
                 <div class="section">
-                    <h2><i class="fas fa-id-card"></i> Demographic Profile</h2>
+                    <h2><i class="fas fa-id-card"></i> About You</h2>
                     <div class="form-group">
-                        <label>Name (optional):</label>
-                        <input type="text" name="s_name" placeholder="Enter your name (optional)" />
+                        <label>Name <span style="color:#b09a9a;font-weight:400;">(optional)</span></label>
+                        <input type="text" name="s_name" placeholder="Your name (optional)" />
                     </div>
                     <div class="form-group">
-                        <label>Age:</label>
+                        <label>Age</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="s_age" value="15-20" required /> 15 - 20 years old</label>
-                            <label><input type="radio" name="s_age" value="21-25" /> 21 - 25 years old</label>
-                            <label><input type="radio" name="s_age" value="26-above" /> 26 years old and above</label>
+                            <label><input type="radio" name="s_age" value="15-20" required /> 15 – 20</label>
+                            <label><input type="radio" name="s_age" value="21-25" /> 21 – 25</label>
+                            <label><input type="radio" name="s_age" value="26-above" /> 26+</label>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Gender:</label>
+                        <label>Gender</label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_gender" value="Female" required /> Female</label>
                             <label><input type="radio" name="s_gender" value="Male" /> Male</label>
@@ -675,41 +875,41 @@
                     </div>
                 </div>
 
-                <!-- Technology Usage -->
+                <!-- Tech Usage -->
                 <div class="section">
-                    <h2><i class="fas fa-laptop"></i> Technology Usage</h2>
+                    <h2><i class="fas fa-laptop"></i> Tech Habits</h2>
 
                     <div class="form-group">
-                        <label>1. Which digital devices do you personally own and use daily? (Check all that apply):</label>
+                        <label>1. Which devices do you own &amp; use daily? <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
-                            <label><input type="checkbox" name="s_devices" value="Smartphone" /> Smartphone</label>
-                            <label><input type="checkbox" name="s_devices" value="Smart Watch" /> Smart Watch</label>
-                            <label><input type="checkbox" name="s_devices" value="Laptop/Desktop" /> Laptop / Desktop Computer</label>
-                            <label><input type="checkbox" name="s_devices" value="Tablet/iPad" /> Tablet / iPad</label>
+                            <label><input type="checkbox" name="s_devices" value="Smartphone" /> <i class="fas fa-mobile-alt"></i> Smartphone</label>
+                            <label><input type="checkbox" name="s_devices" value="Smart Watch" /> <i class="fas fa-clock"></i> Smart Watch</label>
+                            <label><input type="checkbox" name="s_devices" value="Laptop/Desktop" /> <i class="fas fa-laptop"></i> Laptop / Desktop</label>
+                            <label><input type="checkbox" name="s_devices" value="Tablet/iPad" /> <i class="fas fa-tablet-alt"></i> Tablet / iPad</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>2. How many hours do you spend using IT everyday for school?</label>
+                        <label>2. Daily IT usage for school?</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="s_hours" value="Less than 3" required /> Less than 3 hours</label>
-                            <label><input type="radio" name="s_hours" value="3 to 6" /> 3 to 6 hours</label>
-                            <label><input type="radio" name="s_hours" value="7 to 10" /> 7 to 10 hours</label>
-                            <label><input type="radio" name="s_hours" value="More than 10" /> More than 10 hours</label>
+                            <label><input type="radio" name="s_hours" value="Less than 3" required /> Under 3 hours</label>
+                            <label><input type="radio" name="s_hours" value="3 to 6" /> 3 – 6 hours</label>
+                            <label><input type="radio" name="s_hours" value="7 to 10" /> 7 – 10 hours</label>
+                            <label><input type="radio" name="s_hours" value="More than 10" /> 10+ hours</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>3. Who pays for your monthly internet load or subscription?</label>
+                        <label>3. Who covers your internet?</label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_internet_payer" value="Parents/Family" required /> Parents / Family</label>
-                            <label><input type="radio" name="s_internet_payer" value="Personally funded" /> Personally funded</label>
-                            <label><input type="radio" name="s_internet_payer" value="Company/School" /> Company / School allowance</label>
+                            <label><input type="radio" name="s_internet_payer" value="Personally funded" /> Myself</label>
+                            <label><input type="radio" name="s_internet_payer" value="Company/School" /> Company / School</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Current Year Level:</label>
+                        <label>Year Level</label>
                         <div class="radio-group">
                             <label><input type="radio" name="s_year_level" value="Junior High School" required /> Junior High School</label>
                             <label><input type="radio" name="s_year_level" value="Senior High School" /> Senior High School</label>
@@ -718,81 +918,81 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Current Learning Setup:</label>
+                        <label>Learning Setup</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="s_setup" value="Pure Online" required /> Pure Online / Distance Learning</label>
-                            <label><input type="radio" name="s_setup" value="Face-to-Face" /> Face-to-Face (On-campus)</label>
-                            <label><input type="radio" name="s_setup" value="Hybrid" /> Hybrid / Blended Learning</label>
+                            <label><input type="radio" name="s_setup" value="Pure Online" required /> Pure Online</label>
+                            <label><input type="radio" name="s_setup" value="Face-to-Face" /> Face-to-Face</label>
+                            <label><input type="radio" name="s_setup" value="Hybrid" /> Hybrid / Blended</label>
                         </div>
                     </div>
                 </div>
 
-                <!-- Table I: Student Likert -->
+                <!-- Table I -->
                 <div class="section">
-                    <h3 style="font-size:18px;color:#202124;">Table I. Impact of Technology on Students</h3>
-                    <p style="color:#5f6368;font-size:14px;margin-bottom:10px;">Rate the following statements based on your experience:</p>
+                    <h3 style="font-size:18px;color:#4a3a3a;">📋 Table I. Tech Impact on Students</h3>
+                    <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate each statement honestly:</p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
-                                <thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+                                <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
-                                    <tr><td>1</td><td>Using computers and the internet helps me finish my school assignments much faster.</td>
+                                    <tr><td>1</td><td>Computers &amp; internet help me finish assignments faster.</td>
                                         <td><input type="radio" name="s_q1" value="5" /></td>
                                         <td><input type="radio" name="s_q1" value="4" /></td>
                                         <td><input type="radio" name="s_q1" value="3" /></td>
                                         <td><input type="radio" name="s_q1" value="2" /></td>
                                         <td><input type="radio" name="s_q1" value="1" /></td>
                                     </tr>
-                                    <tr><td>2</td><td>Online learning tools and educational websites make it easier for me to understand my lessons.</td>
+                                    <tr><td>2</td><td>Online tools make lessons easier to understand.</td>
                                         <td><input type="radio" name="s_q2" value="5" /></td>
                                         <td><input type="radio" name="s_q2" value="4" /></td>
                                         <td><input type="radio" name="s_q2" value="3" /></td>
                                         <td><input type="radio" name="s_q2" value="2" /></td>
                                         <td><input type="radio" name="s_q2" value="1" /></td>
                                     </tr>
-                                    <tr><td>3</td><td>I feel stressed or overwhelmed because of the constant notifications and online school tasks.</td>
+                                    <tr><td>3</td><td>I feel stressed by constant notifications &amp; online tasks.</td>
                                         <td><input type="radio" name="s_q3" value="5" /></td>
                                         <td><input type="radio" name="s_q3" value="4" /></td>
                                         <td><input type="radio" name="s_q3" value="3" /></td>
                                         <td><input type="radio" name="s_q3" value="2" /></td>
                                         <td><input type="radio" name="s_q3" value="1" /></td>
                                     </tr>
-                                    <tr><td>4</td><td>I find it difficult to focus on studying because digital apps and social media distract me easily.</td>
+                                    <tr><td>4</td><td>Digital distractions make it hard to focus.</td>
                                         <td><input type="radio" name="s_q4" value="5" /></td>
                                         <td><input type="radio" name="s_q4" value="4" /></td>
                                         <td><input type="radio" name="s_q4" value="3" /></td>
                                         <td><input type="radio" name="s_q4" value="2" /></td>
                                         <td><input type="radio" name="s_q4" value="1" /></td>
                                     </tr>
-                                    <tr><td>5</td><td>I struggle to afford the internet load or data packages needed for my online requirements.</td>
+                                    <tr><td>5</td><td>I struggle to afford internet/data for school.</td>
                                         <td><input type="radio" name="s_q5" value="5" /></td>
                                         <td><input type="radio" name="s_q5" value="4" /></td>
                                         <td><input type="radio" name="s_q5" value="3" /></td>
                                         <td><input type="radio" name="s_q5" value="2" /></td>
                                         <td><input type="radio" name="s_q5" value="1" /></td>
                                     </tr>
-                                    <tr><td>6</td><td>Slow internet connections or power outages frequently disrupt my online classes.</td>
+                                    <tr><td>6</td><td>Slow internet or power outages disrupt my classes.</td>
                                         <td><input type="radio" name="s_q6" value="5" /></td>
                                         <td><input type="radio" name="s_q6" value="4" /></td>
                                         <td><input type="radio" name="s_q6" value="3" /></td>
                                         <td><input type="radio" name="s_q6" value="2" /></td>
                                         <td><input type="radio" name="s_q6" value="1" /></td>
                                     </tr>
-                                    <tr><td>7</td><td>Spending too much time on my gadgets cuts into my sleep schedule and resting hours.</td>
+                                    <tr><td>7</td><td>Screen time cuts into my sleep.</td>
                                         <td><input type="radio" name="s_q7" value="5" /></td>
                                         <td><input type="radio" name="s_q7" value="4" /></td>
                                         <td><input type="radio" name="s_q7" value="3" /></td>
                                         <td><input type="radio" name="s_q7" value="2" /></td>
                                         <td><input type="radio" name="s_q7" value="1" /></td>
                                     </tr>
-                                    <tr><td>8</td><td>I feel anxious or uncomfortable when I do not have access to my phone or the internet.</td>
+                                    <tr><td>8</td><td>I feel anxious without my phone or internet.</td>
                                         <td><input type="radio" name="s_q8" value="5" /></td>
                                         <td><input type="radio" name="s_q8" value="4" /></td>
                                         <td><input type="radio" name="s_q8" value="3" /></td>
                                         <td><input type="radio" name="s_q8" value="2" /></td>
                                         <td><input type="radio" name="s_q8" value="1" /></td>
                                     </tr>
-                                    <tr><td>9</td><td>Technology has improved my personal lifestyle, making shopping, banking, and entertainment much better.</td>
+                                    <tr><td>9</td><td>Tech has improved my lifestyle (shopping, banking, etc.).</td>
                                         <td><input type="radio" name="s_q9" value="5" /></td>
                                         <td><input type="radio" name="s_q9" value="4" /></td>
                                         <td><input type="radio" name="s_q9" value="3" /></td>
@@ -806,63 +1006,58 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit Response</button>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit</button>
                 </div>
 
                 <div class="thank-you" id="studentThankYou">
                     <i class="fas fa-check-circle"></i>
-                    <h2>Thank You for Your Response! 🎉</h2>
-                    <p>Your valuable feedback as a student has been recorded successfully.</p>
+                    <h2>Thank You! 🌸</h2>
+                    <p>Your voice matters. Your response has been recorded.</p>
                     <div class="privacy-note">
                         <i class="fas fa-shield-alt"></i>
-                        <strong>Privacy Notice:</strong> All responses are kept strictly confidential and will only be used for research purposes. Your identity will remain anonymous, and individual responses will not be disclosed to any third party.
+                        <strong>Privacy:</strong> Your answers are confidential and anonymous.
                     </div>
                 </div>
             </form>
         </div>
 
-        <!-- ============================================================ -->
-        <!-- SECTION 4: INDIVIDUAL - EMPLOYEE SURVEY                      -->
-        <!-- ============================================================ -->
+        <!-- ===== EMPLOYEE SURVEY ===== -->
         <div id="employeeSurveyPage" class="hidden">
             <a class="back-btn" onclick="showIndividualChoice()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <!-- Mobile Progress Bar -->
             <div class="mobile-progress" id="employeeProgress">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="employeeProgressFill" style="width: 0%;"></div>
-                </div>
+                <div class="progress-bar"><div class="progress-fill" id="employeeProgressFill"></div></div>
                 <span id="employeeProgressText">0% Complete</span>
             </div>
 
-            <h1><i class="fas fa-briefcase" style="color:#1a73e8;"></i> Employee Survey</h1>
+            <h1><i class="fas fa-briefcase" style="color:#e8a0b4;"></i> Employee Survey</h1>
 
             <div class="likert-scale">
-                <span><strong>5</strong> - Strongly Agree</span>
-                <span><strong>4</strong> - Agree</span>
-                <span><strong>3</strong> - Neutral</span>
-                <span><strong>2</strong> - Disagree</span>
-                <span><strong>1</strong> - Strongly Disagree</span>
+                <span><strong>5</strong> Strongly Agree</span>
+                <span><strong>4</strong> Agree</span>
+                <span><strong>3</strong> Neutral</span>
+                <span><strong>2</strong> Disagree</span>
+                <span><strong>1</strong> Strongly Disagree</span>
             </div>
 
             <form id="employeeForm" novalidate>
-                <!-- Demographic Profile -->
+                <!-- Profile -->
                 <div class="section">
-                    <h2><i class="fas fa-id-card"></i> Demographic Profile</h2>
+                    <h2><i class="fas fa-id-card"></i> About You</h2>
                     <div class="form-group">
-                        <label>Name (optional):</label>
-                        <input type="text" name="e_name" placeholder="Enter your name (optional)" />
+                        <label>Name <span style="color:#b09a9a;font-weight:400;">(optional)</span></label>
+                        <input type="text" name="e_name" placeholder="Your name (optional)" />
                     </div>
                     <div class="form-group">
-                        <label>Age:</label>
+                        <label>Age</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="e_age" value="15-20" required /> 15 - 20 years old</label>
-                            <label><input type="radio" name="e_age" value="21-25" /> 21 - 25 years old</label>
-                            <label><input type="radio" name="e_age" value="26-above" /> 26 years old and above</label>
+                            <label><input type="radio" name="e_age" value="15-20" required /> 15 – 20</label>
+                            <label><input type="radio" name="e_age" value="21-25" /> 21 – 25</label>
+                            <label><input type="radio" name="e_age" value="26-above" /> 26+</label>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Gender:</label>
+                        <label>Gender</label>
                         <div class="radio-group">
                             <label><input type="radio" name="e_gender" value="Female" required /> Female</label>
                             <label><input type="radio" name="e_gender" value="Male" /> Male</label>
@@ -872,127 +1067,127 @@
                     </div>
                 </div>
 
-                <!-- Technology Usage -->
+                <!-- Tech Usage -->
                 <div class="section">
-                    <h2><i class="fas fa-laptop"></i> Technology Usage</h2>
+                    <h2><i class="fas fa-laptop"></i> Tech Habits</h2>
 
                     <div class="form-group">
-                        <label>1. Which digital devices do you personally own and use daily? (Check all that apply):</label>
+                        <label>1. Which devices do you own &amp; use daily? <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
-                            <label><input type="checkbox" name="e_devices" value="Smartphone" /> Smartphone</label>
-                            <label><input type="checkbox" name="e_devices" value="Smart Watch" /> Smart Watch</label>
-                            <label><input type="checkbox" name="e_devices" value="Laptop/Desktop" /> Laptop / Desktop Computer</label>
-                            <label><input type="checkbox" name="e_devices" value="Tablet/iPad" /> Tablet / iPad</label>
+                            <label><input type="checkbox" name="e_devices" value="Smartphone" /> <i class="fas fa-mobile-alt"></i> Smartphone</label>
+                            <label><input type="checkbox" name="e_devices" value="Smart Watch" /> <i class="fas fa-clock"></i> Smart Watch</label>
+                            <label><input type="checkbox" name="e_devices" value="Laptop/Desktop" /> <i class="fas fa-laptop"></i> Laptop / Desktop</label>
+                            <label><input type="checkbox" name="e_devices" value="Tablet/iPad" /> <i class="fas fa-tablet-alt"></i> Tablet / iPad</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>2. How many hours do you spend using IT everyday for work?</label>
+                        <label>2. Daily IT usage for work?</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="e_hours" value="Less than 3" required /> Less than 3 hours</label>
-                            <label><input type="radio" name="e_hours" value="3 to 6" /> 3 to 6 hours</label>
-                            <label><input type="radio" name="e_hours" value="7 to 10" /> 7 to 10 hours</label>
-                            <label><input type="radio" name="e_hours" value="More than 10" /> More than 10 hours</label>
+                            <label><input type="radio" name="e_hours" value="Less than 3" required /> Under 3 hours</label>
+                            <label><input type="radio" name="e_hours" value="3 to 6" /> 3 – 6 hours</label>
+                            <label><input type="radio" name="e_hours" value="7 to 10" /> 7 – 10 hours</label>
+                            <label><input type="radio" name="e_hours" value="More than 10" /> 10+ hours</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>3. Who pays for your monthly internet load or subscription?</label>
+                        <label>3. Who covers your internet?</label>
                         <div class="radio-group">
                             <label><input type="radio" name="e_internet_payer" value="Parents/Family" required /> Parents / Family</label>
-                            <label><input type="radio" name="e_internet_payer" value="Personally funded" /> Personally funded</label>
-                            <label><input type="radio" name="e_internet_payer" value="Company/School" /> Company / School allowance</label>
+                            <label><input type="radio" name="e_internet_payer" value="Personally funded" /> Myself</label>
+                            <label><input type="radio" name="e_internet_payer" value="Company/School" /> Company / School</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Job Title / Position:</label>
-                        <input type="text" name="e_job_title" placeholder="Enter your job title" />
+                        <label>Job Title</label>
+                        <input type="text" name="e_job_title" placeholder="Your job title" />
                     </div>
 
                     <div class="form-group">
-                        <label>Type of Industry (Check all that apply):</label>
+                        <label>Industry <span style="color:#b09a9a;font-weight:400;">(check all)</span></label>
                         <div class="checkbox-group">
-                            <label><input type="checkbox" name="e_industry" value="Education" /> Education / School Administration</label>
+                            <label><input type="checkbox" name="e_industry" value="Education" /> Education</label>
                             <label><input type="checkbox" name="e_industry" value="BPO" /> BPO / Call Center</label>
                             <label><input type="checkbox" name="e_industry" value="Retail" /> Retail / Wholesale</label>
-                            <label><input type="checkbox" name="e_industry" value="Banking" /> Banking / Finance / Insurance</label>
-                            <label><input type="checkbox" name="e_industry" value="Government" /> Government Office / Public Service</label>
-                            <label><input type="checkbox" name="e_industry" value="Food Service" /> Food Service / Restaurant / Hospitality</label>
+                            <label><input type="checkbox" name="e_industry" value="Banking" /> Banking / Finance</label>
+                            <label><input type="checkbox" name="e_industry" value="Government" /> Government</label>
+                            <label><input type="checkbox" name="e_industry" value="Food Service" /> Food / Hospitality</label>
                             <label><input type="checkbox" name="e_industry" value="IT" /> Information Technology</label>
-                            <label><input type="text" name="e_industry_other" placeholder="Other (please specify)" style="width:100%;margin-top:5px;" /></label>
+                            <label><input type="text" name="e_industry_other" placeholder="Other..." style="width:100%;margin-top:5px;" /></label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Hours spent facing a screen per day:</label>
+                        <label>Daily screen time</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="e_screen_hours" value="1-4" required /> 1 - 4 hours</label>
-                            <label><input type="radio" name="e_screen_hours" value="5-8" /> 5 - 8 hours</label>
-                            <label><input type="radio" name="e_screen_hours" value="More than 8" /> More than 8 hours</label>
+                            <label><input type="radio" name="e_screen_hours" value="1-4" required /> 1 – 4 hours</label>
+                            <label><input type="radio" name="e_screen_hours" value="5-8" /> 5 – 8 hours</label>
+                            <label><input type="radio" name="e_screen_hours" value="More than 8" /> 8+ hours</label>
                         </div>
                     </div>
                 </div>
 
-                <!-- Table II: Employee Likert -->
+                <!-- Table II -->
                 <div class="section">
-                    <h3 style="font-size:18px;color:#202124;">Table II. Impact of Technology on Employees</h3>
-                    <p style="color:#5f6368;font-size:14px;margin-bottom:10px;">Rate the following statements based on your experience:</p>
+                    <h3 style="font-size:18px;color:#4a3a3a;">📋 Table II. Tech Impact on Employees</h3>
+                    <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate each statement honestly:</p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
-                                <thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+                                <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
-                                    <tr><td>1</td><td>Digital tools (like email and work software) help me complete my daily jobs more efficiently.</td>
+                                    <tr><td>1</td><td>Digital tools help me work more efficiently.</td>
                                         <td><input type="radio" name="e_q1" value="5" /></td>
                                         <td><input type="radio" name="e_q1" value="4" /></td>
                                         <td><input type="radio" name="e_q1" value="3" /></td>
                                         <td><input type="radio" name="e_q1" value="2" /></td>
                                         <td><input type="radio" name="e_q1" value="1" /></td>
                                     </tr>
-                                    <tr><td>2</td><td>Information technology allows me to communicate and collaborate easily with my co-workers.</td>
+                                    <tr><td>2</td><td>IT helps me collaborate with coworkers.</td>
                                         <td><input type="radio" name="e_q2" value="5" /></td>
                                         <td><input type="radio" name="e_q2" value="4" /></td>
                                         <td><input type="radio" name="e_q2" value="3" /></td>
                                         <td><input type="radio" name="e_q2" value="2" /></td>
                                         <td><input type="radio" name="e_q2" value="1" /></td>
                                     </tr>
-                                    <tr><td>3</td><td>I feel worried that new technologies, like artificial intelligence, might replace my job in the future.</td>
+                                    <tr><td>3</td><td>I worry AI might replace my job.</td>
                                         <td><input type="radio" name="e_q3" value="5" /></td>
                                         <td><input type="radio" name="e_q3" value="4" /></td>
                                         <td><input type="radio" name="e_q3" value="3" /></td>
                                         <td><input type="radio" name="e_q3" value="2" /></td>
                                         <td><input type="radio" name="e_q3" value="1" /></td>
                                     </tr>
-                                    <tr><td>4</td><td>I experience workplace stress because I am expected to answer work messages even after office hours.</td>
+                                    <tr><td>4</td><td>I feel stress from after-hours work messages.</td>
                                         <td><input type="radio" name="e_q4" value="5" /></td>
                                         <td><input type="radio" name="e_q4" value="4" /></td>
                                         <td><input type="radio" name="e_q4" value="3" /></td>
                                         <td><input type="radio" name="e_q4" value="2" /></td>
                                         <td><input type="radio" name="e_q4" value="1" /></td>
                                     </tr>
-                                    <tr><td>5</td><td>I frequently experience physical discomfort, like eye strain or back pain, due to using IT tools at work.</td>
+                                    <tr><td>5</td><td>I experience eye strain or back pain from screen time.</td>
                                         <td><input type="radio" name="e_q5" value="5" /></td>
                                         <td><input type="radio" name="e_q5" value="4" /></td>
                                         <td><input type="radio" name="e_q5" value="3" /></td>
                                         <td><input type="radio" name="e_q5" value="2" /></td>
                                         <td><input type="radio" name="e_q5" value="1" /></td>
                                     </tr>
-                                    <tr><td>6</td><td>Spending too much time on my gadgets cuts into my sleep schedule and resting hours.</td>
+                                    <tr><td>6</td><td>Screen time cuts into my sleep.</td>
                                         <td><input type="radio" name="e_q6" value="5" /></td>
                                         <td><input type="radio" name="e_q6" value="4" /></td>
                                         <td><input type="radio" name="e_q6" value="3" /></td>
                                         <td><input type="radio" name="e_q6" value="2" /></td>
                                         <td><input type="radio" name="e_q6" value="1" /></td>
                                     </tr>
-                                    <tr><td>7</td><td>I feel anxious or uncomfortable when I do not have access to my phone or the internet.</td>
+                                    <tr><td>7</td><td>I feel anxious without my phone/internet.</td>
                                         <td><input type="radio" name="e_q7" value="5" /></td>
                                         <td><input type="radio" name="e_q7" value="4" /></td>
                                         <td><input type="radio" name="e_q7" value="3" /></td>
                                         <td><input type="radio" name="e_q7" value="2" /></td>
                                         <td><input type="radio" name="e_q7" value="1" /></td>
                                     </tr>
-                                    <tr><td>8</td><td>Technology has improved my personal lifestyle, making shopping, banking, and entertainment much better.</td>
+                                    <tr><td>8</td><td>Tech has improved my lifestyle (shopping, banking, etc.).</td>
                                         <td><input type="radio" name="e_q8" value="5" /></td>
                                         <td><input type="radio" name="e_q8" value="4" /></td>
                                         <td><input type="radio" name="e_q8" value="3" /></td>
@@ -1005,58 +1200,58 @@
                     </div>
                 </div>
 
-                <!-- Table III: Organizational Impact -->
+                <!-- Table III -->
                 <div class="section">
-                    <h3 style="font-size:18px;color:#202124;">Table III. Organizational Impact of Technology</h3>
-                    <p style="color:#5f6368;font-size:14px;margin-bottom:10px;">Rate the following statements based on your organization's experience:</p>
+                    <h3 style="font-size:18px;color:#4a3a3a;">📋 Table III. Organizational Tech Impact</h3>
+                    <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate based on your org's experience:</p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
-                                <thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+                                <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
-                                    <tr><td>1</td><td>Using IT systems helps our company work faster and improve our services.</td>
+                                    <tr><td>1</td><td>IT systems help our org work faster &amp; improve services.</td>
                                         <td><input type="radio" name="e_org_q1" value="5" /></td>
                                         <td><input type="radio" name="e_org_q1" value="4" /></td>
                                         <td><input type="radio" name="e_org_q1" value="3" /></td>
                                         <td><input type="radio" name="e_org_q1" value="2" /></td>
                                         <td><input type="radio" name="e_org_q1" value="1" /></td>
                                     </tr>
-                                    <tr><td>2</td><td>Technology helps our business find more customers and keep our data safe.</td>
+                                    <tr><td>2</td><td>Tech helps us find customers &amp; keep data safe.</td>
                                         <td><input type="radio" name="e_org_q2" value="5" /></td>
                                         <td><input type="radio" name="e_org_q2" value="4" /></td>
                                         <td><input type="radio" name="e_org_q2" value="3" /></td>
                                         <td><input type="radio" name="e_org_q2" value="2" /></td>
                                         <td><input type="radio" name="e_org_q2" value="1" /></td>
                                     </tr>
-                                    <tr><td>3</td><td>Our company struggles with the high cost of buying and repairing computers and software.</td>
+                                    <tr><td>3</td><td>We struggle with IT costs (hardware/software).</td>
                                         <td><input type="radio" name="e_org_q3" value="5" /></td>
                                         <td><input type="radio" name="e_org_q3" value="4" /></td>
                                         <td><input type="radio" name="e_org_q3" value="3" /></td>
                                         <td><input type="radio" name="e_org_q3" value="2" /></td>
                                         <td><input type="radio" name="e_org_q3" value="1" /></td>
                                     </tr>
-                                    <tr><td>4</td><td>It is difficult for our company to find local workers who already know how to use computers well.</td>
+                                    <tr><td>4</td><td>It's hard to find local workers with tech skills.</td>
                                         <td><input type="radio" name="e_org_q4" value="5" /></td>
                                         <td><input type="radio" name="e_org_q4" value="4" /></td>
                                         <td><input type="radio" name="e_org_q4" value="3" /></td>
                                         <td><input type="radio" name="e_org_q4" value="2" /></td>
                                         <td><input type="radio" name="e_org_q4" value="1" /></td>
                                     </tr>
-                                    <tr><td>5</td><td>Our business gives enough training to help our workers learn how to use new digital tools easily.</td>
+                                    <tr><td>5</td><td>We give enough training for new digital tools.</td>
                                         <td><input type="radio" name="e_org_q5" value="5" /></td>
                                         <td><input type="radio" name="e_org_q5" value="4" /></td>
                                         <td><input type="radio" name="e_org_q5" value="3" /></td>
                                         <td><input type="radio" name="e_org_q5" value="2" /></td>
                                         <td><input type="radio" name="e_org_q5" value="1" /></td>
                                     </tr>
-                                    <tr><td>6</td><td>Using computers to save files has helped us use less paper in the office.</td>
+                                    <tr><td>6</td><td>Digital files have reduced our paper usage.</td>
                                         <td><input type="radio" name="e_org_q6" value="5" /></td>
                                         <td><input type="radio" name="e_org_q6" value="4" /></td>
                                         <td><input type="radio" name="e_org_q6" value="3" /></td>
                                         <td><input type="radio" name="e_org_q6" value="2" /></td>
                                         <td><input type="radio" name="e_org_q6" value="1" /></td>
                                     </tr>
-                                    <tr><td>7</td><td>When the internet goes down or computers break, our business loses money and time.</td>
+                                    <tr><td>7</td><td>Internet downtime causes financial losses.</td>
                                         <td><input type="radio" name="e_org_q7" value="5" /></td>
                                         <td><input type="radio" name="e_org_q7" value="4" /></td>
                                         <td><input type="radio" name="e_org_q7" value="3" /></td>
@@ -1070,175 +1265,168 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit Response</button>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit</button>
                 </div>
 
                 <div class="thank-you" id="employeeThankYou">
                     <i class="fas fa-check-circle"></i>
-                    <h2>Thank You for Your Response! 🎉</h2>
-                    <p>Your valuable feedback as an employee has been recorded successfully.</p>
+                    <h2>Thank You! 🌸</h2>
+                    <p>Your voice matters. Your response has been recorded.</p>
                     <div class="privacy-note">
                         <i class="fas fa-shield-alt"></i>
-                        <strong>Privacy Notice:</strong> All responses are kept strictly confidential and will only be used for research purposes. Your identity will remain anonymous, and individual responses will not be disclosed to any third party.
+                        <strong>Privacy:</strong> Your answers are confidential and anonymous.
                     </div>
                 </div>
             </form>
         </div>
 
-        <!-- ============================================================ -->
-        <!-- SECTION 5: ORGANIZATION SURVEY                                -->
-        <!-- ============================================================ -->
+        <!-- ===== ORGANIZATION SURVEY ===== -->
         <div id="organizationSurveyPage" class="hidden">
-            <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
 
-            <!-- Mobile Progress Bar -->
             <div class="mobile-progress" id="orgProgress">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="orgProgressFill" style="width: 0%;"></div>
-                </div>
+                <div class="progress-bar"><div class="progress-fill" id="orgProgressFill"></div></div>
                 <span id="orgProgressText">0% Complete</span>
             </div>
 
-            <h1><i class="fas fa-building" style="color:#ea8600;"></i> Organization Survey</h1>
+            <h1><i class="fas fa-building-columns" style="color:#e8a0b4;"></i> Organization Survey</h1>
 
             <div class="likert-scale">
-                <span><strong>5</strong> - Strongly Agree</span>
-                <span><strong>4</strong> - Agree</span>
-                <span><strong>3</strong> - Neutral</span>
-                <span><strong>2</strong> - Disagree</span>
-                <span><strong>1</strong> - Strongly Disagree</span>
+                <span><strong>5</strong> Strongly Agree</span>
+                <span><strong>4</strong> Agree</span>
+                <span><strong>3</strong> Neutral</span>
+                <span><strong>2</strong> Disagree</span>
+                <span><strong>1</strong> Strongly Disagree</span>
             </div>
 
             <form id="orgForm" novalidate>
-                <!-- Organization Profile -->
                 <div class="section">
                     <h2><i class="fas fa-id-card"></i> Organization Profile</h2>
 
                     <div class="form-group">
-                        <label>Organization Name (optional):</label>
-                        <input type="text" name="o_name" placeholder="Enter organization name (optional)" />
+                        <label>Organization Name <span style="color:#b09a9a;font-weight:400;">(optional)</span></label>
+                        <input type="text" name="o_name" placeholder="Organization name (optional)" />
                     </div>
 
                     <div class="form-group">
-                        <label>Type of Organization:</label>
+                        <label>Type of Organization</label>
                         <div class="radio-group">
                             <label><input type="radio" name="o_type" value="Company" required /> Private Company</label>
                             <label><input type="radio" name="o_type" value="Government" /> Government Office</label>
-                            <label><input type="radio" name="o_type" value="School" /> School / Educational Institution</label>
+                            <label><input type="radio" name="o_type" value="School" /> School / Educational</label>
                             <label><input type="radio" name="o_type" value="Non-Profit" /> Non-Profit / NGO</label>
                             <label><input type="radio" name="o_type" value="Other" /> Other</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Industry / Sector:</label>
+                        <label>Industry / Sector</label>
                         <div class="radio-group">
                             <label><input type="radio" name="o_industry" value="Education" required /> Education</label>
-                            <label><input type="radio" name="o_industry" value="BPO" /> Business Process Outsourcing</label>
+                            <label><input type="radio" name="o_industry" value="BPO" /> BPO</label>
                             <label><input type="radio" name="o_industry" value="Retail" /> Retail / Wholesale</label>
                             <label><input type="radio" name="o_industry" value="Banking" /> Banking / Finance</label>
-                            <label><input type="radio" name="o_industry" value="Government" /> Government / Public Service</label>
-                            <label><input type="radio" name="o_industry" value="Hospitality" /> Hospitality / Food Service</label>
+                            <label><input type="radio" name="o_industry" value="Government" /> Government / Public</label>
+                            <label><input type="radio" name="o_industry" value="Hospitality" /> Hospitality / Food</label>
                             <label><input type="radio" name="o_industry" value="IT" /> Information Technology</label>
-                            <label><input type="text" name="o_industry_other" placeholder="Other (please specify)" style="width:100%;margin-top:5px;" /></label>
+                            <label><input type="text" name="o_industry_other" placeholder="Other..." style="width:100%;margin-top:5px;" /></label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Number of Employees:</label>
+                        <label>Number of Employees</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="o_employees" value="1-10" required /> 1 - 10 employees</label>
-                            <label><input type="radio" name="o_employees" value="11-50" /> 11 - 50 employees</label>
-                            <label><input type="radio" name="o_employees" value="51-200" /> 51 - 200 employees</label>
-                            <label><input type="radio" name="o_employees" value="201-1000" /> 201 - 1,000 employees</label>
-                            <label><input type="radio" name="o_employees" value="1000+" /> More than 1,000 employees</label>
+                            <label><input type="radio" name="o_employees" value="1-10" required /> 1 – 10</label>
+                            <label><input type="radio" name="o_employees" value="11-50" /> 11 – 50</label>
+                            <label><input type="radio" name="o_employees" value="51-200" /> 51 – 200</label>
+                            <label><input type="radio" name="o_employees" value="201-1000" /> 201 – 1,000</label>
+                            <label><input type="radio" name="o_employees" value="1000+" /> 1,000+</label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Years in Operation:</label>
+                        <label>Years in Operation</label>
                         <div class="radio-group">
-                            <label><input type="radio" name="o_years" value="Less than 1" required /> Less than 1 year</label>
-                            <label><input type="radio" name="o_years" value="1-5" /> 1 - 5 years</label>
-                            <label><input type="radio" name="o_years" value="6-10" /> 6 - 10 years</label>
-                            <label><input type="radio" name="o_years" value="More than 10" /> More than 10 years</label>
+                            <label><input type="radio" name="o_years" value="Less than 1" required /> Under 1 year</label>
+                            <label><input type="radio" name="o_years" value="1-5" /> 1 – 5 years</label>
+                            <label><input type="radio" name="o_years" value="6-10" /> 6 – 10 years</label>
+                            <label><input type="radio" name="o_years" value="More than 10" /> 10+ years</label>
                         </div>
                     </div>
                 </div>
 
-                <!-- Organization Likert Table -->
                 <div class="section">
-                    <h3 style="font-size:18px;color:#202124;">Table I. Technology Impact on Organizations</h3>
-                    <p style="color:#5f6368;font-size:14px;margin-bottom:10px;">Rate the following statements based on your organization's experience:</p>
+                    <h3 style="font-size:18px;color:#4a3a3a;">📋 Technology Impact on Organizations</h3>
+                    <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;">Rate each statement honestly:</p>
                     <div class="table-wrapper">
                         <div class="likert-table">
                             <table>
-                                <thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+                                <thead><tr><th>#</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
                                 <tbody>
-                                    <tr><td>1</td><td>Technology has significantly improved our organization's operational efficiency.</td>
+                                    <tr><td>1</td><td>Tech has improved our operational efficiency.</td>
                                         <td><input type="radio" name="o_q1" value="5" /></td>
                                         <td><input type="radio" name="o_q1" value="4" /></td>
                                         <td><input type="radio" name="o_q1" value="3" /></td>
                                         <td><input type="radio" name="o_q1" value="2" /></td>
                                         <td><input type="radio" name="o_q1" value="1" /></td>
                                     </tr>
-                                    <tr><td>2</td><td>IT systems have helped us serve our customers/clients better.</td>
+                                    <tr><td>2</td><td>IT systems help us serve customers better.</td>
                                         <td><input type="radio" name="o_q2" value="5" /></td>
                                         <td><input type="radio" name="o_q2" value="4" /></td>
                                         <td><input type="radio" name="o_q2" value="3" /></td>
                                         <td><input type="radio" name="o_q2" value="2" /></td>
                                         <td><input type="radio" name="o_q2" value="1" /></td>
                                     </tr>
-                                    <tr><td>3</td><td>Our organization has successfully adapted to digital transformation.</td>
+                                    <tr><td>3</td><td>We've successfully adapted to digital transformation.</td>
                                         <td><input type="radio" name="o_q3" value="5" /></td>
                                         <td><input type="radio" name="o_q3" value="4" /></td>
                                         <td><input type="radio" name="o_q3" value="3" /></td>
                                         <td><input type="radio" name="o_q3" value="2" /></td>
                                         <td><input type="radio" name="o_q3" value="1" /></td>
                                     </tr>
-                                    <tr><td>4</td><td>High costs of IT infrastructure and maintenance are a challenge for our organization.</td>
+                                    <tr><td>4</td><td>IT costs (hardware/software) are a big challenge.</td>
                                         <td><input type="radio" name="o_q4" value="5" /></td>
                                         <td><input type="radio" name="o_q4" value="4" /></td>
                                         <td><input type="radio" name="o_q4" value="3" /></td>
                                         <td><input type="radio" name="o_q4" value="2" /></td>
                                         <td><input type="radio" name="o_q4" value="1" /></td>
                                     </tr>
-                                    <tr><td>5</td><td>Finding employees with the right technology skills is difficult for us.</td>
+                                    <tr><td>5</td><td>Finding skilled tech employees is difficult.</td>
                                         <td><input type="radio" name="o_q5" value="5" /></td>
                                         <td><input type="radio" name="o_q5" value="4" /></td>
                                         <td><input type="radio" name="o_q5" value="3" /></td>
                                         <td><input type="radio" name="o_q5" value="2" /></td>
                                         <td><input type="radio" name="o_q5" value="1" /></td>
                                     </tr>
-                                    <tr><td>6</td><td>Cybersecurity and data privacy are major concerns for our organization.</td>
+                                    <tr><td>6</td><td>Cybersecurity &amp; data privacy are major concerns.</td>
                                         <td><input type="radio" name="o_q6" value="5" /></td>
                                         <td><input type="radio" name="o_q6" value="4" /></td>
                                         <td><input type="radio" name="o_q6" value="3" /></td>
                                         <td><input type="radio" name="o_q6" value="2" /></td>
                                         <td><input type="radio" name="o_q6" value="1" /></td>
                                     </tr>
-                                    <tr><td>7</td><td>Technology has helped us reduce paper usage and become more environmentally friendly.</td>
+                                    <tr><td>7</td><td>Tech has reduced our paper usage (eco-friendly).</td>
                                         <td><input type="radio" name="o_q7" value="5" /></td>
                                         <td><input type="radio" name="o_q7" value="4" /></td>
                                         <td><input type="radio" name="o_q7" value="3" /></td>
                                         <td><input type="radio" name="o_q7" value="2" /></td>
                                         <td><input type="radio" name="o_q7" value="1" /></td>
                                     </tr>
-                                    <tr><td>8</td><td>Internet downtime and technical issues cause significant losses for our organization.</td>
+                                    <tr><td>8</td><td>Internet downtime causes significant losses.</td>
                                         <td><input type="radio" name="o_q8" value="5" /></td>
                                         <td><input type="radio" name="o_q8" value="4" /></td>
                                         <td><input type="radio" name="o_q8" value="3" /></td>
                                         <td><input type="radio" name="o_q8" value="2" /></td>
                                         <td><input type="radio" name="o_q8" value="1" /></td>
                                     </tr>
-                                    <tr><td>9</td><td>Our organization provides adequate training for employees to use new technologies.</td>
+                                    <tr><td>9</td><td>We provide adequate tech training for employees.</td>
                                         <td><input type="radio" name="o_q9" value="5" /></td>
                                         <td><input type="radio" name="o_q9" value="4" /></td>
                                         <td><input type="radio" name="o_q9" value="3" /></td>
                                         <td><input type="radio" name="o_q9" value="2" /></td>
                                         <td><input type="radio" name="o_q9" value="1" /></td>
                                     </tr>
-                                    <tr><td>10</td><td>Technology has helped our organization expand and reach more customers.</td>
+                                    <tr><td>10</td><td>Tech has helped us grow &amp; reach more customers.</td>
                                         <td><input type="radio" name="o_q10" value="5" /></td>
                                         <td><input type="radio" name="o_q10" value="4" /></td>
                                         <td><input type="radio" name="o_q10" value="3" /></td>
@@ -1252,61 +1440,166 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit Response</button>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit</button>
                 </div>
 
                 <div class="thank-you" id="orgThankYou">
                     <i class="fas fa-check-circle"></i>
-                    <h2>Thank You for Your Response! 🎉</h2>
-                    <p>Your valuable feedback about your organization has been recorded successfully.</p>
+                    <h2>Thank You! 🌸</h2>
+                    <p>Your voice matters. Your response has been recorded.</p>
                     <div class="privacy-note">
                         <i class="fas fa-shield-alt"></i>
-                        <strong>Privacy Notice:</strong> All responses are kept strictly confidential and will only be used for research purposes. Your organization's identity will remain anonymous, and individual responses will not be disclosed to any third party.
+                        <strong>Privacy:</strong> Your answers are confidential and anonymous.
                     </div>
                 </div>
             </form>
         </div>
 
+        <!-- ===== ADMIN DASHBOARD ===== -->
+        <div id="dashboardPage" class="hidden">
+            <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
+
+            <h1><i class="fas fa-chart-pie" style="color:#e8a0b4;"></i> Admin Dashboard</h1>
+            <p class="subtitle"><i class="fas fa-lock"></i> View all survey responses</p>
+
+            <div id="dashboardContent">
+                <!-- Password Protected -->
+                <div id="passwordBox" class="password-box">
+                    <i class="fas fa-lock" style="font-size:40px;color:#e8a0b4;"></i>
+                    <h3 style="margin-top:10px;color:#4a3a3a;">Enter Password</h3>
+                    <p style="color:#7a6a6a;font-size:14px;">Default: <strong>admin123</strong></p>
+                    <input type="password" id="adminPassword" placeholder="Enter password..." />
+                    <button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button>
+                    <div id="passwordError" class="password-error"></div>
+                </div>
+
+                <!-- Dashboard Content (hidden until password correct) -->
+                <div id="dashboardData" style="display:none;">
+                    <div class="dashboard-grid" id="statsGrid">
+                        <div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div>
+                        <div class="stat-box"><div class="num" id="studentCount">0</div><div class="label">Students</div></div>
+                        <div class="stat-box"><div class="num" id="employeeCount">0</div><div class="label">Employees</div></div>
+                        <div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div>
+                    </div>
+
+                    <div class="dashboard-actions">
+                        <button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+                        <button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button>
+                        <button class="btn-back" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button>
+                    </div>
+
+                    <div id="responseList">
+                        <p style="color:#7a6a6a;font-size:14px;margin-bottom:10px;"><i class="fas fa-list"></i> Recent responses</p>
+                        <div id="responsesContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="survey-footer" style="margin-top:20px;">
+            <span><i class="fas fa-heart" style="color:#e8a0b4;"></i> Made with care</span>
+            <span><i class="fas fa-shield-alt"></i> Private &amp; secure</span>
+            <span><i class="fas fa-leaf"></i> Research purpose only</span>
+        </div>
     </div>
 
     <script>
         // ================================================================
-        // NAVIGATION FUNCTIONS
+        // NAVIGATION
         // ================================================================
 
         function showPage(pageId) {
-            const pages = ['homePage', 'individualChoicePage', 'studentSurveyPage', 'employeeSurveyPage', 'organizationSurveyPage'];
+            const pages = ['homePage', 'individualChoicePage', 'studentSurveyPage', 'employeeSurveyPage', 'organizationSurveyPage', 'dashboardPage'];
             pages.forEach(id => {
                 document.getElementById(id).classList.toggle('hidden', id !== pageId);
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function goHome() {
-            showPage('homePage');
+        function goHome() { showPage('homePage'); }
+
+        function showIndividualChoice() { showPage('individualChoicePage'); }
+
+        function showStudentSurvey() { showPage('studentSurveyPage');
+            initStudentProgress(); }
+
+        function showEmployeeSurvey() { showPage('employeeSurveyPage');
+            initEmployeeProgress(); }
+
+        function showOrganizationSurvey() { showPage('organizationSurveyPage');
+            initOrgProgress(); }
+
+        function showDashboard() { showPage('dashboardPage');
+            document.getElementById('passwordError').textContent = '';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('dashboardData').style.display = 'none';
+            document.getElementById('passwordBox').style.display = 'block'; }
+
+        // ================================================================
+        // PASSWORD PROTECTION
+        // ================================================================
+
+        function checkPassword() {
+            const input = document.getElementById('adminPassword').value;
+            const correct = 'admin123';
+            if (input === correct) {
+                document.getElementById('passwordBox').style.display = 'none';
+                document.getElementById('dashboardData').style.display = 'block';
+                refreshDashboard();
+            } else {
+                document.getElementById('passwordError').textContent = '❌ Incorrect password. Try again.';
+            }
         }
 
-        function showIndividualChoice() {
-            showPage('individualChoicePage');
-        }
+        document.getElementById('adminPassword').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
 
-        function showStudentSurvey() {
-            showPage('studentSurveyPage');
-            initStudentProgress();
-        }
+        // ================================================================
+        // DASHBOARD FUNCTIONS
+        // ================================================================
 
-        function showEmployeeSurvey() {
-            showPage('employeeSurveyPage');
-            initEmployeeProgress();
-        }
+        function refreshDashboard() {
+            const data = localStorage.getItem('surveyResponses');
+            if (!data) {
+                document.getElementById('totalCount').textContent = '0';
+                document.getElementById('studentCount').textContent = '0';
+                document.getElementById('employeeCount').textContent = '0';
+                document.getElementById('orgCount').textContent = '0';
+                document.getElementById('responsesContainer').innerHTML =
+                    '<div class="response-item"><p style="color:#7a6a6a;">📭 No responses yet.</p></div>';
+                return;
+            }
 
-        function showOrganizationSurvey() {
-            showPage('organizationSurveyPage');
-            initOrgProgress();
+            const responses = JSON.parse(data);
+            const total = responses.length;
+            const students = responses.filter(r => r.survey_type === 'Individual - Student').length;
+            const employees = responses.filter(r => r.survey_type === 'Individual - Employee').length;
+            const orgs = responses.filter(r => r.survey_type === 'Organization').length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('studentCount').textContent = students;
+            document.getElementById('employeeCount').textContent = employees;
+            document.getElementById('orgCount').textContent = orgs;
+
+            // Show recent responses
+            const container = document.getElementById('responsesContainer');
+            const recent = responses.slice(-10).reverse();
+            container.innerHTML = recent.map((r, i) => {
+                const name = r.s_name || r.e_name || r.o_name || 'Anonymous';
+                const type = r.survey_type || 'Unknown';
+                const time = r.timestamp || 'N/A';
+                return `
+                        <div class="response-item">
+                            <div class="meta">#${total - i} · ${type} · ${time}</div>
+                            <div class="data">👤 ${name}</div>
+                        </div>
+                    `;
+            }).join('');
         }
 
         // ================================================================
-        // STUDENT PROGRESS BAR
+        // PROGRESS BARS
         // ================================================================
 
         function initStudentProgress() {
@@ -1315,23 +1608,19 @@
             const text = document.getElementById('studentProgressText');
 
             function update() {
-                const inputs = form.querySelectorAll('input[type="radio"]:checked, input[type="text"]:not([name="s_name"]), input[type="checkbox"]:checked');
-                const total = form.querySelectorAll('input[type="radio"], input[type="text"]:not([name="s_name"]), input[type="checkbox"]');
+                const inputs = form.querySelectorAll(
+                    'input[type="radio"]:checked, input[type="text"]:not([name="s_name"]), input[type="checkbox"]:checked'
+                    );
+                const total = form.querySelectorAll(
+                    'input[type="radio"], input[type="text"]:not([name="s_name"]), input[type="checkbox"]');
                 const pct = total.length ? Math.min(Math.round((inputs.length / total.length) * 100), 100) : 0;
                 fill.style.width = pct + '%';
                 text.textContent = pct + '% Complete';
             }
-
-            form.querySelectorAll('input').forEach(el => {
-                el.addEventListener('change', update);
-                el.addEventListener('input', update);
-            });
+            form.querySelectorAll('input').forEach(el => { el.addEventListener('change', update);
+                el.addEventListener('input', update); });
             update();
         }
-
-        // ================================================================
-        // EMPLOYEE PROGRESS BAR
-        // ================================================================
 
         function initEmployeeProgress() {
             const form = document.getElementById('employeeForm');
@@ -1339,23 +1628,20 @@
             const text = document.getElementById('employeeProgressText');
 
             function update() {
-                const inputs = form.querySelectorAll('input[type="radio"]:checked, input[type="text"]:not([name="e_name"]):not([name="e_job_title"]):not([name="e_industry_other"]), input[type="checkbox"]:checked');
-                const total = form.querySelectorAll('input[type="radio"], input[type="text"]:not([name="e_name"]):not([name="e_job_title"]):not([name="e_industry_other"]), input[type="checkbox"]');
+                const inputs = form.querySelectorAll(
+                    'input[type="radio"]:checked, input[type="text"]:not([name="e_name"]):not([name="e_job_title"]):not([name="e_industry_other"]), input[type="checkbox"]:checked'
+                    );
+                const total = form.querySelectorAll(
+                    'input[type="radio"], input[type="text"]:not([name="e_name"]):not([name="e_job_title"]):not([name="e_industry_other"]), input[type="checkbox"]'
+                    );
                 const pct = total.length ? Math.min(Math.round((inputs.length / total.length) * 100), 100) : 0;
                 fill.style.width = pct + '%';
                 text.textContent = pct + '% Complete';
             }
-
-            form.querySelectorAll('input').forEach(el => {
-                el.addEventListener('change', update);
-                el.addEventListener('input', update);
-            });
+            form.querySelectorAll('input').forEach(el => { el.addEventListener('change', update);
+                el.addEventListener('input', update); });
             update();
         }
-
-        // ================================================================
-        // ORGANIZATION PROGRESS BAR
-        // ================================================================
 
         function initOrgProgress() {
             const form = document.getElementById('orgForm');
@@ -1363,143 +1649,67 @@
             const text = document.getElementById('orgProgressText');
 
             function update() {
-                const inputs = form.querySelectorAll('input[type="radio"]:checked, input[type="text"]:not([name="o_name"]):not([name="o_industry_other"]), input[type="checkbox"]:checked');
-                const total = form.querySelectorAll('input[type="radio"], input[type="text"]:not([name="o_name"]):not([name="o_industry_other"]), input[type="checkbox"]');
+                const inputs = form.querySelectorAll(
+                    'input[type="radio"]:checked, input[type="text"]:not([name="o_name"]):not([name="o_industry_other"]), input[type="checkbox"]:checked'
+                    );
+                const total = form.querySelectorAll(
+                    'input[type="radio"], input[type="text"]:not([name="o_name"]):not([name="o_industry_other"]), input[type="checkbox"]'
+                    );
                 const pct = total.length ? Math.min(Math.round((inputs.length / total.length) * 100), 100) : 0;
                 fill.style.width = pct + '%';
                 text.textContent = pct + '% Complete';
             }
-
-            form.querySelectorAll('input').forEach(el => {
-                el.addEventListener('change', update);
-                el.addEventListener('input', update);
-            });
+            form.querySelectorAll('input').forEach(el => { el.addEventListener('change', update);
+                el.addEventListener('input', update); });
             update();
         }
 
         // ================================================================
-        // STUDENT FORM SUBMISSION
+        // FORM SUBMISSIONS
         // ================================================================
 
-        document.getElementById('studentForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = this.querySelector('.submit-btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        function handleSubmit(formId, thankYouId, surveyType, fields) {
+            const form = document.getElementById(formId);
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const btn = this.querySelector('.submit-btn');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
 
-            try {
-                const formData = new FormData(this);
-                const responses = {};
-                for (let [key, value] of formData.entries()) {
-                    if (key === 's_devices') {
-                        if (!responses[key]) responses[key] = [];
-                        responses[key].push(value);
-                    } else {
-                        responses[key] = value;
+                try {
+                    const formData = new FormData(this);
+                    const responses = {};
+                    for (let [key, value] of formData.entries()) {
+                        if (key === 's_devices' || key === 'e_devices' || key === 'e_industry') {
+                            if (!responses[key]) responses[key] = [];
+                            responses[key].push(value);
+                        } else {
+                            responses[key] = value;
+                        }
                     }
+                    const submission = {
+                        timestamp: new Date().toLocaleString(),
+                        survey_type: surveyType,
+                        ...responses
+                    };
+                    let all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
+                    all.push(submission);
+                    localStorage.setItem('surveyResponses', JSON.stringify(all));
+                    this.style.display = 'none';
+                    document.getElementById(thankYouId).style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    console.log('✅ Response saved:', submission);
+                } catch (error) {
+                    alert('Error saving. Please try again.');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit';
                 }
+            });
+        }
 
-                const submission = {
-                    timestamp: new Date().toLocaleString(),
-                    survey_type: 'Individual - Student',
-                    ...responses
-                };
-
-                let all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
-                all.push(submission);
-                localStorage.setItem('surveyResponses', JSON.stringify(all));
-
-                this.style.display = 'none';
-                document.getElementById('studentThankYou').style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                console.log('✅ Student response saved:', submission);
-            } catch (error) {
-                alert('Error saving. Please try again.');
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Response';
-            }
-        });
-
-        // ================================================================
-        // EMPLOYEE FORM SUBMISSION
-        // ================================================================
-
-        document.getElementById('employeeForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = this.querySelector('.submit-btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-
-            try {
-                const formData = new FormData(this);
-                const responses = {};
-                for (let [key, value] of formData.entries()) {
-                    if (key === 'e_devices' || key === 'e_industry') {
-                        if (!responses[key]) responses[key] = [];
-                        responses[key].push(value);
-                    } else {
-                        responses[key] = value;
-                    }
-                }
-
-                const submission = {
-                    timestamp: new Date().toLocaleString(),
-                    survey_type: 'Individual - Employee',
-                    ...responses
-                };
-
-                let all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
-                all.push(submission);
-                localStorage.setItem('surveyResponses', JSON.stringify(all));
-
-                this.style.display = 'none';
-                document.getElementById('employeeThankYou').style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                console.log('✅ Employee response saved:', submission);
-            } catch (error) {
-                alert('Error saving. Please try again.');
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Response';
-            }
-        });
-
-        // ================================================================
-        // ORGANIZATION FORM SUBMISSION
-        // ================================================================
-
-        document.getElementById('orgForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = this.querySelector('.submit-btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-
-            try {
-                const formData = new FormData(this);
-                const responses = {};
-                for (let [key, value] of formData.entries()) {
-                    responses[key] = value;
-                }
-
-                const submission = {
-                    timestamp: new Date().toLocaleString(),
-                    survey_type: 'Organization',
-                    ...responses
-                };
-
-                let all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
-                all.push(submission);
-                localStorage.setItem('surveyResponses', JSON.stringify(all));
-
-                this.style.display = 'none';
-                document.getElementById('orgThankYou').style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                console.log('✅ Organization response saved:', submission);
-            } catch (error) {
-                alert('Error saving. Please try again.');
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Response';
-            }
-        });
+        handleSubmit('studentForm', 'studentThankYou', 'Individual - Student');
+        handleSubmit('employeeForm', 'employeeThankYou', 'Individual - Employee');
+        handleSubmit('orgForm', 'orgThankYou', 'Organization');
 
         // ================================================================
         // UTILITY FUNCTIONS
@@ -1510,7 +1720,7 @@
             if (data) {
                 const parsed = JSON.parse(data);
                 console.table(parsed);
-                alert(`📊 Total Responses: ${parsed.length}\n\nCheck the console (F12) for detailed data.`);
+                alert(`📊 Total: ${parsed.length}\nCheck console (F12) for details.`);
                 return parsed;
             }
             alert('No responses yet.');
@@ -1523,12 +1733,10 @@
                 alert('No responses to export.');
                 return;
             }
-
             const responses = JSON.parse(data);
             const allKeys = new Set();
             responses.forEach(r => Object.keys(r).forEach(k => allKeys.add(k)));
             const headers = Array.from(allKeys);
-
             let csv = headers.join(',') + '\n';
             responses.forEach(r => {
                 const row = headers.map(h => {
@@ -1538,7 +1746,6 @@
                 });
                 csv += row.join(',') + '\n';
             });
-
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1554,16 +1761,15 @@
             if (confirm('⚠️ Delete ALL responses? This cannot be undone.')) {
                 localStorage.removeItem('surveyResponses');
                 alert('All responses cleared.');
+                refreshDashboard();
             }
         }
 
-        console.log('📊 Survey loaded successfully!');
-        console.log('📌 Available functions:');
-        console.log('  viewResponses()  - View all responses');
-        console.log('  exportCSV()      - Download CSV');
-        console.log('  clearAllResponses() - Delete all responses');
+        console.log('🌸 Survey loaded!');
+        console.log('📌 Commands: viewResponses() | exportCSV() | clearAllResponses()');
+        console.log('🔐 Admin password: admin123');
 
-        // Start on Home Page
+        // Start on Home
         showPage('homePage');
     </script>
 </body>
