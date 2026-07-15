@@ -483,15 +483,34 @@
 
         .response-item {
             background: rgba(245, 230, 224, 0.18);
-            padding: 12px 20px;
+            padding: 16px 20px;
             border-radius: 24px;
-            margin-bottom: 10px;
-            border-left: 3px solid #c49080;
+            margin-bottom: 14px;
+            border-left: 4px solid #c49080;
             backdrop-filter: blur(2px);
         }
         .response-item .meta {
             font-size: 13px;
             color: #6f554d;
+            margin-bottom: 6px;
+        }
+        .response-item .respondent-name {
+            font-weight: 600;
+            color: #3d2a24;
+            font-size: 16px;
+        }
+        .response-item .open-answer {
+            background: rgba(255, 248, 245, 0.5);
+            padding: 10px 16px;
+            border-radius: 16px;
+            margin-top: 8px;
+            border-left: 3px solid #d4a090;
+            color: #3d2a24;
+            font-size: 14px;
+        }
+        .response-item .open-answer strong {
+            color: #8a6a60;
+            font-weight: 500;
         }
         .tag {
             display: inline-block;
@@ -1368,6 +1387,7 @@
             document.getElementById('orgTotal').textContent = org.length;
             document.getElementById('orgTypes').textContent = org.length > 0 ? 'Various' : '0';
 
+            // INDIVIDUAL RESPONSES with open-ended answers
             let indHtml = '';
             if (ind.length === 0) indHtml =
             '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
@@ -1375,12 +1395,19 @@
                 const recent = ind.slice(-10).reverse();
                 recent.forEach((r, i) => {
                     const name = r.s_name || 'Anonymous';
-                    indHtml +=
-                        `<div class="response-item"><div class="meta">#${ind.length - i} · <span class="tag tag-student">Individual</span> · ${r.timestamp || 'N/A'}</div><div class="data">👤 ${name}</div></div>`;
+                    indHtml += `<div class="response-item">
+                        <div class="meta">#${ind.length - i} · <span class="tag tag-student">Individual</span> · ${r.timestamp || 'N/A'}</div>
+                        <div class="respondent-name">👤 ${name}</div>`;
+                    // Open-ended answers
+                    if (r.s_open1) indHtml += `<div class="open-answer"><strong>Benefit:</strong> ${r.s_open1}</div>`;
+                    if (r.s_open2) indHtml += `<div class="open-answer"><strong>Negative effects:</strong> ${r.s_open2}</div>`;
+                    if (r.s_open3) indHtml += `<div class="open-answer"><strong>Responsible use:</strong> ${r.s_open3}</div>`;
+                    indHtml += `</div>`;
                 });
             }
             document.getElementById('individualResponses').innerHTML = indHtml;
 
+            // ORGANIZATION RESPONSES with open-ended answers
             let orgHtml = '';
             if (org.length === 0) orgHtml =
             '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
@@ -1389,8 +1416,14 @@
                 recent.forEach((r, i) => {
                     const name = r.o_name || 'Anonymous Org';
                     const type = r.o_type || 'N/A';
-                    orgHtml +=
-                        `<div class="response-item"><div class="meta">#${org.length - i} · <span class="tag tag-org">${type}</span> · ${r.timestamp || 'N/A'}</div><div class="data">🏛️ ${name}</div></div>`;
+                    orgHtml += `<div class="response-item">
+                        <div class="meta">#${org.length - i} · <span class="tag tag-org">${type}</span> · ${r.timestamp || 'N/A'}</div>
+                        <div class="respondent-name">🏛️ ${name}</div>`;
+                    // Open-ended answers
+                    if (r.o_open1) orgHtml += `<div class="open-answer"><strong>How IT helps:</strong> ${r.o_open1}</div>`;
+                    if (r.o_open2) orgHtml += `<div class="open-answer"><strong>Challenges:</strong> ${r.o_open2}</div>`;
+                    if (r.o_open3) orgHtml += `<div class="open-answer"><strong>Improvements suggested:</strong> ${r.o_open3}</div>`;
+                    orgHtml += `</div>`;
                 });
             }
             document.getElementById('organizationResponses').innerHTML = orgHtml;
