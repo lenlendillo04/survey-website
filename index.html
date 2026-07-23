@@ -1,1651 +1,446 @@
+This is a complete, fixed HTML document for an IT impact survey with an admin dashboard. It resolves the data reflection issue and adds smooth transitions.
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>IT Impact Survey</title>
+    <title>IT Impact Survey · fixed</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 18px;
-            background: #f9f0ec;
-            background-image: radial-gradient(circle at 20% 30%, rgba(212, 160, 150, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(190, 140, 150, 0.07) 0%, transparent 50%);
-        }
-
-        .survey-container {
-            max-width: 1020px;
-            width: 100%;
-            background: rgba(255, 250, 248, 0.92);
-            backdrop-filter: blur(8px);
-            border-radius: 48px;
-            padding: 34px 38px;
-            box-shadow: 0 20px 60px rgba(160, 110, 100, 0.10), 0 0 0 1px rgba(240, 220, 215, 0.4);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .page-transition {
-            animation: pageSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes pageSlide {
-            0% { opacity: 0; transform: translateY(30px) scale(0.97); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        @keyframes cardPop {
-            0% { opacity: 0; transform: scale(0.94); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        .choice-card {
-            animation: cardPop 0.5s ease forwards;
-            animation-delay: calc(var(--i, 0) * 0.1s);
-            opacity: 0;
-        }
-
-        h1 {
-            font-size: clamp(26px, 4.2vw, 38px);
-            font-weight: 550;
-            color: #3d2a24;
-            letter-spacing: -0.02em;
-        }
-
-        h1 i {
-            color: #c49080;
-            margin-right: 10px;
-        }
-
-        .subhead {
-            color: #6f554d;
-            font-size: clamp(15px, 1.5vw, 18px);
-            margin: 4px 0 18px 0;
-            line-height: 1.5;
-            font-weight: 350;
-        }
-
-        .likert-scale {
-            background: rgba(245, 230, 224, 0.5);
-            padding: 10px 22px;
-            border-radius: 60px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 20px;
-            font-size: clamp(12px, 1.2vw, 14px);
-            color: #8a6a60;
-            border: 1px solid rgba(210, 180, 170, 0.2);
-            margin: 12px 0 8px 0;
-            backdrop-filter: blur(4px);
-        }
-
-        .likert-scale span {
-            background: rgba(255, 248, 245, 0.6);
-            padding: 2px 18px;
-            border-radius: 40px;
-        }
-
-        .likert-scale strong {
-            color: #b08070;
-            margin-right: 5px;
-        }
-
-        .section {
-            margin-bottom: 32px;
-            padding-bottom: 26px;
-            border-bottom: 1px solid rgba(210, 185, 175, 0.2);
-        }
-
-        .section:last-child {
-            border-bottom: none;
-        }
-
-        .section h2 {
-            font-size: clamp(18px, 2.2vw, 22px);
-            font-weight: 470;
-            color: #3d2a24;
-            margin-bottom: 10px;
-        }
-
-        .section h2 i {
-            color: #c49080;
-            margin-right: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 480;
-            color: #3d2a24;
-            font-size: clamp(14px, 1.2vw, 15px);
-            margin-bottom: 6px;
-        }
-
-        .form-group label .required {
-            color: #c49080;
-            font-weight: 600;
-            margin-left: 2px;
-        }
-
-        .form-group input[type="text"] {
-            width: 100%;
-            padding: 12px 18px;
-            border: 1px solid #e8d4cc;
-            border-radius: 30px;
-            font-size: clamp(14px, 1.2vw, 15px);
-            background: rgba(255, 248, 245, 0.5);
-            transition: 0.3s ease;
-        }
-
-        .form-group input[type="text"]:focus {
-            outline: none;
-            border-color: #c49080;
-            box-shadow: 0 0 0 5px rgba(196, 144, 128, 0.10);
-            background: white;
-        }
-
-        .radio-group,
-        .checkbox-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 16px;
-            padding: 4px 0;
-        }
-
-        .radio-group label,
-        .checkbox-group label {
-            font-weight: 400;
-            font-size: clamp(14px, 1.1vw, 15px);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            padding: 6px 20px;
-            border-radius: 40px;
-            background: rgba(245, 230, 224, 0.2);
-            transition: 0.25s ease;
-            color: #3d2a24;
-        }
-
-        .radio-group label:hover,
-        .checkbox-group label:hover {
-            background: rgba(196, 144, 128, 0.08);
-        }
-
-        .radio-group input[type="radio"],
-        .checkbox-group input[type="checkbox"] {
-            width: 17px;
-            height: 17px;
-            min-width: 17px;
-            accent-color: #c49080;
-            cursor: pointer;
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-            margin: 14px 0 10px 0;
-            border-radius: 24px;
-            border: 1px solid rgba(210, 185, 175, 0.15);
-            background: rgba(255, 248, 245, 0.2);
-        }
-
-        .likert-table {
-            min-width: 640px;
-        }
-
-        .likert-table table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: clamp(12px, 1.1vw, 14px);
-            background: transparent;
-        }
-
-        .likert-table th {
-            background: rgba(245, 230, 224, 0.3);
-            padding: 12px 6px;
-            text-align: center;
-            font-weight: 480;
-            color: #3d2a24;
-            border: 1px solid rgba(210, 185, 175, 0.15);
-        }
-
-        .likert-table td {
-            padding: 10px 5px;
-            border: 1px solid rgba(210, 185, 175, 0.15);
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .likert-table td:first-child {
-            font-weight: 480;
-            width: 44px;
-            color: #3d2a24;
-        }
-
-        .likert-table td:nth-child(2) {
-            text-align: left;
-            padding: 10px 18px;
-            min-width: 180px;
-        }
-
-        .likert-table input[type="radio"] {
-            width: 17px;
-            height: 17px;
-            accent-color: #c49080;
-            cursor: pointer;
-        }
-
-        .likert-table tr:hover {
-            background: rgba(245, 230, 224, 0.12);
-        }
-
-        .form-actions {
-            margin-top: 32px;
-            text-align: center;
-        }
-
-        .submit-btn {
-            background: linear-gradient(145deg, #d4a090, #b88070);
-            color: white;
-            border: none;
-            padding: clamp(14px, 2vw, 18px) clamp(32px, 4vw, 54px);
-            font-size: clamp(16px, 1.4vw, 18px);
-            font-weight: 470;
-            border-radius: 80px;
-            cursor: pointer;
-            transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 6px 28px rgba(196, 144, 128, 0.20);
-            letter-spacing: 0.3px;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: 0 12px 40px rgba(196, 144, 128, 0.30);
-        }
-
-        .submit-btn:disabled {
-            opacity: 0.5;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .thank-you {
-            background: rgba(245, 230, 224, 0.3);
-            padding: 44px 32px;
-            border-radius: 40px;
-            text-align: center;
-            border: 1px solid rgba(210, 185, 175, 0.15);
-            display: none;
-            animation: pageSlide 0.6s ease;
-            backdrop-filter: blur(4px);
-        }
-
-        .thank-you i {
-            font-size: 52px;
-            color: #c49080;
-            display: block;
-            margin-bottom: 12px;
-        }
-
-        .thank-you h2 {
-            font-size: 28px;
-            color: #3d2a24;
-            font-weight: 450;
-        }
-
-        .thank-you p {
-            color: #6f554d;
-            max-width: 480px;
-            margin: 6px auto 0;
-            line-height: 1.6;
-        }
-
-        .thank-you .privacy-note {
-            margin-top: 20px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(210, 185, 175, 0.2);
-            font-size: 14px;
-            color: #8a6a60;
-        }
-
-        .choice-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 24px;
-            margin: 24px 0 14px 0;
-        }
-
-        .choice-card {
-            background: rgba(250, 242, 238, 0.5);
-            border-radius: 40px;
-            padding: 32px 20px;
-            text-align: center;
-            border: 1px solid rgba(210, 185, 175, 0.15);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            animation: cardPop 0.5s ease forwards;
-        }
-
-        .choice-card:nth-child(1) { animation-delay: 0.05s; }
-        .choice-card:nth-child(2) { animation-delay: 0.15s; }
-
-        .choice-card:hover {
-            border-color: #c49080;
-            transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 16px 48px rgba(196, 144, 128, 0.08);
-            background: rgba(255, 248, 245, 0.6);
-        }
-
-        .choice-card .card-icon {
-            font-size: 42px;
-            margin-bottom: 8px;
-        }
-        .card-icon.rose {
-            color: #c49080;
-        }
-        .card-icon.peach {
-            color: #d4a090;
-        }
-        .card-icon.lavender {
-            color: #b8a0a0;
-        }
-
-        .choice-card h3 {
-            font-size: 22px;
-            font-weight: 480;
-            color: #3d2a24;
-            letter-spacing: -0.3px;
-        }
-
-        .choice-card p {
-            color: #6f554d;
-            font-size: 14px;
-            margin-top: 2px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 20px;
-            border-radius: 40px;
-            font-size: 12px;
-            font-weight: 460;
-            margin-top: 10px;
-            background: rgba(196, 144, 128, 0.08);
-            color: #8a6a60;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .back-btn {
-            display: inline-block;
-            color: #b88070;
-            text-decoration: none;
-            font-weight: 450;
-            margin-bottom: 18px;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.25s ease;
-            padding: 6px 18px;
-            border-radius: 40px;
-            background: rgba(245, 230, 224, 0.2);
-        }
-        .back-btn:hover {
-            background: rgba(196, 144, 128, 0.08);
-            text-decoration: none;
-        }
-        .back-btn i {
-            margin-right: 8px;
-        }
-
-        .progress-container {
-            background: rgba(245, 230, 224, 0.2);
-            padding: 8px 18px;
-            border-radius: 60px;
-            margin-bottom: 22px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            border: 1px solid rgba(210, 185, 175, 0.12);
-            backdrop-filter: blur(4px);
-        }
-
-        .progress-track {
-            flex: 1;
-            height: 5px;
-            background: rgba(210, 185, 175, 0.2);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #d4a090, #b88070);
-            border-radius: 10px;
-            transition: width 0.45s ease;
-            width: 0%;
-        }
-
-        #progressText {
-            font-size: 13px;
-            color: #6f554d;
-            font-weight: 460;
-            white-space: nowrap;
-            min-width: 56px;
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 16px;
-            margin: 18px 0;
-        }
-        .stat-box {
-            background: rgba(245, 230, 224, 0.3);
-            padding: 18px;
-            border-radius: 28px;
-            text-align: center;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(210, 185, 175, 0.08);
-        }
-        .stat-box .num {
-            font-size: 30px;
-            font-weight: 500;
-            color: #b88070;
-        }
-        .stat-box .label {
-            font-size: 13px;
-            color: #6f554d;
-        }
-
-        .response-item {
-            background: rgba(245, 230, 224, 0.18);
-            padding: 16px 20px;
-            border-radius: 24px;
-            margin-bottom: 14px;
-            border-left: 4px solid #c49080;
-            backdrop-filter: blur(2px);
-        }
-        .response-item .meta {
-            font-size: 13px;
-            color: #6f554d;
-            margin-bottom: 6px;
-        }
-        .response-item .respondent-name {
-            font-weight: 600;
-            color: #3d2a24;
-            font-size: 16px;
-        }
-        .response-item .open-answer {
-            background: rgba(255, 248, 245, 0.5);
-            padding: 10px 16px;
-            border-radius: 16px;
-            margin-top: 8px;
-            border-left: 3px solid #d4a090;
-            color: #3d2a24;
-            font-size: 14px;
-        }
-        .response-item .open-answer strong {
-            color: #8a6a60;
-            font-weight: 500;
-        }
-        .tag {
-            display: inline-block;
-            padding: 2px 16px;
-            border-radius: 30px;
-            font-size: 11px;
-            font-weight: 460;
-        }
-        .tag-student {
-            background: #e8d8d0;
-            color: #6f554d;
-        }
-        .tag-org {
-            background: #e8d8d0;
-            color: #6f554d;
-        }
-
-        .dashboard-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin: 20px 0;
-        }
-        .dashboard-actions button {
-            padding: 10px 28px;
-            border: none;
-            border-radius: 60px;
-            font-weight: 460;
-            cursor: pointer;
-            transition: 0.3s ease;
-            font-size: 14px;
-        }
-        .btn-export {
-            background: linear-gradient(145deg, #d4a090, #b88070);
-            color: white;
-        }
-        .btn-export:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(196, 144, 128, 0.20);
-        }
-        .btn-clear {
-            background: #f0e0d8;
-            color: #5a4a44;
-        }
-        .btn-clear:hover {
-            background: #e8d4cc;
-        }
-        .btn-back {
-            background: #f5e8e2;
-            color: #3d2a24;
-        }
-        .btn-back:hover {
-            background: #ede0d8;
-        }
-
-        .password-box {
-            background: rgba(245, 230, 224, 0.2);
-            padding: 40px 32px;
-            border-radius: 40px;
-            text-align: center;
-            max-width: 400px;
-            margin: 24px auto;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(210, 185, 175, 0.1);
-        }
-        .password-box input {
-            width: 100%;
-            padding: 14px 20px;
-            border: 1px solid #e8d4cc;
-            border-radius: 60px;
-            font-size: 16px;
-            margin: 14px 0;
-            background: rgba(255, 248, 245, 0.5);
-        }
-        .password-box input:focus {
-            outline: none;
-            border-color: #c49080;
-            box-shadow: 0 0 0 5px rgba(196, 144, 128, 0.08);
-        }
-        .password-box button {
-            background: linear-gradient(145deg, #d4a090, #b88070);
-            color: white;
-            border: none;
-            padding: 12px 44px;
-            border-radius: 60px;
-            font-size: 16px;
-            font-weight: 460;
-            cursor: pointer;
-            transition: 0.3s ease;
-        }
-        .password-box button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(196, 144, 128, 0.20);
-        }
-        .password-error {
-            color: #b88070;
-            font-size: 14px;
-            margin-top: 8px;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 14px;
-            margin: 20px 0 24px 0;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            padding: 10px 32px;
-            border: 1px solid rgba(210, 185, 175, 0.15);
-            border-radius: 60px;
-            background: transparent;
-            font-weight: 460;
-            font-size: 15px;
-            cursor: pointer;
-            color: #6f554d;
-            transition: 0.3s ease;
-        }
-        .tab-btn:hover {
-            border-color: #c49080;
-            background: rgba(196, 144, 128, 0.04);
-        }
-        .tab-btn.active {
-            background: linear-gradient(145deg, #d4a090, #b88070);
-            color: white;
-            border-color: #c49080;
-            box-shadow: 0 4px 20px rgba(196, 144, 128, 0.12);
-        }
-        .tab-content {
-            display: none;
-            animation: pageSlide 0.4s ease;
-        }
-        .tab-content.active {
-            display: block;
-        }
-
-        .tab-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-            gap: 14px;
-            margin: 10px 0 18px 0;
-        }
-        .tab-stat-box {
-            background: rgba(245, 230, 224, 0.18);
-            padding: 14px;
-            border-radius: 24px;
-            text-align: center;
-            backdrop-filter: blur(2px);
-        }
-        .tab-stat-box .num {
-            font-size: 24px;
-            font-weight: 480;
-            color: #b88070;
-        }
-        .tab-stat-box .label {
-            font-size: 12px;
-            color: #6f554d;
-        }
-
-        .chart-container {
-            background: rgba(255, 250, 248, 0.4);
-            border-radius: 32px;
-            padding: 20px;
-            margin: 16px 0;
-            box-shadow: 0 2px 20px rgba(196, 144, 128, 0.04);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(210, 185, 175, 0.06);
-        }
-        .chart-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-        }
-        .chart-box {
-            background: rgba(255, 250, 248, 0.3);
-            border-radius: 28px;
-            padding: 16px;
-            box-shadow: 0 2px 16px rgba(196, 144, 128, 0.02);
-            border: 1px solid rgba(210, 185, 175, 0.04);
-        }
-        .chart-box h4 {
-            color: #3d2a24;
-            font-size: 14px;
-            text-align: center;
-            margin-bottom: 10px;
-            font-weight: 440;
-        }
-        .chart-box canvas {
-            max-height: 200px;
-            max-width: 100%;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 44px 20px;
-            color: #8a6a60;
-        }
-        .empty-state i {
-            font-size: 48px;
-            color: #c49080;
-            display: block;
-            margin-bottom: 12px;
-        }
-
-        .survey-footer {
-            margin-top: 32px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(210, 185, 175, 0.12);
-            text-align: center;
-            font-size: 13px;
-            color: #8a6a60;
-        }
-        .survey-footer .footer-icons {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px 28px;
-        }
-        .survey-footer .footer-icons i {
-            color: #c49080;
-            margin-right: 6px;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-                align-items: flex-start;
-                padding-top: 20px;
-            }
-            .survey-container {
-                padding: 20px;
-                border-radius: 32px;
-            }
-            .choice-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-            .likert-table {
-                min-width: 460px;
-            }
-            .likert-table td:nth-child(2) {
-                min-width: 120px;
-                font-size: 12px;
-            }
-            .likert-table td,
-            .likert-table th {
-                padding: 6px 4px;
-                font-size: 11px;
-            }
-            .dashboard-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .chart-grid {
-                grid-template-columns: 1fr;
-            }
-            .tabs {
-                justify-content: center;
-            }
-            .tab-btn {
-                padding: 8px 22px;
-                font-size: 13px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .survey-container {
-                padding: 14px;
-                border-radius: 24px;
-            }
-            .likert-table {
-                min-width: 340px;
-            }
-            .likert-table td:nth-child(2) {
-                min-width: 80px;
-                font-size: 10px;
-            }
-            .likert-table td,
-            .likert-table th {
-                padding: 4px 2px;
-                font-size: 10px;
-            }
-            .likert-table input[type="radio"] {
-                width: 14px;
-                height: 14px;
-            }
-            .choice-card {
-                padding: 20px 14px;
-            }
-            .choice-card .card-icon {
-                font-size: 32px;
-            }
-            .password-box {
-                padding: 28px 18px;
-            }
-        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter','Segoe UI',system-ui,sans-serif; }
+        body { min-height:100vh; display:flex; justify-content:center; align-items:center; padding:18px; background:#f9f0ec; background-image:radial-gradient(circle at 20% 30%, rgba(212,160,150,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(190,140,150,0.07) 0%, transparent 50%); }
+        .survey-container { max-width:1020px; width:100%; background:rgba(255,250,248,0.92); backdrop-filter:blur(8px); border-radius:48px; padding:34px 38px; box-shadow:0 20px 60px rgba(160,110,100,0.10),0 0 0 1px rgba(240,220,215,0.4); transition:all 0.4s cubic-bezier(0.16,1,0.3,1); }
+        .page-transition { animation:pageSlide 0.5s cubic-bezier(0.16,1,0.3,1); }
+        @keyframes pageSlide { 0%{opacity:0;transform:translateY(30px) scale(0.97);} 100%{opacity:1;transform:translateY(0) scale(1);} }
+        @keyframes cardPop { 0%{opacity:0;transform:scale(0.94);} 100%{opacity:1;transform:scale(1);} }
+        .choice-card { animation:cardPop 0.5s ease forwards; opacity:0; }
+        h1 { font-size:clamp(26px,4.2vw,38px); font-weight:550; color:#3d2a24; letter-spacing:-0.02em; }
+        h1 i { color:#c49080; margin-right:10px; }
+        .subhead { color:#6f554d; font-size:clamp(15px,1.5vw,18px); margin:4px 0 18px 0; line-height:1.5; font-weight:350; }
+        .likert-scale { background:rgba(245,230,224,0.5); padding:10px 22px; border-radius:60px; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:clamp(12px,1.2vw,14px); color:#8a6a60; border:1px solid rgba(210,180,170,0.2); margin:12px 0 8px 0; backdrop-filter:blur(4px); }
+        .likert-scale span { background:rgba(255,248,245,0.6); padding:2px 18px; border-radius:40px; }
+        .likert-scale strong { color:#b08070; margin-right:5px; }
+        .section { margin-bottom:32px; padding-bottom:26px; border-bottom:1px solid rgba(210,185,175,0.2); }
+        .section:last-child { border-bottom:none; }
+        .section h2 { font-size:clamp(18px,2.2vw,22px); font-weight:470; color:#3d2a24; margin-bottom:10px; }
+        .section h2 i { color:#c49080; margin-right:10px; }
+        .form-group { margin-bottom:18px; }
+        .form-group label { display:block; font-weight:480; color:#3d2a24; font-size:clamp(14px,1.2vw,15px); margin-bottom:6px; }
+        .form-group label .required { color:#c49080; font-weight:600; margin-left:2px; }
+        .form-group input[type="text"] { width:100%; padding:12px 18px; border:1px solid #e8d4cc; border-radius:30px; font-size:clamp(14px,1.2vw,15px); background:rgba(255,248,245,0.5); transition:0.3s ease; }
+        .form-group input[type="text"]:focus { outline:none; border-color:#c49080; box-shadow:0 0 0 5px rgba(196,144,128,0.10); background:white; }
+        .radio-group, .checkbox-group { display:flex; flex-wrap:wrap; gap:6px 16px; padding:4px 0; }
+        .radio-group label, .checkbox-group label { font-weight:400; font-size:clamp(14px,1.1vw,15px); display:flex; align-items:center; gap:10px; cursor:pointer; padding:6px 20px; border-radius:40px; background:rgba(245,230,224,0.2); transition:0.25s ease; color:#3d2a24; }
+        .radio-group label:hover, .checkbox-group label:hover { background:rgba(196,144,128,0.08); }
+        .radio-group input[type="radio"], .checkbox-group input[type="checkbox"] { width:17px; height:17px; min-width:17px; accent-color:#c49080; cursor:pointer; }
+        .table-wrap { overflow-x:auto; margin:14px 0 10px 0; border-radius:24px; border:1px solid rgba(210,185,175,0.15); background:rgba(255,248,245,0.2); }
+        .likert-table { min-width:640px; }
+        .likert-table table { width:100%; border-collapse:collapse; font-size:clamp(12px,1.1vw,14px); background:transparent; }
+        .likert-table th { background:rgba(245,230,224,0.3); padding:12px 6px; text-align:center; font-weight:480; color:#3d2a24; border:1px solid rgba(210,185,175,0.15); }
+        .likert-table td { padding:10px 5px; border:1px solid rgba(210,185,175,0.15); text-align:center; vertical-align:middle; }
+        .likert-table td:first-child { font-weight:480; width:44px; color:#3d2a24; }
+        .likert-table td:nth-child(2) { text-align:left; padding:10px 18px; min-width:180px; }
+        .likert-table input[type="radio"] { width:17px; height:17px; accent-color:#c49080; cursor:pointer; }
+        .likert-table tr:hover { background:rgba(245,230,224,0.12); }
+        .form-actions { margin-top:32px; text-align:center; }
+        .submit-btn { background:linear-gradient(145deg,#d4a090,#b88070); color:white; border:none; padding:clamp(14px,2vw,18px) clamp(32px,4vw,54px); font-size:clamp(16px,1.4vw,18px); font-weight:470; border-radius:80px; cursor:pointer; transition:0.35s cubic-bezier(0.16,1,0.3,1); width:100%; max-width:400px; box-shadow:0 6px 28px rgba(196,144,128,0.20); letter-spacing:0.3px; }
+        .submit-btn:hover { transform:translateY(-3px) scale(1.01); box-shadow:0 12px 40px rgba(196,144,128,0.30); }
+        .submit-btn:disabled { opacity:0.5; transform:none; box-shadow:none; }
+        .thank-you { background:rgba(245,230,224,0.3); padding:44px 32px; border-radius:40px; text-align:center; border:1px solid rgba(210,185,175,0.15); display:none; animation:pageSlide 0.6s ease; backdrop-filter:blur(4px); }
+        .thank-you i { font-size:52px; color:#c49080; display:block; margin-bottom:12px; }
+        .thank-you h2 { font-size:28px; color:#3d2a24; font-weight:450; }
+        .thank-you p { color:#6f554d; max-width:480px; margin:6px auto 0; line-height:1.6; }
+        .thank-you .privacy-note { margin-top:20px; padding-top:18px; border-top:1px solid rgba(210,185,175,0.2); font-size:14px; color:#8a6a60; }
+        .choice-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:24px; margin:24px 0 14px 0; }
+        .choice-card { background:rgba(250,242,238,0.5); border-radius:40px; padding:32px 20px; text-align:center; border:1px solid rgba(210,185,175,0.15); transition:all 0.4s cubic-bezier(0.16,1,0.3,1); cursor:pointer; text-decoration:none; color:inherit; display:block; backdrop-filter:blur(4px); opacity:0; animation:cardPop 0.5s ease forwards; }
+        .choice-card:nth-child(1) { animation-delay:0.05s; }
+        .choice-card:nth-child(2) { animation-delay:0.15s; }
+        .choice-card:hover { border-color:#c49080; transform:translateY(-6px) scale(1.01); box-shadow:0 16px 48px rgba(196,144,128,0.08); background:rgba(255,248,245,0.6); }
+        .choice-card .card-icon { font-size:42px; margin-bottom:8px; }
+        .card-icon.rose { color:#c49080; }
+        .card-icon.peach { color:#d4a090; }
+        .card-icon.lavender { color:#b8a0a0; }
+        .choice-card h3 { font-size:22px; font-weight:480; color:#3d2a24; letter-spacing:-0.3px; }
+        .choice-card p { color:#6f554d; font-size:14px; margin-top:2px; }
+        .badge { display:inline-block; padding:4px 20px; border-radius:40px; font-size:12px; font-weight:460; margin-top:10px; background:rgba(196,144,128,0.08); color:#8a6a60; }
+        .hidden { display:none !important; }
+        .back-btn { display:inline-block; color:#b88070; text-decoration:none; font-weight:450; margin-bottom:18px; font-size:14px; cursor:pointer; transition:0.25s ease; padding:6px 18px; border-radius:40px; background:rgba(245,230,224,0.2); }
+        .back-btn:hover { background:rgba(196,144,128,0.08); text-decoration:none; }
+        .back-btn i { margin-right:8px; }
+        .progress-container { background:rgba(245,230,224,0.2); padding:8px 18px; border-radius:60px; margin-bottom:22px; display:flex; align-items:center; gap:16px; border:1px solid rgba(210,185,175,0.12); backdrop-filter:blur(4px); }
+        .progress-track { flex:1; height:5px; background:rgba(210,185,175,0.2); border-radius:10px; overflow:hidden; }
+        .progress-fill { height:100%; background:linear-gradient(90deg,#d4a090,#b88070); border-radius:10px; transition:width 0.45s ease; width:0%; }
+        #progressText, #orgProgressText { font-size:13px; color:#6f554d; font-weight:460; white-space:nowrap; min-width:56px; }
+        .dashboard-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:16px; margin:18px 0; }
+        .stat-box { background:rgba(245,230,224,0.3); padding:18px; border-radius:28px; text-align:center; backdrop-filter:blur(4px); border:1px solid rgba(210,185,175,0.08); }
+        .stat-box .num { font-size:30px; font-weight:500; color:#b88070; }
+        .stat-box .label { font-size:13px; color:#6f554d; }
+        .response-item { background:rgba(245,230,224,0.18); padding:16px 20px; border-radius:24px; margin-bottom:14px; border-left:4px solid #c49080; backdrop-filter:blur(2px); transition:0.2s; }
+        .response-item .meta { font-size:13px; color:#6f554d; margin-bottom:6px; }
+        .response-item .respondent-name { font-weight:600; color:#3d2a24; font-size:16px; }
+        .response-item .open-answer { background:rgba(255,248,245,0.5); padding:10px 16px; border-radius:16px; margin-top:8px; border-left:3px solid #d4a090; color:#3d2a24; font-size:14px; }
+        .response-item .open-answer strong { color:#8a6a60; font-weight:500; }
+        .tag { display:inline-block; padding:2px 16px; border-radius:30px; font-size:11px; font-weight:460; }
+        .tag-student { background:#e8d8d0; color:#6f554d; }
+        .tag-org { background:#e8d8d0; color:#6f554d; }
+        .dashboard-actions { display:flex; flex-wrap:wrap; gap:14px; margin:20px 0; }
+        .dashboard-actions button { padding:10px 28px; border:none; border-radius:60px; font-weight:460; cursor:pointer; transition:0.3s ease; font-size:14px; }
+        .btn-export { background:linear-gradient(145deg,#d4a090,#b88070); color:white; }
+        .btn-export:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(196,144,128,0.20); }
+        .btn-clear { background:#f0e0d8; color:#5a4a44; }
+        .btn-clear:hover { background:#e8d4cc; }
+        .btn-back { background:#f5e8e2; color:#3d2a24; }
+        .btn-back:hover { background:#ede0d8; }
+        .password-box { background:rgba(245,230,224,0.2); padding:40px 32px; border-radius:40px; text-align:center; max-width:400px; margin:24px auto; backdrop-filter:blur(4px); border:1px solid rgba(210,185,175,0.1); }
+        .password-box input { width:100%; padding:14px 20px; border:1px solid #e8d4cc; border-radius:60px; font-size:16px; margin:14px 0; background:rgba(255,248,245,0.5); }
+        .password-box input:focus { outline:none; border-color:#c49080; box-shadow:0 0 0 5px rgba(196,144,128,0.08); }
+        .password-box button { background:linear-gradient(145deg,#d4a090,#b88070); color:white; border:none; padding:12px 44px; border-radius:60px; font-size:16px; font-weight:460; cursor:pointer; transition:0.3s ease; }
+        .password-box button:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(196,144,128,0.20); }
+        .password-error { color:#b88070; font-size:14px; margin-top:8px; }
+        .tabs { display:flex; gap:14px; margin:20px 0 24px 0; flex-wrap:wrap; }
+        .tab-btn { padding:10px 32px; border:1px solid rgba(210,185,175,0.15); border-radius:60px; background:transparent; font-weight:460; font-size:15px; cursor:pointer; color:#6f554d; transition:0.3s ease; }
+        .tab-btn:hover { border-color:#c49080; background:rgba(196,144,128,0.04); }
+        .tab-btn.active { background:linear-gradient(145deg,#d4a090,#b88070); color:white; border-color:#c49080; box-shadow:0 4px 20px rgba(196,144,128,0.12); }
+        .tab-content { display:none; animation:pageSlide 0.4s ease; }
+        .tab-content.active { display:block; }
+        .tab-stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px,1fr)); gap:14px; margin:10px 0 18px 0; }
+        .tab-stat-box { background:rgba(245,230,224,0.18); padding:14px; border-radius:24px; text-align:center; backdrop-filter:blur(2px); }
+        .tab-stat-box .num { font-size:24px; font-weight:480; color:#b88070; }
+        .tab-stat-box .label { font-size:12px; color:#6f554d; }
+        .chart-container { background:rgba(255,250,248,0.4); border-radius:32px; padding:20px; margin:16px 0; box-shadow:0 2px 20px rgba(196,144,128,0.04); backdrop-filter:blur(4px); border:1px solid rgba(210,185,175,0.06); }
+        .chart-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:22px; }
+        .chart-box { background:rgba(255,250,248,0.3); border-radius:28px; padding:16px; box-shadow:0 2px 16px rgba(196,144,128,0.02); border:1px solid rgba(210,185,175,0.04); }
+        .chart-box h4 { color:#3d2a24; font-size:14px; text-align:center; margin-bottom:10px; font-weight:440; }
+        .chart-box canvas { max-height:200px; max-width:100%; }
+        .empty-state { text-align:center; padding:44px 20px; color:#8a6a60; }
+        .empty-state i { font-size:48px; color:#c49080; display:block; margin-bottom:12px; }
+        .survey-footer { margin-top:32px; padding-top:20px; border-top:1px solid rgba(210,185,175,0.12); text-align:center; font-size:13px; color:#8a6a60; }
+        .survey-footer .footer-icons { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 28px; }
+        .survey-footer .footer-icons i { color:#c49080; margin-right:6px; }
+        @media (max-width:768px) { body { padding:10px; align-items:flex-start; padding-top:20px; } .survey-container { padding:20px; border-radius:32px; } .choice-grid { grid-template-columns:1fr; gap:16px; } .likert-table { min-width:460px; } .likert-table td:nth-child(2) { min-width:120px; font-size:12px; } .likert-table td,.likert-table th { padding:6px 4px; font-size:11px; } .dashboard-grid { grid-template-columns:1fr 1fr; } .chart-grid { grid-template-columns:1fr; } .tabs { justify-content:center; } .tab-btn { padding:8px 22px; font-size:13px; } }
+        @media (max-width:480px) { .survey-container { padding:14px; border-radius:24px; } .likert-table { min-width:340px; } .likert-table td:nth-child(2) { min-width:80px; font-size:10px; } .likert-table td,.likert-table th { padding:4px 2px; font-size:10px; } .likert-table input[type="radio"] { width:14px; height:14px; } .choice-card { padding:20px 14px; } .choice-card .card-icon { font-size:32px; } .password-box { padding:28px 18px; } }
+        .fade-enter { animation:pageSlide 0.5s cubic-bezier(0.16,1,0.3,1); }
     </style>
 </head>
 <body>
-    <div class="survey-container" id="app">
+<div class="survey-container" id="app">
 
-        <div id="homePage" class="page-transition">
-            <div style="text-align:center;">
-                <h1 style="text-align:left; font-size:clamp(28px,4.5vw,40px);">
-                    <i class="fas fa-clipboard-list"></i> Research Survey
-                </h1>
-                <h2 style="font-size:clamp(18px,2.4vw,26px); color:#c49080; font-weight:420; margin-top:0px; letter-spacing:-0.3px;">
-                    THE IMPACT OF INFORMATION TECHNOLOGY
-                </h2>
-                <p class="subhead" style="max-width:560px; margin:8px auto 0;">
-                    <i class="fas fa-seedling" style="color:#c49080;"></i>
-                    Choose your path
-                </p>
-            </div>
-
-            <div class="choice-grid">
-                <div class="choice-card" onclick="showSurveyChoice()" style="--i:0;">
-                    <div class="card-icon rose"><i class="fas fa-file-pen"></i></div>
-                    <h3>Survey Question</h3>
-                    <p>For Individuals or Organizations</p>
-                    <span class="badge">📋 Start</span>
-                </div>
-                <div class="choice-card" onclick="showDashboard()" style="--i:1;">
-                    <div class="card-icon lavender"><i class="fas fa-chart-simple"></i></div>
-                    <h3>Admin Login</h3>
-                    <p>View responses &amp; analytics</p>
-                    <span class="badge">🔐 Secure</span>
-                </div>
-            </div>
-
-            <div class="survey-footer">
-                <div class="footer-icons">
-                    <span><i class="fas fa-lock"></i> Research Purposes</span>
-                    <span><i class="fas fa-clock"></i> ~5–8 min</span>
-                    <span><i class="fas fa-heart" style="color:#c49080;"></i> Your voice matters</span>
-                </div>
-            </div>
+    <div id="homePage" class="page-transition">
+        <div style="text-align:center;">
+            <h1 style="text-align:left; font-size:clamp(28px,4.5vw,40px);"><i class="fas fa-clipboard-list"></i> Research Survey</h1>
+            <h2 style="font-size:clamp(18px,2.4vw,26px); color:#c49080; font-weight:420; margin-top:0px; letter-spacing:-0.3px;">THE IMPACT OF INFORMATION TECHNOLOGY</h2>
+            <p class="subhead" style="max-width:560px; margin:8px auto 0;"><i class="fas fa-seedling" style="color:#c49080;"></i> Choose your path</p>
         </div>
-
-        <div id="surveyChoicePage" class="hidden page-transition">
-            <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
-            <h1 style="font-size:clamp(24px,3.8vw,34px);"><i class="fas fa-file-pen" style="color:#c49080;"></i> Choose Survey</h1>
-            <p class="subhead">Select the type that fits you</p>
-            <div class="choice-grid">
-                <div class="choice-card" onclick="showStudentSurvey()" style="--i:0;">
-                    <div class="card-icon rose"><i class="fas fa-user"></i></div>
-                    <h3>For Individuals</h3>
-                    <p>Students, professionals, or any person</p>
-                    <span class="badge">👤 Individual</span>
-                </div>
-                <div class="choice-card" onclick="showOrganizationSurvey()" style="--i:1;">
-                    <div class="card-icon peach"><i class="fas fa-building-columns"></i></div>
-                    <h3>For Organizations</h3>
-                    <p>Companies, schools, agencies, etc.</p>
-                    <span class="badge">🏛️ Organization</span>
-                </div>
-            </div>
+        <div class="choice-grid">
+            <div class="choice-card" onclick="showSurveyChoice()" style="--i:0;"><div class="card-icon rose"><i class="fas fa-file-pen"></i></div><h3>Survey Question</h3><p>For Individuals or Organizations</p><span class="badge">📋 Start</span></div>
+            <div class="choice-card" onclick="showDashboard()" style="--i:1;"><div class="card-icon lavender"><i class="fas fa-chart-simple"></i></div><h3>Admin Login</h3><p>View responses &amp; analytics</p><span class="badge">🔐 Secure</span></div>
         </div>
+        <div class="survey-footer"><div class="footer-icons"><span><i class="fas fa-lock"></i> Research Purposes</span><span><i class="fas fa-clock"></i> ~5–8 min</span><span><i class="fas fa-heart" style="color:#c49080;"></i> Your voice matters</span></div></div>
+    </div>
 
-        <div id="studentSurveyPage" class="hidden page-transition">
-            <a class="back-btn" onclick="showSurveyChoice()"><i class="fas fa-arrow-left"></i> Back</a>
-            <h1><i class="fas fa-user" style="color:#c49080;"></i> Individual Survey</h1>
-
-            <div class="progress-container">
-                <span style="font-size:14px; color:#6f554d;"><i class="fas fa-tasks" style="color:#c49080;"></i></span>
-                <div class="progress-track">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <span id="progressText">0%</span>
-            </div>
-
-            <div class="likert-scale">
-                <span><strong>5</strong> Strongly Agree</span>
-                <span><strong>4</strong> Agree</span>
-                <span><strong>3</strong> Neutral</span>
-                <span><strong>2</strong> Disagree</span>
-                <span><strong>1</strong> Strongly Disagree</span>
-            </div>
-
-            <form id="studentForm" novalidate>
-                <div class="section">
-                    <h2><i class="fas fa-id-card"></i> About You</h2>
-                    <div class="form-group">
-                        <label>Name <span style="color:#8a6a60;font-weight:400;">(optional)</span></label>
-                        <input type="text" name="s_name" placeholder="Your name (optional)" />
-                    </div>
-                    <div class="form-group">
-                        <label>Age <span class="required">*</span></label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="s_age" value="15-20" required /> 15 – 20 years old</label>
-                            <label><input type="radio" name="s_age" value="21-25" /> 21 – 25 years old</label>
-                            <label><input type="radio" name="s_age" value="30-35" /> 30 – 35 years old</label>
-                            <label><input type="radio" name="s_age" value="36-above" /> 36 above</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Gender <span class="required">*</span></label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="s_gender" value="Female" required /> Female</label>
-                            <label><input type="radio" name="s_gender" value="Male" /> Male</label>
-                            <label><input type="radio" name="s_gender" value="LGBTQ+" /> LGBTQ+</label>
-                            <label><input type="radio" name="s_gender" value="Prefer not to say" /> Prefer not to say</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3 style="font-size:18px;color:#3d2a24;font-weight:450;">📋 Table I. Impact on Individuals</h3>
-                    <p style="color:#6f554d;font-size:14px;margin-bottom:8px;">Rate each statement: <span class="required">*</span></p>
-                    <div class="table-wrap">
-                        <div class="likert-table">
-                            <table>
-                                <thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
-                                <tbody>
-                                    <tr><td>1</td><td>Information Technology makes my daily tasks easier.</td>
-                                        <td><input type="radio" name="s_q1" value="5" required /></td>
-                                        <td><input type="radio" name="s_q1" value="4" /></td>
-                                        <td><input type="radio" name="s_q1" value="3" /></td>
-                                        <td><input type="radio" name="s_q1" value="2" /></td>
-                                        <td><input type="radio" name="s_q1" value="1" /></td>
-                                    </tr>
-                                    <tr><td>2</td><td>I use technology to communicate with other people.</td>
-                                        <td><input type="radio" name="s_q2" value="5" required /></td>
-                                        <td><input type="radio" name="s_q2" value="4" /></td>
-                                        <td><input type="radio" name="s_q2" value="3" /></td>
-                                        <td><input type="radio" name="s_q2" value="2" /></td>
-                                        <td><input type="radio" name="s_q2" value="1" /></td>
-                                    </tr>
-                                    <tr><td>3</td><td>Information Technology helps me in learning and accessing information.</td>
-                                        <td><input type="radio" name="s_q3" value="5" required /></td>
-                                        <td><input type="radio" name="s_q3" value="4" /></td>
-                                        <td><input type="radio" name="s_q3" value="3" /></td>
-                                        <td><input type="radio" name="s_q3" value="2" /></td>
-                                        <td><input type="radio" name="s_q3" value="1" /></td>
-                                    </tr>
-                                    <tr><td>4</td><td>Technology improves my productivity.</td>
-                                        <td><input type="radio" name="s_q4" value="5" required /></td>
-                                        <td><input type="radio" name="s_q4" value="4" /></td>
-                                        <td><input type="radio" name="s_q4" value="3" /></td>
-                                        <td><input type="radio" name="s_q4" value="2" /></td>
-                                        <td><input type="radio" name="s_q4" value="1" /></td>
-                                    </tr>
-                                    <tr><td>5</td><td>I depend on technology for many daily activities.</td>
-                                        <td><input type="radio" name="s_q5" value="5" required /></td>
-                                        <td><input type="radio" name="s_q5" value="4" /></td>
-                                        <td><input type="radio" name="s_q5" value="3" /></td>
-                                        <td><input type="radio" name="s_q5" value="2" /></td>
-                                        <td><input type="radio" name="s_q5" value="1" /></td>
-                                    </tr>
-                                    <tr><td>6</td><td>Social media and online platforms help me connect with others.</td>
-                                        <td><input type="radio" name="s_q6" value="5" required /></td>
-                                        <td><input type="radio" name="s_q6" value="4" /></td>
-                                        <td><input type="radio" name="s_q6" value="3" /></td>
-                                        <td><input type="radio" name="s_q6" value="2" /></td>
-                                        <td><input type="radio" name="s_q6" value="1" /></td>
-                                    </tr>
-                                    <tr><td>7</td><td>Information Technology saves my time and effort.</td>
-                                        <td><input type="radio" name="s_q7" value="5" required /></td>
-                                        <td><input type="radio" name="s_q7" value="4" /></td>
-                                        <td><input type="radio" name="s_q7" value="3" /></td>
-                                        <td><input type="radio" name="s_q7" value="2" /></td>
-                                        <td><input type="radio" name="s_q7" value="1" /></td>
-                                    </tr>
-                                    <tr><td>8</td><td>Technology has improved my access to services and information.</td>
-                                        <td><input type="radio" name="s_q8" value="5" required /></td>
-                                        <td><input type="radio" name="s_q8" value="4" /></td>
-                                        <td><input type="radio" name="s_q8" value="3" /></td>
-                                        <td><input type="radio" name="s_q8" value="2" /></td>
-                                        <td><input type="radio" name="s_q8" value="1" /></td>
-                                    </tr>
-                                    <tr><td>9</td><td>Excessive use of technology can negatively affect my health or lifestyle.</td>
-                                        <td><input type="radio" name="s_q9" value="5" required /></td>
-                                        <td><input type="radio" name="s_q9" value="4" /></td>
-                                        <td><input type="radio" name="s_q9" value="3" /></td>
-                                        <td><input type="radio" name="s_q9" value="2" /></td>
-                                        <td><input type="radio" name="s_q9" value="1" /></td>
-                                    </tr>
-                                    <tr><td>10</td><td>Overall, Information Technology has a positive impact on my life.</td>
-                                        <td><input type="radio" name="s_q10" value="5" required /></td>
-                                        <td><input type="radio" name="s_q10" value="4" /></td>
-                                        <td><input type="radio" name="s_q10" value="3" /></td>
-                                        <td><input type="radio" name="s_q10" value="2" /></td>
-                                        <td><input type="radio" name="s_q10" value="1" /></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3><i class="fas fa-pen"></i> Open-Ended Questions</h3>
-                    <div class="form-group">
-                        <label>1. What is the biggest benefit of Information Technology in your life?</label>
-                        <input type="text" name="s_open1" placeholder="Your answer..." />
-                    </div>
-                    <div class="form-group">
-                        <label>2. What negative effects of technology have you experienced?</label>
-                        <input type="text" name="s_open2" placeholder="Your answer..." />
-                    </div>
-                    <div class="form-group">
-                        <label>3. How can people use technology responsibly?</label>
-                        <input type="text" name="s_open3" placeholder="Your answer..." />
-                    </div>
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit</button>
-                </div>
-            </form>
-
-            <div class="thank-you" id="studentThankYou">
-                <i class="fas fa-check-circle"></i>
-                <h2>Thank You!</h2>
-                <p>Your response has been recorded.</p>
-                <div class="privacy-note"><i class="fas fa-shield-alt"></i> Confidential &amp; anonymous.</div>
-                <div style="margin-top:18px; font-size:13px; color:#8a6a60;">
-                    <i class="fas fa-pen-fancy"></i> Len Len L. Dillo, 3NE-GROUP 9
-                </div>
-            </div>
-        </div>
-
-        <div id="organizationSurveyPage" class="hidden page-transition">
-            <a class="back-btn" onclick="showSurveyChoice()"><i class="fas fa-arrow-left"></i> Back</a>
-            <h1><i class="fas fa-building-columns" style="color:#c49080;"></i> Organization Survey</h1>
-
-            <div class="progress-container" id="orgProgressContainer">
-                <span style="font-size:14px; color:#6f554d;"><i class="fas fa-tasks" style="color:#c49080;"></i></span>
-                <div class="progress-track">
-                    <div class="progress-fill" id="orgProgressFill"></div>
-                </div>
-                <span id="orgProgressText">0%</span>
-            </div>
-
-            <div class="likert-scale">
-                <span><strong>5</strong> Strongly Agree</span>
-                <span><strong>4</strong> Agree</span>
-                <span><strong>3</strong> Neutral</span>
-                <span><strong>2</strong> Disagree</span>
-                <span><strong>1</strong> Strongly Disagree</span>
-            </div>
-
-            <form id="orgForm" novalidate>
-                <div class="section">
-                    <h2><i class="fas fa-building"></i> Organization Profile</h2>
-                    <div class="form-group">
-                        <label>Organization Name <span style="color:#8a6a60;font-weight:400;">(optional)</span></label>
-                        <input type="text" name="o_name" placeholder="Organization name (optional)" />
-                    </div>
-                    <div class="form-group">
-                        <label>Type of Organization <span class="required">*</span></label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="o_type" value="Educational Institution / School" required /> Educational Institution / School</label>
-                            <label><input type="radio" name="o_type" value="Private Business / Company" /> Private Business / Company</label>
-                            <label><input type="radio" name="o_type" value="Retail / Local Store" /> Retail / Local Store</label>
-                            <label><input type="radio" name="o_type" value="Government Office / Agency" /> Government Office / Agency</label>
-                            <label><input type="radio" name="o_type" value="Non-Profit / Community Organization" /> Non-Profit / Community Organization</label>
-                            <label><input type="radio" name="o_type" value="Other" /> Other</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Position of Respondent <span class="required">*</span></label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="o_position" value="Business Owner / Founder" required /> Business Owner / Founder</label>
-                            <label><input type="radio" name="o_position" value="Manager / Supervisor" /> Manager / Supervisor</label>
-                            <label><input type="radio" name="o_position" value="Office Staff / Employee" /> Office Staff / Employee</label>
-                            <label><input type="radio" name="o_position" value="Teacher / School Administrator" /> Teacher / School Administrator</label>
-                            <label><input type="radio" name="o_position" value="IT Support / Technical Staff" /> IT Support / Technical Staff</label>
-                            <label><input type="radio" name="o_position" value="Other" /> Other</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3 style="font-size:18px;color:#3d2a24;font-weight:450;">📋 Impact on Organizations</h3>
-                    <p style="color:#6f554d;font-size:14px;margin-bottom:8px;">Rate each statement: <span class="required">*</span></p>
-                    <div class="table-wrap">
-                        <div class="likert-table">
-                            <table>
-                                <thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
-                                <tbody>
-                                    <tr><td>1</td><td>Information Technology improves organizational productivity.</td>
-                                        <td><input type="radio" name="o_q1" value="5" required /></td>
-                                        <td><input type="radio" name="o_q1" value="4" /></td>
-                                        <td><input type="radio" name="o_q1" value="3" /></td>
-                                        <td><input type="radio" name="o_q1" value="2" /></td>
-                                        <td><input type="radio" name="o_q1" value="1" /></td>
-                                    </tr>
-                                    <tr><td>2</td><td>Technology helps employees communicate effectively.</td>
-                                        <td><input type="radio" name="o_q2" value="5" required /></td>
-                                        <td><input type="radio" name="o_q2" value="4" /></td>
-                                        <td><input type="radio" name="o_q2" value="3" /></td>
-                                        <td><input type="radio" name="o_q2" value="2" /></td>
-                                        <td><input type="radio" name="o_q2" value="1" /></td>
-                                    </tr>
-                                    <tr><td>3</td><td>IT systems improve the efficiency of business operations.</td>
-                                        <td><input type="radio" name="o_q3" value="5" required /></td>
-                                        <td><input type="radio" name="o_q3" value="4" /></td>
-                                        <td><input type="radio" name="o_q3" value="3" /></td>
-                                        <td><input type="radio" name="o_q3" value="2" /></td>
-                                        <td><input type="radio" name="o_q3" value="1" /></td>
-                                    </tr>
-                                    <tr><td>4</td><td>Technology helps in storing and managing information.</td>
-                                        <td><input type="radio" name="o_q4" value="5" required /></td>
-                                        <td><input type="radio" name="o_q4" value="4" /></td>
-                                        <td><input type="radio" name="o_q4" value="3" /></td>
-                                        <td><input type="radio" name="o_q4" value="2" /></td>
-                                        <td><input type="radio" name="o_q4" value="1" /></td>
-                                    </tr>
-                                    <tr><td>5</td><td>The organization uses technology for decision-making.</td>
-                                        <td><input type="radio" name="o_q5" value="5" required /></td>
-                                        <td><input type="radio" name="o_q5" value="4" /></td>
-                                        <td><input type="radio" name="o_q5" value="3" /></td>
-                                        <td><input type="radio" name="o_q5" value="2" /></td>
-                                        <td><input type="radio" name="o_q5" value="1" /></td>
-                                    </tr>
-                                    <tr><td>6</td><td>Information Technology helps reduce operational costs.</td>
-                                        <td><input type="radio" name="o_q6" value="5" required /></td>
-                                        <td><input type="radio" name="o_q6" value="4" /></td>
-                                        <td><input type="radio" name="o_q6" value="3" /></td>
-                                        <td><input type="radio" name="o_q6" value="2" /></td>
-                                        <td><input type="radio" name="o_q6" value="1" /></td>
-                                    </tr>
-                                    <tr><td>7</td><td>Technology improves customer service.</td>
-                                        <td><input type="radio" name="o_q7" value="5" required /></td>
-                                        <td><input type="radio" name="o_q7" value="4" /></td>
-                                        <td><input type="radio" name="o_q7" value="3" /></td>
-                                        <td><input type="radio" name="o_q7" value="2" /></td>
-                                        <td><input type="radio" name="o_q7" value="1" /></td>
-                                    </tr>
-                                    <tr><td>8</td><td>The organization faces challenges because of technology use.</td>
-                                        <td><input type="radio" name="o_q8" value="5" required /></td>
-                                        <td><input type="radio" name="o_q8" value="4" /></td>
-                                        <td><input type="radio" name="o_q8" value="3" /></td>
-                                        <td><input type="radio" name="o_q8" value="2" /></td>
-                                        <td><input type="radio" name="o_q8" value="1" /></td>
-                                    </tr>
-                                    <tr><td>9</td><td>Employees need IT skills to perform their jobs effectively.</td>
-                                        <td><input type="radio" name="o_q9" value="5" required /></td>
-                                        <td><input type="radio" name="o_q9" value="4" /></td>
-                                        <td><input type="radio" name="o_q9" value="3" /></td>
-                                        <td><input type="radio" name="o_q9" value="2" /></td>
-                                        <td><input type="radio" name="o_q9" value="1" /></td>
-                                    </tr>
-                                    <tr><td>10</td><td>Information Technology contributes to organizational success.</td>
-                                        <td><input type="radio" name="o_q10" value="5" required /></td>
-                                        <td><input type="radio" name="o_q10" value="4" /></td>
-                                        <td><input type="radio" name="o_q10" value="3" /></td>
-                                        <td><input type="radio" name="o_q10" value="2" /></td>
-                                        <td><input type="radio" name="o_q10" value="1" /></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section">
-                    <h3><i class="fas fa-pen"></i> Open-Ended Questions</h3>
-                    <div class="form-group">
-                        <label>1. How does Information Technology help your organization?</label>
-                        <input type="text" name="o_open1" placeholder="Your answer..." />
-                    </div>
-                    <div class="form-group">
-                        <label>2. What challenges does your organization experience when using technology?</label>
-                        <input type="text" name="o_open2" placeholder="Your answer..." />
-                    </div>
-                    <div class="form-group">
-                        <label>3. What improvements do you suggest for better use of IT?</label>
-                        <input type="text" name="o_open3" placeholder="Your answer..." />
-                    </div>
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit</button>
-                </div>
-            </form>
-
-            <div class="thank-you" id="orgThankYou">
-                <i class="fas fa-check-circle"></i>
-                <h2>Thank You!</h2>
-                <p>Your organization's feedback has been recorded.</p>
-                <div class="privacy-note"><i class="fas fa-shield-alt"></i> Confidential &amp; anonymous.</div>
-                <div style="margin-top:18px; font-size:13px; color:#8a6a60;">
-                    <i class="fas fa-pen-fancy"></i> Len Len L. Dillo, 3NE-GROUP 9
-                </div>
-            </div>
-        </div>
-
-        <div id="dashboardPage" class="hidden page-transition">
-            <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
-            <h1><i class="fas fa-chart-simple" style="color:#c49080;"></i> Admin Dashboard</h1>
-            <p class="subhead"><i class="fas fa-lock"></i> View responses &amp; analytics</p>
-
-            <div id="passwordBox" class="password-box">
-                <i class="fas fa-lock" style="font-size:40px;color:#c49080;"></i>
-                <h3 style="margin-top:10px;color:#3d2a24;font-weight:420;">Enter Password</h3>
-                <input type="password" id="adminPassword" placeholder="Enter password..." />
-                <button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button>
-                <div id="passwordError" class="password-error"></div>
-            </div>
-
-            <div id="dashboardData" style="display:none;">
-                <div class="dashboard-grid" id="statsGrid">
-                    <div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div>
-                    <div class="stat-box"><div class="num" id="indCount">0</div><div class="label">Individuals</div></div>
-                    <div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div>
-                </div>
-
-                <div class="tabs">
-                    <button class="tab-btn active" data-tab="tabIndividual" onclick="switchTab('tabIndividual')"><i class="fas fa-user"></i> Individual</button>
-                    <button class="tab-btn" data-tab="tabOrganization" onclick="switchTab('tabOrganization')"><i class="fas fa-building"></i> Organization</button>
-                </div>
-
-                <div id="tabIndividual" class="tab-content active">
-                    <div class="tab-stats">
-                        <div class="tab-stat-box"><div class="num" id="indTotal">0</div><div class="label">Total Individuals</div></div>
-                    </div>
-                    <div class="chart-container">
-                        <h3 style="font-weight:430;color:#3d2a24;margin-bottom:12px;">📊 Individual Survey Analytics</h3>
-                        <div class="chart-grid">
-                            <div class="chart-box"><h4>Age Distribution</h4><canvas id="indAgeChart"></canvas></div>
-                            <div class="chart-box"><h4>Gender</h4><canvas id="indGenderChart"></canvas></div>
-                            <div class="chart-box"><h4>Tech Usage</h4><canvas id="indHoursChart"></canvas></div>
-                        </div>
-                    </div>
-                    <div id="individualResponses"></div>
-                </div>
-
-                <div id="tabOrganization" class="tab-content">
-                    <div class="tab-stats">
-                        <div class="tab-stat-box"><div class="num" id="orgTotal">0</div><div class="label">Total Orgs</div></div>
-                        <div class="tab-stat-box"><div class="num" id="orgTypes">0</div><div class="label">Types</div></div>
-                    </div>
-                    <div class="chart-container">
-                        <h3 style="font-weight:430;color:#3d2a24;margin-bottom:12px;">📊 Organization Survey Analytics</h3>
-                        <div class="chart-grid">
-                            <div class="chart-box"><h4>Organization Types</h4><canvas id="orgTypeChart"></canvas></div>
-                            <div class="chart-box"><h4>Industry</h4><canvas id="orgIndustryChart"></canvas></div>
-                            <div class="chart-box"><h4>Employee Size</h4><canvas id="orgSizeChart"></canvas></div>
-                            <div class="chart-box"><h4>Years in Operation</h4><canvas id="orgYearsChart"></canvas></div>
-                        </div>
-                    </div>
-                    <div id="organizationResponses"></div>
-                </div>
-
-                <div class="dashboard-actions">
-                    <button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
-                    <button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button>
-                    <button class="btn-back" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="survey-footer">
-            <div class="footer-icons">
-                <span><i class="fas fa-pen-fancy"></i> Len Len L. Dillo, 3NE-GROUP 9</span>
-            </div>
+    <div id="surveyChoicePage" class="hidden page-transition">
+        <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
+        <h1 style="font-size:clamp(24px,3.8vw,34px);"><i class="fas fa-file-pen" style="color:#c49080;"></i> Choose Survey</h1>
+        <p class="subhead">Select the type that fits you</p>
+        <div class="choice-grid">
+            <div class="choice-card" onclick="showStudentSurvey()" style="--i:0;"><div class="card-icon rose"><i class="fas fa-user"></i></div><h3>For Individuals</h3><p>Students, professionals, or any person</p><span class="badge">👤 Individual</span></div>
+            <div class="choice-card" onclick="showOrganizationSurvey()" style="--i:1;"><div class="card-icon peach"><i class="fas fa-building-columns"></i></div><h3>For Organizations</h3><p>Companies, schools, agencies, etc.</p><span class="badge">🏛️ Organization</span></div>
         </div>
     </div>
 
-    <script>
-        function showPage(id) {
-            const pages = ['homePage', 'surveyChoicePage', 'studentSurveyPage', 'organizationSurveyPage', 'dashboardPage'];
-            pages.forEach(p => {
-                const el = document.getElementById(p);
-                if (p === id) {
-                    el.classList.remove('hidden');
-                    el.classList.remove('page-transition');
-                    void el.offsetWidth;
-                    el.classList.add('page-transition');
-                } else {
-                    el.classList.add('hidden');
-                    el.classList.remove('page-transition');
-                }
+    <div id="studentSurveyPage" class="hidden page-transition">
+        <a class="back-btn" onclick="showSurveyChoice()"><i class="fas fa-arrow-left"></i> Back</a>
+        <h1><i class="fas fa-user" style="color:#c49080;"></i> Individual Survey</h1>
+        <div class="progress-container"><span style="font-size:14px; color:#6f554d;"><i class="fas fa-tasks" style="color:#c49080;"></i></span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0%</span></div>
+        <div class="likert-scale"><span><strong>5</strong> Strongly Agree</span><span><strong>4</strong> Agree</span><span><strong>3</strong> Neutral</span><span><strong>2</strong> Disagree</span><span><strong>1</strong> Strongly Disagree</span></div>
+        <form id="studentForm" novalidate>
+            <div class="section"><h2><i class="fas fa-id-card"></i> About You</h2>
+                <div class="form-group"><label>Name <span style="color:#8a6a60;font-weight:400;">(optional)</span></label><input type="text" name="s_name" placeholder="Your name (optional)" /></div>
+                <div class="form-group"><label>Age <span class="required">*</span></label><div class="radio-group"><label><input type="radio" name="s_age" value="15-20" required /> 15 – 20 years old</label><label><input type="radio" name="s_age" value="21-25" /> 21 – 25 years old</label><label><input type="radio" name="s_age" value="30-35" /> 30 – 35 years old</label><label><input type="radio" name="s_age" value="36-above" /> 36 above</label></div></div>
+                <div class="form-group"><label>Gender <span class="required">*</span></label><div class="radio-group"><label><input type="radio" name="s_gender" value="Female" required /> Female</label><label><input type="radio" name="s_gender" value="Male" /> Male</label><label><input type="radio" name="s_gender" value="LGBTQ+" /> LGBTQ+</label><label><input type="radio" name="s_gender" value="Prefer not to say" /> Prefer not to say</label></div></div>
+            </div>
+            <div class="section"><h3 style="font-size:18px;color:#3d2a24;font-weight:450;">📋 Table I. Impact on Individuals</h3><p style="color:#6f554d;font-size:14px;margin-bottom:8px;">Rate each statement: <span class="required">*</span></p>
+                <div class="table-wrap"><div class="likert-table"><table><thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+                <tbody><tr><td>1</td><td>Information Technology makes my daily tasks easier.</td><td><input type="radio" name="s_q1" value="5" required /></td><td><input type="radio" name="s_q1" value="4" /></td><td><input type="radio" name="s_q1" value="3" /></td><td><input type="radio" name="s_q1" value="2" /></td><td><input type="radio" name="s_q1" value="1" /></td></tr>
+                <tr><td>2</td><td>I use technology to communicate with other people.</td><td><input type="radio" name="s_q2" value="5" required /></td><td><input type="radio" name="s_q2" value="4" /></td><td><input type="radio" name="s_q2" value="3" /></td><td><input type="radio" name="s_q2" value="2" /></td><td><input type="radio" name="s_q2" value="1" /></td></tr>
+                <tr><td>3</td><td>Information Technology helps me in learning and accessing information.</td><td><input type="radio" name="s_q3" value="5" required /></td><td><input type="radio" name="s_q3" value="4" /></td><td><input type="radio" name="s_q3" value="3" /></td><td><input type="radio" name="s_q3" value="2" /></td><td><input type="radio" name="s_q3" value="1" /></td></tr>
+                <tr><td>4</td><td>Technology improves my productivity.</td><td><input type="radio" name="s_q4" value="5" required /></td><td><input type="radio" name="s_q4" value="4" /></td><td><input type="radio" name="s_q4" value="3" /></td><td><input type="radio" name="s_q4" value="2" /></td><td><input type="radio" name="s_q4" value="1" /></td></tr>
+                <tr><td>5</td><td>I depend on technology for many daily activities.</td><td><input type="radio" name="s_q5" value="5" required /></td><td><input type="radio" name="s_q5" value="4" /></td><td><input type="radio" name="s_q5" value="3" /></td><td><input type="radio" name="s_q5" value="2" /></td><td><input type="radio" name="s_q5" value="1" /></td></tr>
+                <tr><td>6</td><td>Social media and online platforms help me connect with others.</td><td><input type="radio" name="s_q6" value="5" required /></td><td><input type="radio" name="s_q6" value="4" /></td><td><input type="radio" name="s_q6" value="3" /></td><td><input type="radio" name="s_q6" value="2" /></td><td><input type="radio" name="s_q6" value="1" /></td></tr>
+                <tr><td>7</td><td>Information Technology saves my time and effort.</td><td><input type="radio" name="s_q7" value="5" required /></td><td><input type="radio" name="s_q7" value="4" /></td><td><input type="radio" name="s_q7" value="3" /></td><td><input type="radio" name="s_q7" value="2" /></td><td><input type="radio" name="s_q7" value="1" /></td></tr>
+                <tr><td>8</td><td>Technology has improved my access to services and information.</td><td><input type="radio" name="s_q8" value="5" required /></td><td><input type="radio" name="s_q8" value="4" /></td><td><input type="radio" name="s_q8" value="3" /></td><td><input type="radio" name="s_q8" value="2" /></td><td><input type="radio" name="s_q8" value="1" /></td></tr>
+                <tr><td>9</td><td>Excessive use of technology can negatively affect my health or lifestyle.</td><td><input type="radio" name="s_q9" value="5" required /></td><td><input type="radio" name="s_q9" value="4" /></td><td><input type="radio" name="s_q9" value="3" /></td><td><input type="radio" name="s_q9" value="2" /></td><td><input type="radio" name="s_q9" value="1" /></td></tr>
+                <tr><td>10</td><td>Overall, Information Technology has a positive impact on my life.</td><td><input type="radio" name="s_q10" value="5" required /></td><td><input type="radio" name="s_q10" value="4" /></td><td><input type="radio" name="s_q10" value="3" /></td><td><input type="radio" name="s_q10" value="2" /></td><td><input type="radio" name="s_q10" value="1" /></td></tr>
+                </tbody></table></div></div>
+            </div>
+            <div class="section"><h3><i class="fas fa-pen"></i> Open-Ended Questions</h3>
+                <div class="form-group"><label>1. What is the biggest benefit of Information Technology in your life?</label><input type="text" name="s_open1" placeholder="Your answer..." /></div>
+                <div class="form-group"><label>2. What negative effects of technology have you experienced?</label><input type="text" name="s_open2" placeholder="Your answer..." /></div>
+                <div class="form-group"><label>3. How can people use technology responsibly?</label><input type="text" name="s_open3" placeholder="Your answer..." /></div>
+            </div>
+            <div class="form-actions"><button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit</button></div>
+        </form>
+        <div class="thank-you" id="studentThankYou"><i class="fas fa-check-circle"></i><h2>Thank You!</h2><p>Your response has been recorded.</p><div class="privacy-note"><i class="fas fa-shield-alt"></i> Confidential &amp; anonymous.</div><div style="margin-top:18px; font-size:13px; color:#8a6a60;"><i class="fas fa-pen-fancy"></i> Len Len L. Dillo, 3NE-GROUP 9</div></div>
+    </div>
+
+    <div id="organizationSurveyPage" class="hidden page-transition">
+        <a class="back-btn" onclick="showSurveyChoice()"><i class="fas fa-arrow-left"></i> Back</a>
+        <h1><i class="fas fa-building-columns" style="color:#c49080;"></i> Organization Survey</h1>
+        <div class="progress-container" id="orgProgressContainer"><span style="font-size:14px; color:#6f554d;"><i class="fas fa-tasks" style="color:#c49080;"></i></span><div class="progress-track"><div class="progress-fill" id="orgProgressFill"></div></div><span id="orgProgressText">0%</span></div>
+        <div class="likert-scale"><span><strong>5</strong> Strongly Agree</span><span><strong>4</strong> Agree</span><span><strong>3</strong> Neutral</span><span><strong>2</strong> Disagree</span><span><strong>1</strong> Strongly Disagree</span></div>
+        <form id="orgForm" novalidate>
+            <div class="section"><h2><i class="fas fa-building"></i> Organization Profile</h2>
+                <div class="form-group"><label>Organization Name <span style="color:#8a6a60;font-weight:400;">(optional)</span></label><input type="text" name="o_name" placeholder="Organization name (optional)" /></div>
+                <div class="form-group"><label>Type of Organization <span class="required">*</span></label><div class="radio-group"><label><input type="radio" name="o_type" value="Educational Institution / School" required /> Educational Institution / School</label><label><input type="radio" name="o_type" value="Private Business / Company" /> Private Business / Company</label><label><input type="radio" name="o_type" value="Retail / Local Store" /> Retail / Local Store</label><label><input type="radio" name="o_type" value="Government Office / Agency" /> Government Office / Agency</label><label><input type="radio" name="o_type" value="Non-Profit / Community Organization" /> Non-Profit / Community Organization</label><label><input type="radio" name="o_type" value="Other" /> Other</label></div></div>
+                <div class="form-group"><label>Position of Respondent <span class="required">*</span></label><div class="radio-group"><label><input type="radio" name="o_position" value="Business Owner / Founder" required /> Business Owner / Founder</label><label><input type="radio" name="o_position" value="Manager / Supervisor" /> Manager / Supervisor</label><label><input type="radio" name="o_position" value="Office Staff / Employee" /> Office Staff / Employee</label><label><input type="radio" name="o_position" value="Teacher / School Administrator" /> Teacher / School Administrator</label><label><input type="radio" name="o_position" value="IT Support / Technical Staff" /> IT Support / Technical Staff</label><label><input type="radio" name="o_position" value="Other" /> Other</label></div></div>
+            </div>
+            <div class="section"><h3 style="font-size:18px;color:#3d2a24;font-weight:450;">📋 Impact on Organizations</h3><p style="color:#6f554d;font-size:14px;margin-bottom:8px;">Rate each statement: <span class="required">*</span></p>
+                <div class="table-wrap"><div class="likert-table"><table><thead><tr><th>No.</th><th>Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead>
+                <tbody><tr><td>1</td><td>Information Technology improves organizational productivity.</td><td><input type="radio" name="o_q1" value="5" required /></td><td><input type="radio" name="o_q1" value="4" /></td><td><input type="radio" name="o_q1" value="3" /></td><td><input type="radio" name="o_q1" value="2" /></td><td><input type="radio" name="o_q1" value="1" /></td></tr>
+                <tr><td>2</td><td>Technology helps employees communicate effectively.</td><td><input type="radio" name="o_q2" value="5" required /></td><td><input type="radio" name="o_q2" value="4" /></td><td><input type="radio" name="o_q2" value="3" /></td><td><input type="radio" name="o_q2" value="2" /></td><td><input type="radio" name="o_q2" value="1" /></td></tr>
+                <tr><td>3</td><td>IT systems improve the efficiency of business operations.</td><td><input type="radio" name="o_q3" value="5" required /></td><td><input type="radio" name="o_q3" value="4" /></td><td><input type="radio" name="o_q3" value="3" /></td><td><input type="radio" name="o_q3" value="2" /></td><td><input type="radio" name="o_q3" value="1" /></td></tr>
+                <tr><td>4</td><td>Technology helps in storing and managing information.</td><td><input type="radio" name="o_q4" value="5" required /></td><td><input type="radio" name="o_q4" value="4" /></td><td><input type="radio" name="o_q4" value="3" /></td><td><input type="radio" name="o_q4" value="2" /></td><td><input type="radio" name="o_q4" value="1" /></td></tr>
+                <tr><td>5</td><td>The organization uses technology for decision-making.</td><td><input type="radio" name="o_q5" value="5" required /></td><td><input type="radio" name="o_q5" value="4" /></td><td><input type="radio" name="o_q5" value="3" /></td><td><input type="radio" name="o_q5" value="2" /></td><td><input type="radio" name="o_q5" value="1" /></td></tr>
+                <tr><td>6</td><td>Information Technology helps reduce operational costs.</td><td><input type="radio" name="o_q6" value="5" required /></td><td><input type="radio" name="o_q6" value="4" /></td><td><input type="radio" name="o_q6" value="3" /></td><td><input type="radio" name="o_q6" value="2" /></td><td><input type="radio" name="o_q6" value="1" /></td></tr>
+                <tr><td>7</td><td>Technology improves customer service.</td><td><input type="radio" name="o_q7" value="5" required /></td><td><input type="radio" name="o_q7" value="4" /></td><td><input type="radio" name="o_q7" value="3" /></td><td><input type="radio" name="o_q7" value="2" /></td><td><input type="radio" name="o_q7" value="1" /></td></tr>
+                <tr><td>8</td><td>The organization faces challenges because of technology use.</td><td><input type="radio" name="o_q8" value="5" required /></td><td><input type="radio" name="o_q8" value="4" /></td><td><input type="radio" name="o_q8" value="3" /></td><td><input type="radio" name="o_q8" value="2" /></td><td><input type="radio" name="o_q8" value="1" /></td></tr>
+                <tr><td>9</td><td>Employees need IT skills to perform their jobs effectively.</td><td><input type="radio" name="o_q9" value="5" required /></td><td><input type="radio" name="o_q9" value="4" /></td><td><input type="radio" name="o_q9" value="3" /></td><td><input type="radio" name="o_q9" value="2" /></td><td><input type="radio" name="o_q9" value="1" /></td></tr>
+                <tr><td>10</td><td>Information Technology contributes to organizational success.</td><td><input type="radio" name="o_q10" value="5" required /></td><td><input type="radio" name="o_q10" value="4" /></td><td><input type="radio" name="o_q10" value="3" /></td><td><input type="radio" name="o_q10" value="2" /></td><td><input type="radio" name="o_q10" value="1" /></td></tr>
+                </tbody></table></div></div>
+            </div>
+            <div class="section"><h3><i class="fas fa-pen"></i> Open-Ended Questions</h3>
+                <div class="form-group"><label>1. How does Information Technology help your organization?</label><input type="text" name="o_open1" placeholder="Your answer..." /></div>
+                <div class="form-group"><label>2. What challenges does your organization experience when using technology?</label><input type="text" name="o_open2" placeholder="Your answer..." /></div>
+                <div class="form-group"><label>3. What improvements do you suggest for better use of IT?</label><input type="text" name="o_open3" placeholder="Your answer..." /></div>
+            </div>
+            <div class="form-actions"><button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Submit</button></div>
+        </form>
+        <div class="thank-you" id="orgThankYou"><i class="fas fa-check-circle"></i><h2>Thank You!</h2><p>Your organization's feedback has been recorded.</p><div class="privacy-note"><i class="fas fa-shield-alt"></i> Confidential &amp; anonymous.</div><div style="margin-top:18px; font-size:13px; color:#8a6a60;"><i class="fas fa-pen-fancy"></i> Len Len L. Dillo, 3NE-GROUP 9</div></div>
+    </div>
+
+    <div id="dashboardPage" class="hidden page-transition">
+        <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
+        <h1><i class="fas fa-chart-simple" style="color:#c49080;"></i> Admin Dashboard</h1>
+        <p class="subhead"><i class="fas fa-lock"></i> View responses &amp; analytics</p>
+        <div id="passwordBox" class="password-box"><i class="fas fa-lock" style="font-size:40px;color:#c49080;"></i><h3 style="margin-top:10px;color:#3d2a24;font-weight:420;">Enter Password</h3><input type="password" id="adminPassword" placeholder="Enter password..." /><button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button><div id="passwordError" class="password-error"></div></div>
+        <div id="dashboardData" style="display:none;">
+            <div class="dashboard-grid" id="statsGrid"><div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div><div class="stat-box"><div class="num" id="indCount">0</div><div class="label">Individuals</div></div><div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div></div>
+            <div class="tabs"><button class="tab-btn active" data-tab="tabIndividual" onclick="switchTab('tabIndividual')"><i class="fas fa-user"></i> Individual</button><button class="tab-btn" data-tab="tabOrganization" onclick="switchTab('tabOrganization')"><i class="fas fa-building"></i> Organization</button></div>
+            <div id="tabIndividual" class="tab-content active"><div class="tab-stats"><div class="tab-stat-box"><div class="num" id="indTotal">0</div><div class="label">Total Individuals</div></div></div>
+                <div class="chart-container"><h3 style="font-weight:430;color:#3d2a24;margin-bottom:12px;">📊 Individual Survey Analytics</h3><div class="chart-grid"><div class="chart-box"><h4>Age Distribution</h4><canvas id="indAgeChart"></canvas></div><div class="chart-box"><h4>Gender</h4><canvas id="indGenderChart"></canvas></div></div></div>
+                <div id="individualResponses"></div>
+            </div>
+            <div id="tabOrganization" class="tab-content"><div class="tab-stats"><div class="tab-stat-box"><div class="num" id="orgTotal">0</div><div class="label">Total Orgs</div></div><div class="tab-stat-box"><div class="num" id="orgTypes">0</div><div class="label">Types</div></div></div>
+                <div class="chart-container"><h3 style="font-weight:430;color:#3d2a24;margin-bottom:12px;">📊 Organization Survey Analytics</h3><div class="chart-grid"><div class="chart-box"><h4>Organization Types</h4><canvas id="orgTypeChart"></canvas></div></div></div>
+                <div id="organizationResponses"></div>
+            </div>
+            <div class="dashboard-actions"><button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button><button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button><button class="btn-back" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button></div>
+        </div>
+    </div>
+
+    <div class="survey-footer"><div class="footer-icons"><span><i class="fas fa-pen-fancy"></i> Len Len L. Dillo, 3NE-GROUP 9</span></div></div>
+</div>
+
+<script>
+    function showPage(id) {
+        const pages = ['homePage','surveyChoicePage','studentSurveyPage','organizationSurveyPage','dashboardPage'];
+        pages.forEach(p => {
+            const el = document.getElementById(p);
+            if (p === id) { el.classList.remove('hidden'); el.classList.remove('page-transition'); void el.offsetWidth; el.classList.add('page-transition'); }
+            else { el.classList.add('hidden'); el.classList.remove('page-transition'); }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goHome() { showPage('homePage'); }
+    function showSurveyChoice() { showPage('surveyChoicePage'); }
+    function showStudentSurvey() { showPage('studentSurveyPage'); }
+    function showOrganizationSurvey() { showPage('organizationSurveyPage'); }
+    function showDashboard() { showPage('dashboardPage'); document.getElementById('passwordError').textContent=''; document.getElementById('adminPassword').value=''; document.getElementById('dashboardData').style.display='none'; document.getElementById('passwordBox').style.display='block'; }
+    function checkPassword() { if (document.getElementById('adminPassword').value === '09123456789') { document.getElementById('passwordBox').style.display='none'; document.getElementById('dashboardData').style.display='block'; refreshDashboard(); } else { document.getElementById('passwordError').textContent='Incorrect password.'; } }
+    document.getElementById('adminPassword').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
+    function switchTab(tabId) { document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId)); document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId)); refreshDashboard(); }
+
+    function updateProgress(formId, fillId, textId) {
+        const form = document.getElementById(formId);
+        const inputs = form.querySelectorAll('input, textarea, select');
+        let total = 0, filled = 0;
+        inputs.forEach(el => {
+            if (el.type === 'hidden' || el.disabled) return;
+            if (el.type === 'radio') {
+                if (!total) { const name = el.name; const hasChecked = form.querySelector(`input[name="${name}"]:checked`); total++; if (hasChecked) filled++; }
+                return;
+            }
+            total++;
+            if (el.type === 'checkbox') { if (el.checked) filled++; return; }
+            if (el.value && el.value.trim() !== '') filled++;
+        });
+        const pct = total === 0 ? 0 : Math.round((filled / total) * 100);
+        document.getElementById(fillId).style.width = pct + '%';
+        document.getElementById(textId).textContent = pct + '%';
+    }
+
+    const sForm = document.getElementById('studentForm');
+    sForm.querySelectorAll('input, textarea, select').forEach(el => { el.addEventListener('change', () => updateProgress('studentForm','progressFill','progressText')); el.addEventListener('input', () => updateProgress('studentForm','progressFill','progressText')); });
+    const oForm = document.getElementById('orgForm');
+    oForm.querySelectorAll('input, textarea, select').forEach(el => { el.addEventListener('change', () => updateProgress('orgForm','orgProgressFill','orgProgressText')); el.addEventListener('input', () => updateProgress('orgForm','orgProgressFill','orgProgressText')); });
+
+    let charts = {};
+
+    function refreshDashboard() {
+        const data = localStorage.getItem('surveyResponses');
+        if (!data) {
+            ['totalCount','indCount','orgCount','indTotal','orgTotal','orgTypes'].forEach(id => document.getElementById(id).textContent = '0');
+            document.getElementById('individualResponses').innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
+            document.getElementById('organizationResponses').innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
+            updateIndividualCharts([]); updateOrganizationCharts([]);
+            return;
+        }
+        const all = JSON.parse(data);
+        const ind = all.filter(r => r.survey_type === 'Individual - Student');
+        const org = all.filter(r => r.survey_type === 'Organization');
+
+        document.getElementById('totalCount').textContent = all.length;
+        document.getElementById('indCount').textContent = ind.length;
+        document.getElementById('orgCount').textContent = org.length;
+        document.getElementById('indTotal').textContent = ind.length;
+        document.getElementById('orgTotal').textContent = org.length;
+        document.getElementById('orgTypes').textContent = org.length > 0 ? 'Various' : '0';
+
+        // INDIVIDUAL RESPONSES
+        let indHtml = '';
+        if (ind.length === 0) indHtml = '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
+        else {
+            const recent = ind.slice(-10).reverse();
+            recent.forEach((r, i) => {
+                const name = r.s_name || 'Anonymous';
+                indHtml += `<div class="response-item"><div class="meta">#${ind.length - i} · <span class="tag tag-student">Individual</span> · ${r.timestamp || 'N/A'}</div><div class="respondent-name">👤 ${name}</div>`;
+                if (r.s_open1) indHtml += `<div class="open-answer"><strong>Benefit:</strong> ${r.s_open1}</div>`;
+                if (r.s_open2) indHtml += `<div class="open-answer"><strong>Negative effects:</strong> ${r.s_open2}</div>`;
+                if (r.s_open3) indHtml += `<div class="open-answer"><strong>Responsible use:</strong> ${r.s_open3}</div>`;
+                indHtml += `</div>`;
             });
+        }
+        document.getElementById('individualResponses').innerHTML = indHtml;
+
+        // ORGANIZATION RESPONSES
+        let orgHtml = '';
+        if (org.length === 0) orgHtml = '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
+        else {
+            const recent = org.slice(-10).reverse();
+            recent.forEach((r, i) => {
+                const name = r.o_name || 'Anonymous Org';
+                const type = r.o_type || 'N/A';
+                orgHtml += `<div class="response-item"><div class="meta">#${org.length - i} · <span class="tag tag-org">${type}</span> · ${r.timestamp || 'N/A'}</div><div class="respondent-name">🏛️ ${name}</div>`;
+                if (r.o_open1) orgHtml += `<div class="open-answer"><strong>How IT helps:</strong> ${r.o_open1}</div>`;
+                if (r.o_open2) orgHtml += `<div class="open-answer"><strong>Challenges:</strong> ${r.o_open2}</div>`;
+                if (r.o_open3) orgHtml += `<div class="open-answer"><strong>Improvements suggested:</strong> ${r.o_open3}</div>`;
+                orgHtml += `</div>`;
+            });
+        }
+        document.getElementById('organizationResponses').innerHTML = orgHtml;
+
+        updateIndividualCharts(ind);
+        updateOrganizationCharts(org);
+    }
+
+    function updateIndividualCharts(responses) {
+        Object.keys(charts).forEach(k => { if (k.startsWith('ind')) { charts[k].destroy(); delete charts[k]; } });
+        if (responses.length === 0) {
+            document.querySelectorAll('#tabIndividual .chart-box canvas').forEach(c => { const ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#8a6a60'; ctx.font='13px Inter'; ctx.textAlign='center'; ctx.fillText('No data', c.width/2, c.height/2); });
+            return;
+        }
+        const ages = { '15-20':0, '21-25':0, '30-35':0, '36-above':0 };
+        responses.forEach(r => { const a = r.s_age || '21-25'; if (ages[a] !== undefined) ages[a]++; });
+        charts.indAge = new Chart(document.getElementById('indAgeChart'), {
+            type: 'bar',
+            data: { labels: ['15-20','21-25','30-35','36+'], datasets: [{ label: 'Individuals', data: [ages['15-20'], ages['21-25'], ages['30-35'], ages['36-above']], backgroundColor: ['#c49080','#d4a090','#b8a0a0','#c8a898'] }] },
+            options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+        });
+        const genders = { 'Female':0, 'Male':0, 'LGBTQ+':0, 'Prefer not to say':0 };
+        responses.forEach(r => { const g = r.s_gender || 'Prefer not to say'; if (genders[g] !== undefined) genders[g]++; });
+        const gl = Object.keys(genders).filter(k => genders[k] > 0);
+        const gd = gl.map(k => genders[k]);
+        charts.indGender = new Chart(document.getElementById('indGenderChart'), {
+            type: 'pie',
+            data: { labels: gl, datasets: [{ data: gd, backgroundColor: ['#c49080','#d4a090','#b8a0a0','#c8a898'] }] },
+            options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 8 } } } }
+        });
+    }
+
+    function updateOrganizationCharts(responses) {
+        Object.keys(charts).forEach(k => { if (k.startsWith('org')) { charts[k].destroy(); delete charts[k]; } });
+        if (responses.length === 0) {
+            document.querySelectorAll('#tabOrganization .chart-box canvas').forEach(c => { const ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#8a6a60'; ctx.font='13px Inter'; ctx.textAlign='center'; ctx.fillText('No data', c.width/2, c.height/2); });
+            return;
+        }
+        const types = {};
+        responses.forEach(r => { const t = r.o_type || 'Other'; types[t] = (types[t] || 0) + 1; });
+        charts.orgType = new Chart(document.getElementById('orgTypeChart'), {
+            type: 'doughnut',
+            data: { labels: Object.keys(types), datasets: [{ data: Object.values(types), backgroundColor: ['#c49080','#d4a090','#b8a0a0','#c8a898','#e0c8b8'] }] },
+            options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 8 } } } }
+        });
+    }
+
+    function handleSubmit(formId, thankId, surveyType) {
+        document.getElementById(formId).addEventListener('submit', function(e) {
+            e.preventDefault();
+            const required = this.querySelectorAll('[required]');
+            let missing = false;
+            required.forEach(el => {
+                if (el.type === 'radio') { const name = el.name; if (!this.querySelector(`input[name="${name}"]:checked`)) missing = true; }
+                else if (el.value.trim() === '') missing = true;
+            });
+            if (missing) { Swal.fire({ icon: 'warning', title: 'Oops!', text: 'Please answer all required questions.', confirmButtonColor: '#c49080', background: '#faf2ee' }); return; }
+
+            const btn = this.querySelector('.submit-btn');
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            const formData = new FormData(this);
+            const submission = { timestamp: new Date().toLocaleString(), survey_type: surveyType };
+            for (let [key, val] of formData.entries()) {
+                if (key === 's_devices' || key === 'e_devices' || key === 'e_industry') { if (!submission[key]) submission[key] = []; submission[key].push(val); }
+                else { submission[key] = val; }
+            }
+
+            const all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
+            all.push(submission);
+            localStorage.setItem('surveyResponses', JSON.stringify(all));
+
+            this.style.display = 'none';
+            document.getElementById(thankId).style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function goHome() { showPage('homePage'); }
-
-        function showSurveyChoice() { showPage('surveyChoicePage'); }
-
-        function showStudentSurvey() { showPage('studentSurveyPage'); }
-
-        function showOrganizationSurvey() { showPage('organizationSurveyPage'); }
-
-        function showDashboard() {
-            showPage('dashboardPage');
-            document.getElementById('passwordError').textContent = '';
-            document.getElementById('adminPassword').value = '';
-            document.getElementById('dashboardData').style.display = 'none';
-            document.getElementById('passwordBox').style.display = 'block';
-        }
-
-        function checkPassword() {
-            if (document.getElementById('adminPassword').value === '09123456789') {
-                document.getElementById('passwordBox').style.display = 'none';
-                document.getElementById('dashboardData').style.display = 'block';
-                refreshDashboard();
-            } else {
-                document.getElementById('passwordError').textContent = 'Incorrect password.';
-            }
-        }
-        document.getElementById('adminPassword').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId));
-            refreshDashboard();
-        }
-
-        function updateProgress(formId, fillId, textId) {
-            const form = document.getElementById(formId);
-            const inputs = form.querySelectorAll('input, textarea, select');
-            let total = 0,
-                filled = 0;
-            inputs.forEach(el => {
-                if (el.type === 'hidden' || el.disabled) return;
-                if (el.type === 'radio') {
-                    if (!total) {
-                        const name = el.name;
-                        const hasChecked = form.querySelector(`input[name="${name}"]:checked`);
-                        total++;
-                        if (hasChecked) filled++;
-                    }
-                    return;
-                }
-                total++;
-                if (el.type === 'checkbox') {
-                    if (el.checked) filled++;
-                    return;
-                }
-                if (el.value && el.value.trim() !== '') filled++;
-            });
-            const pct = total === 0 ? 0 : Math.round((filled / total) * 100);
-            document.getElementById(fillId).style.width = pct + '%';
-            document.getElementById(textId).textContent = pct + '%';
-        }
-
-        const sForm = document.getElementById('studentForm');
-        sForm.querySelectorAll('input, textarea, select').forEach(el => {
-            el.addEventListener('change', () => updateProgress('studentForm', 'progressFill', 'progressText'));
-            el.addEventListener('input', () => updateProgress('studentForm', 'progressFill', 'progressText'));
+            Swal.fire({ icon: 'success', title: 'Thank You!', text: 'Response recorded.', confirmButtonColor: '#c49080', timer: 2000, timerProgressBar: true });
+            btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit';
         });
+    }
+    handleSubmit('studentForm', 'studentThankYou', 'Individual - Student');
+    handleSubmit('orgForm', 'orgThankYou', 'Organization');
 
-        const oForm = document.getElementById('orgForm');
-        oForm.querySelectorAll('input, textarea, select').forEach(el => {
-            el.addEventListener('change', () => updateProgress('orgForm', 'orgProgressFill', 'orgProgressText'));
-            el.addEventListener('input', () => updateProgress('orgForm', 'orgProgressFill', 'orgProgressText'));
+    function exportCSV() {
+        const data = localStorage.getItem('surveyResponses');
+        if (!data || JSON.parse(data).length === 0) { Swal.fire({ icon: 'info', title: 'No Data', text: 'No responses to export.', confirmButtonColor: '#c49080' }); return; }
+        const responses = JSON.parse(data);
+        const keys = new Set(); responses.forEach(r => Object.keys(r).forEach(k => keys.add(k)));
+        const headers = Array.from(keys);
+        let csv = headers.join(',') + '\n';
+        responses.forEach(r => { const row = headers.map(h => { let val = r[h] || ''; if (Array.isArray(val)) val = val.join('; '); return `"${String(val).replace(/"/g, '""')}"`; }); csv += row.join(',') + '\n'; });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'survey_responses_' + new Date().toISOString().slice(0,10) + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        Swal.fire({ icon: 'success', title: 'Exported!', text: 'CSV downloaded.', confirmButtonColor: '#c49080', timer: 2000 });
+    }
+
+    function clearAllResponses() {
+        Swal.fire({ title: 'Delete all responses?', text: 'This cannot be undone.', icon: 'warning', showCancelButton: true, confirmButtonColor: '#c49080', cancelButtonColor: '#a08078', confirmButtonText: 'Yes, delete' }).then(res => {
+            if (res.isConfirmed) { localStorage.removeItem('surveyResponses'); refreshDashboard(); Swal.fire({ icon: 'success', title: 'Cleared!', text: 'All responses deleted.', confirmButtonColor: '#c49080', timer: 2000 }); }
         });
+    }
 
-        let charts = {};
-
-        function refreshDashboard() {
-            const data = localStorage.getItem('surveyResponses');
-            if (!data) {
-                ['totalCount', 'indCount', 'orgCount', 'indTotal', 'orgTotal', 'orgTypes'].forEach(id => document
-                    .getElementById(id).textContent = '0');
-                document.getElementById('individualResponses').innerHTML =
-                    '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
-                document.getElementById('organizationResponses').innerHTML =
-                    '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
-                updateIndividualCharts([]);
-                updateOrganizationCharts([]);
-                return;
-            }
-            const all = JSON.parse(data);
-            const ind = all.filter(r => r.survey_type === 'Individual - Student');
-            const org = all.filter(r => r.survey_type === 'Organization');
-
-            document.getElementById('totalCount').textContent = all.length;
-            document.getElementById('indCount').textContent = ind.length;
-            document.getElementById('orgCount').textContent = org.length;
-            document.getElementById('indTotal').textContent = ind.length;
-            document.getElementById('orgTotal').textContent = org.length;
-            document.getElementById('orgTypes').textContent = org.length > 0 ? 'Various' : '0';
-
-            // INDIVIDUAL RESPONSES with open-ended answers
-            let indHtml = '';
-            if (ind.length === 0) indHtml =
-            '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
-            else {
-                const recent = ind.slice(-10).reverse();
-                recent.forEach((r, i) => {
-                    const name = r.s_name || 'Anonymous';
-                    indHtml += `<div class="response-item">
-                        <div class="meta">#${ind.length - i} · <span class="tag tag-student">Individual</span> · ${r.timestamp || 'N/A'}</div>
-                        <div class="respondent-name">👤 ${name}</div>`;
-                    // Open-ended answers
-                    if (r.s_open1) indHtml += `<div class="open-answer"><strong>Benefit:</strong> ${r.s_open1}</div>`;
-                    if (r.s_open2) indHtml += `<div class="open-answer"><strong>Negative effects:</strong> ${r.s_open2}</div>`;
-                    if (r.s_open3) indHtml += `<div class="open-answer"><strong>Responsible use:</strong> ${r.s_open3}</div>`;
-                    indHtml += `</div>`;
-                });
-            }
-            document.getElementById('individualResponses').innerHTML = indHtml;
-
-            // ORGANIZATION RESPONSES with open-ended answers
-            let orgHtml = '';
-            if (org.length === 0) orgHtml =
-            '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
-            else {
-                const recent = org.slice(-10).reverse();
-                recent.forEach((r, i) => {
-                    const name = r.o_name || 'Anonymous Org';
-                    const type = r.o_type || 'N/A';
-                    orgHtml += `<div class="response-item">
-                        <div class="meta">#${org.length - i} · <span class="tag tag-org">${type}</span> · ${r.timestamp || 'N/A'}</div>
-                        <div class="respondent-name">🏛️ ${name}</div>`;
-                    // Open-ended answers
-                    if (r.o_open1) orgHtml += `<div class="open-answer"><strong>How IT helps:</strong> ${r.o_open1}</div>`;
-                    if (r.o_open2) orgHtml += `<div class="open-answer"><strong>Challenges:</strong> ${r.o_open2}</div>`;
-                    if (r.o_open3) orgHtml += `<div class="open-answer"><strong>Improvements suggested:</strong> ${r.o_open3}</div>`;
-                    orgHtml += `</div>`;
-                });
-            }
-            document.getElementById('organizationResponses').innerHTML = orgHtml;
-
-            updateIndividualCharts(ind);
-            updateOrganizationCharts(org);
-        }
-
-        function updateIndividualCharts(responses) {
-            Object.keys(charts).forEach(k => { if (k.startsWith('ind')) { charts[k].destroy();
-                    delete charts[k]; } });
-            if (responses.length === 0) {
-                document.querySelectorAll('#tabIndividual .chart-box canvas').forEach(c => {
-                    const ctx = c.getContext('2d');
-                    ctx.clearRect(0, 0, c.width, c.height);
-                    ctx.fillStyle = '#8a6a60';
-                    ctx.font = '13px Inter';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('No data', c.width / 2, c.height / 2);
-                });
-                return;
-            }
-
-            const ages = { '15-20': 0, '21-25': 0, '30-35': 0, '36-above': 0 };
-            responses.forEach(r => { const a = r.s_age || '21-25'; if (ages[a] !== undefined) ages[a]++; });
-            charts.indAge = new Chart(document.getElementById('indAgeChart'), {
-                type: 'bar',
-                data: { labels: ['15-20', '21-25', '30-35', '36+'], datasets: [{ label: 'Individuals', data: [ages[
-                            '15-20'], ages['21-25'], ages['30-35'], ages['36-above']], backgroundColor: [
-                            '#c49080', '#d4a090', '#b8a0a0', '#c8a898'
-                        ] }] },
-                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true,
-                            ticks: { stepSize: 1 } } } }
-            });
-
-            const genders = { 'Female': 0, 'Male': 0, 'LGBTQ+': 0, 'Prefer not to say': 0 };
-            responses.forEach(r => { const g = r.s_gender || 'Prefer not to say'; if (genders[g] !== undefined) genders[
-                    g]++; });
-            const gl = Object.keys(genders).filter(k => genders[k] > 0);
-            const gd = gl.map(k => genders[k]);
-            charts.indGender = new Chart(document.getElementById('indGenderChart'), {
-                type: 'pie',
-                data: { labels: gl, datasets: [{ data: gd, backgroundColor: ['#c49080', '#d4a090', '#b8a0a0',
-                            '#c8a898'
-                        ] }] },
-                options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12,
-                                padding: 8 } } } }
-            });
-
-            const hours = { 'Less than 3': 0, '3 to 6': 0, '7 to 10': 0, 'More than 10': 0 };
-            responses.forEach(r => { const h = r.s_hours || '3 to 6'; if (hours[h] !== undefined) hours[h]++; });
-            charts.indHours = new Chart(document.getElementById('indHoursChart'), {
-                type: 'bar',
-                data: { labels: ['<3 hrs', '3-6', '7-10', '10+'], datasets: [{ label: 'Individuals', data: [hours[
-                            'Less than 3'], hours['3 to 6'], hours['7 to 10'], hours['More than 10']
-                        ], backgroundColor: ['#c49080', '#d4a090', '#b8a0a0', '#c8a898'] }] },
-                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true,
-                            ticks: { stepSize: 1 } } } }
-            });
-        }
-
-        function updateOrganizationCharts(responses) {
-            Object.keys(charts).forEach(k => { if (k.startsWith('org')) { charts[k].destroy();
-                    delete charts[k]; } });
-            if (responses.length === 0) {
-                document.querySelectorAll('#tabOrganization .chart-box canvas').forEach(c => {
-                    const ctx = c.getContext('2d');
-                    ctx.clearRect(0, 0, c.width, c.height);
-                    ctx.fillStyle = '#8a6a60';
-                    ctx.font = '13px Inter';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('No data', c.width / 2, c.height / 2);
-                });
-                return;
-            }
-
-            const types = {};
-            responses.forEach(r => { const t = r.o_type || 'Other';
-                types[t] = (types[t] || 0) + 1; });
-            charts.orgType = new Chart(document.getElementById('orgTypeChart'), {
-                type: 'doughnut',
-                data: { labels: Object.keys(types), datasets: [{ data: Object.values(types),
-                        backgroundColor: ['#c49080', '#d4a090', '#b8a0a0', '#c8a898', '#e0c8b8'] }] },
-                options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12,
-                                padding: 8 } } } }
-            });
-
-            const indus = {};
-            responses.forEach(r => { const i = r.o_industry || 'Other';
-                indus[i] = (indus[i] || 0) + 1; });
-            charts.orgIndustry = new Chart(document.getElementById('orgIndustryChart'), {
-                type: 'bar',
-                data: { labels: Object.keys(indus), datasets: [{ label: 'Orgs', data: Object.values(indus),
-                        backgroundColor: '#c49080' }] },
-                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true,
-                            ticks: { stepSize: 1 } } } }
-            });
-
-            const sizes = { '1-10': 0, '11-50': 0, '51-200': 0, '201-1000': 0, '1000+': 0 };
-            responses.forEach(r => { const s = r.o_employees || '1-10'; if (sizes[s] !== undefined) sizes[s]++; });
-            charts.orgSize = new Chart(document.getElementById('orgSizeChart'), {
-                type: 'bar',
-                data: { labels: ['1-10', '11-50', '51-200', '201-1000', '1000+'], datasets: [{ label: 'Orgs',
-                        data: [sizes['1-10'], sizes['11-50'], sizes['51-200'], sizes['201-1000'], sizes[
-                            '1000+']], backgroundColor: ['#c49080', '#d4a090', '#b8a0a0', '#c8a898',
-                            '#e0c8b8'
-                        ] }] },
-                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true,
-                            ticks: { stepSize: 1 } } } }
-            });
-
-            const yrs = { 'Less than 1': 0, '1-5': 0, '6-10': 0, 'More than 10': 0 };
-            responses.forEach(r => { const y = r.o_years || '1-5'; if (yrs[y] !== undefined) yrs[y]++; });
-            charts.orgYears = new Chart(document.getElementById('orgYearsChart'), {
-                type: 'bar',
-                data: { labels: ['<1 yr', '1-5', '6-10', '10+'], datasets: [{ label: 'Orgs', data: [yrs[
-                            'Less than 1'], yrs['1-5'], yrs['6-10'], yrs['More than 10']],
-                        backgroundColor: ['#c49080', '#d4a090', '#b8a0a0', '#c8a898'] }] },
-                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true,
-                            ticks: { stepSize: 1 } } } }
-            });
-        }
-
-        function handleSubmit(formId, thankId, surveyType) {
-            document.getElementById(formId).addEventListener('submit', function(e) {
-                e.preventDefault();
-                const required = this.querySelectorAll('[required]');
-                let missing = false;
-                required.forEach(el => {
-                    if (el.type === 'radio') {
-                        const name = el.name;
-                        if (!this.querySelector(`input[name="${name}"]:checked`)) missing = true;
-                    } else if (el.value.trim() === '') missing = true;
-                });
-                if (missing) {
-                    Swal.fire({ icon: 'warning', title: 'Oops!', text: 'Please answer all required questions.',
-                        confirmButtonColor: '#c49080', background: '#faf2ee' });
-                    return;
-                }
-
-                const btn = this.querySelector('.submit-btn');
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
-
-                const formData = new FormData(this);
-                const submission = { timestamp: new Date().toLocaleString(), survey_type: surveyType };
-                for (let [key, val] of formData.entries()) {
-                    if (key === 's_devices' || key === 'e_devices' || key === 'e_industry') {
-                        if (!submission[key]) submission[key] = [];
-                        submission[key].push(val);
-                    } else {
-                        submission[key] = val;
-                    }
-                }
-
-                const all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
-                all.push(submission);
-                localStorage.setItem('surveyResponses', JSON.stringify(all));
-
-                this.style.display = 'none';
-                document.getElementById(thankId).style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                Swal.fire({ icon: 'success', title: 'Thank You!', text: 'Response recorded.',
-                    confirmButtonColor: '#c49080', timer: 2000, timerProgressBar: true });
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit';
-            });
-        }
-        handleSubmit('studentForm', 'studentThankYou', 'Individual - Student');
-        handleSubmit('orgForm', 'orgThankYou', 'Organization');
-
-        function exportCSV() {
-            const data = localStorage.getItem('surveyResponses');
-            if (!data || JSON.parse(data).length === 0) {
-                Swal.fire({ icon: 'info', title: 'No Data', text: 'No responses to export.',
-                    confirmButtonColor: '#c49080' });
-                return;
-            }
-            const responses = JSON.parse(data);
-            const keys = new Set();
-            responses.forEach(r => Object.keys(r).forEach(k => keys.add(k)));
-            const headers = Array.from(keys);
-            let csv = headers.join(',') + '\n';
-            responses.forEach(r => {
-                const row = headers.map(h => {
-                    let val = r[h] || '';
-                    if (Array.isArray(val)) val = val.join('; ');
-                    return `"${String(val).replace(/"/g, '""')}"`;
-                });
-                csv += row.join(',') + '\n';
-            });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'survey_responses_' + new Date().toISOString().slice(0, 10) + '.csv';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            Swal.fire({ icon: 'success', title: 'Exported!', text: 'CSV downloaded.',
-                confirmButtonColor: '#c49080', timer: 2000 });
-        }
-
-        function clearAllResponses() {
-            Swal.fire({
-                title: 'Delete all responses?',
-                text: 'This cannot be undone.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#c49080',
-                cancelButtonColor: '#a08078',
-                confirmButtonText: 'Yes, delete'
-            }).then(res => {
-                if (res.isConfirmed) {
-                    localStorage.removeItem('surveyResponses');
-                    refreshDashboard();
-                    Swal.fire({ icon: 'success', title: 'Cleared!', text: 'All responses deleted.',
-                        confirmButtonColor: '#c49080', timer: 2000 });
-                }
-            });
-        }
-
-        showPage('homePage');
-    </script>
+    showPage('homePage');
+</script>
 </body>
 </html>
+```
