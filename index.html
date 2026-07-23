@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>IT Impact Survey · fixed</title>
+    <title>IT Impact Survey · full response view</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -81,6 +81,8 @@
         .response-item .respondent-name { font-weight:600; color:#3d2a24; font-size:16px; }
         .response-item .open-answer { background:rgba(255,248,245,0.5); padding:10px 16px; border-radius:16px; margin-top:8px; border-left:3px solid #d4a090; color:#3d2a24; font-size:14px; }
         .response-item .open-answer strong { color:#8a6a60; font-weight:500; }
+        .response-item .likert-answers { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px; background:rgba(255,248,245,0.3); padding:8px 12px; border-radius:16px; }
+        .response-item .likert-answers span { background:rgba(196,144,128,0.08); padding:2px 12px; border-radius:20px; font-size:12px; color:#3d2a24; }
         .tag { display:inline-block; padding:2px 16px; border-radius:30px; font-size:11px; font-weight:460; }
         .tag-student { background:#e8d8d0; color:#6f554d; }
         .tag-org { background:#e8d8d0; color:#6f554d; }
@@ -121,6 +123,10 @@
         @media (max-width:768px) { body { padding:10px; align-items:flex-start; padding-top:20px; } .survey-container { padding:20px; border-radius:32px; } .choice-grid { grid-template-columns:1fr; gap:16px; } .likert-table { min-width:460px; } .likert-table td:nth-child(2) { min-width:120px; font-size:12px; } .likert-table td,.likert-table th { padding:6px 4px; font-size:11px; } .dashboard-grid { grid-template-columns:1fr 1fr; } .chart-grid { grid-template-columns:1fr; } .tabs { justify-content:center; } .tab-btn { padding:8px 22px; font-size:13px; } }
         @media (max-width:480px) { .survey-container { padding:14px; border-radius:24px; } .likert-table { min-width:340px; } .likert-table td:nth-child(2) { min-width:80px; font-size:10px; } .likert-table td,.likert-table th { padding:4px 2px; font-size:10px; } .likert-table input[type="radio"] { width:14px; height:14px; } .choice-card { padding:20px 14px; } .choice-card .card-icon { font-size:32px; } .password-box { padding:28px 18px; } }
         .fade-enter { animation:pageSlide 0.5s cubic-bezier(0.16,1,0.3,1); }
+        .response-detail { margin-top:8px; border-top:1px dashed rgba(210,185,175,0.3); padding-top:8px; }
+        .response-detail .q-item { display:flex; justify-content:space-between; padding:2px 0; font-size:13px; border-bottom:1px solid rgba(210,185,175,0.05); }
+        .response-detail .q-item .q { color:#6f554d; }
+        .response-detail .q-item .a { font-weight:450; color:#3d2a24; }
     </style>
 </head>
 <body>
@@ -307,7 +313,7 @@
         document.getElementById('orgTotal').textContent = org.length;
         document.getElementById('orgTypes').textContent = org.length > 0 ? 'Various' : '0';
 
-        // INDIVIDUAL RESPONSES
+        // INDIVIDUAL RESPONSES — FULL DETAIL
         let indHtml = '';
         if (ind.length === 0) indHtml = '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
         else {
@@ -315,6 +321,18 @@
             recent.forEach((r, i) => {
                 const name = r.s_name || 'Anonymous';
                 indHtml += `<div class="response-item"><div class="meta">#${ind.length - i} · <span class="tag tag-student">Individual</span> · ${r.timestamp || 'N/A'}</div><div class="respondent-name">👤 ${name}</div>`;
+                // Demographics
+                indHtml += `<div class="likert-answers"><span>Age: ${r.s_age || 'N/A'}</span><span>Gender: ${r.s_gender || 'N/A'}</span></div>`;
+                // Likert answers
+                const qLabels = ['Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10'];
+                let likertHtml = '<div class="likert-answers">';
+                for (let i=1; i<=10; i++) {
+                    const val = r[`s_q${i}`] || '–';
+                    likertHtml += `<span>Q${i}: ${val}</span>`;
+                }
+                likertHtml += '</div>';
+                indHtml += likertHtml;
+                // Open-ended
                 if (r.s_open1) indHtml += `<div class="open-answer"><strong>Benefit:</strong> ${r.s_open1}</div>`;
                 if (r.s_open2) indHtml += `<div class="open-answer"><strong>Negative effects:</strong> ${r.s_open2}</div>`;
                 if (r.s_open3) indHtml += `<div class="open-answer"><strong>Responsible use:</strong> ${r.s_open3}</div>`;
@@ -323,7 +341,7 @@
         }
         document.getElementById('individualResponses').innerHTML = indHtml;
 
-        // ORGANIZATION RESPONSES
+        // ORGANIZATION RESPONSES — FULL DETAIL
         let orgHtml = '';
         if (org.length === 0) orgHtml = '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
         else {
@@ -332,6 +350,15 @@
                 const name = r.o_name || 'Anonymous Org';
                 const type = r.o_type || 'N/A';
                 orgHtml += `<div class="response-item"><div class="meta">#${org.length - i} · <span class="tag tag-org">${type}</span> · ${r.timestamp || 'N/A'}</div><div class="respondent-name">🏛️ ${name}</div>`;
+                orgHtml += `<div class="likert-answers"><span>Type: ${type}</span><span>Position: ${r.o_position || 'N/A'}</span></div>`;
+                // Likert
+                let likertHtml = '<div class="likert-answers">';
+                for (let i=1; i<=10; i++) {
+                    const val = r[`o_q${i}`] || '–';
+                    likertHtml += `<span>Q${i}: ${val}</span>`;
+                }
+                likertHtml += '</div>';
+                orgHtml += likertHtml;
                 if (r.o_open1) orgHtml += `<div class="open-answer"><strong>How IT helps:</strong> ${r.o_open1}</div>`;
                 if (r.o_open2) orgHtml += `<div class="open-answer"><strong>Challenges:</strong> ${r.o_open2}</div>`;
                 if (r.o_open3) orgHtml += `<div class="open-answer"><strong>Improvements suggested:</strong> ${r.o_open3}</div>`;
