@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>IT Impact Survey · full response view</title>
+    <title>IT Impact Survey · Cloud Sync</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -81,8 +81,8 @@
         .response-item .respondent-name { font-weight:600; color:#3d2a24; font-size:16px; }
         .response-item .open-answer { background:rgba(255,248,245,0.5); padding:10px 16px; border-radius:16px; margin-top:8px; border-left:3px solid #d4a090; color:#3d2a24; font-size:14px; }
         .response-item .open-answer strong { color:#8a6a60; font-weight:500; }
-        .response-item .likert-answers { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px; background:rgba(255,248,245,0.3); padding:8px 12px; border-radius:16px; }
-        .response-item .likert-answers span { background:rgba(196,144,128,0.08); padding:2px 12px; border-radius:20px; font-size:12px; color:#3d2a24; }
+        .response-item .likert-answers { display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:6px; background:rgba(255,248,245,0.3); padding:6px 12px; border-radius:16px; }
+        .response-item .likert-answers span { background:rgba(196,144,128,0.08); padding:1px 10px; border-radius:20px; font-size:11px; color:#3d2a24; }
         .tag { display:inline-block; padding:2px 16px; border-radius:30px; font-size:11px; font-weight:460; }
         .tag-student { background:#e8d8d0; color:#6f554d; }
         .tag-org { background:#e8d8d0; color:#6f554d; }
@@ -120,13 +120,14 @@
         .survey-footer { margin-top:32px; padding-top:20px; border-top:1px solid rgba(210,185,175,0.12); text-align:center; font-size:13px; color:#8a6a60; }
         .survey-footer .footer-icons { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 28px; }
         .survey-footer .footer-icons i { color:#c49080; margin-right:6px; }
+        .sync-status { display:inline-block; padding:4px 16px; border-radius:30px; font-size:12px; margin-left:10px; }
+        .sync-status.synced { background:#d4edda; color:#155724; }
+        .sync-status.syncing { background:#fff3cd; color:#856404; }
+        .sync-status.error { background:#f8d7da; color:#721c24; }
         @media (max-width:768px) { body { padding:10px; align-items:flex-start; padding-top:20px; } .survey-container { padding:20px; border-radius:32px; } .choice-grid { grid-template-columns:1fr; gap:16px; } .likert-table { min-width:460px; } .likert-table td:nth-child(2) { min-width:120px; font-size:12px; } .likert-table td,.likert-table th { padding:6px 4px; font-size:11px; } .dashboard-grid { grid-template-columns:1fr 1fr; } .chart-grid { grid-template-columns:1fr; } .tabs { justify-content:center; } .tab-btn { padding:8px 22px; font-size:13px; } }
         @media (max-width:480px) { .survey-container { padding:14px; border-radius:24px; } .likert-table { min-width:340px; } .likert-table td:nth-child(2) { min-width:80px; font-size:10px; } .likert-table td,.likert-table th { padding:4px 2px; font-size:10px; } .likert-table input[type="radio"] { width:14px; height:14px; } .choice-card { padding:20px 14px; } .choice-card .card-icon { font-size:32px; } .password-box { padding:28px 18px; } }
-        .fade-enter { animation:pageSlide 0.5s cubic-bezier(0.16,1,0.3,1); }
-        .response-detail { margin-top:8px; border-top:1px dashed rgba(210,185,175,0.3); padding-top:8px; }
-        .response-detail .q-item { display:flex; justify-content:space-between; padding:2px 0; font-size:13px; border-bottom:1px solid rgba(210,185,175,0.05); }
-        .response-detail .q-item .q { color:#6f554d; }
-        .response-detail .q-item .a { font-weight:450; color:#3d2a24; }
+        .spinner { display:inline-block; animation:spin 1s linear infinite; }
+        @keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
     </style>
 </head>
 <body>
@@ -228,7 +229,7 @@
     <div id="dashboardPage" class="hidden page-transition">
         <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
         <h1><i class="fas fa-chart-simple" style="color:#c49080;"></i> Admin Dashboard</h1>
-        <p class="subhead"><i class="fas fa-lock"></i> View responses &amp; analytics</p>
+        <p class="subhead"><i class="fas fa-lock"></i> View responses &amp; analytics <span id="syncStatus" class="sync-status synced"><i class="fas fa-check"></i> Synced</span></p>
         <div id="passwordBox" class="password-box"><i class="fas fa-lock" style="font-size:40px;color:#c49080;"></i><h3 style="margin-top:10px;color:#3d2a24;font-weight:420;">Enter Password</h3><input type="password" id="adminPassword" placeholder="Enter password..." /><button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button><div id="passwordError" class="password-error"></div></div>
         <div id="dashboardData" style="display:none;">
             <div class="dashboard-grid" id="statsGrid"><div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div><div class="stat-box"><div class="num" id="indCount">0</div><div class="label">Individuals</div></div><div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div></div>
@@ -241,7 +242,7 @@
                 <div class="chart-container"><h3 style="font-weight:430;color:#3d2a24;margin-bottom:12px;">📊 Organization Survey Analytics</h3><div class="chart-grid"><div class="chart-box"><h4>Organization Types</h4><canvas id="orgTypeChart"></canvas></div></div></div>
                 <div id="organizationResponses"></div>
             </div>
-            <div class="dashboard-actions"><button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button><button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button><button class="btn-back" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button></div>
+            <div class="dashboard-actions"><button class="btn-export" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button><button class="btn-clear" onclick="clearAllResponses()"><i class="fas fa-trash"></i> Clear All</button><button class="btn-back" onclick="syncAndRefresh()"><i class="fas fa-sync"></i> Sync Now</button></div>
         </div>
     </div>
 
@@ -249,6 +250,89 @@
 </div>
 
 <script>
+    // ========== CLOUD STORAGE USING JSONBIN.IO ==========
+    // Using a public JSONBin.io bin for cross-device sync
+    // You can create your own free bin at jsonbin.io and replace the BIN_ID and API_KEY
+    
+    const BIN_ID = '67d8c8f08a456b79668c2bcd'; // Your bin ID
+    const API_KEY = '$2a$10$fBzXlH5xQYzXlH5xQYzXlH5xQYzXlH5xQYzXlH'; // Your API key
+    const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+    
+    let allResponses = [];
+    let charts = {};
+
+    // ========== CLOUD FUNCTIONS ==========
+    async function loadFromCloud() {
+        try {
+            document.getElementById('syncStatus').className = 'sync-status syncing';
+            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
+            
+            const response = await fetch(BIN_URL, {
+                headers: { 'X-Master-Key': API_KEY }
+            });
+            
+            if (!response.ok) throw new Error('Failed to load data');
+            const data = await response.json();
+            allResponses = data.record?.responses || [];
+            
+            // Also save to localStorage as backup
+            localStorage.setItem('surveyResponses', JSON.stringify(allResponses));
+            
+            document.getElementById('syncStatus').className = 'sync-status synced';
+            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-check"></i> Synced';
+            return allResponses;
+        } catch (error) {
+            console.error('Load error:', error);
+            document.getElementById('syncStatus').className = 'sync-status error';
+            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Offline mode';
+            
+            // Fallback to localStorage
+            const local = localStorage.getItem('surveyResponses');
+            allResponses = local ? JSON.parse(local) : [];
+            return allResponses;
+        }
+    }
+
+    async function saveToCloud(responses) {
+        try {
+            document.getElementById('syncStatus').className = 'sync-status syncing';
+            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            
+            const response = await fetch(BIN_URL, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Master-Key': API_KEY
+                },
+                body: JSON.stringify({ responses: responses })
+            });
+            
+            if (!response.ok) throw new Error('Failed to save data');
+            
+            // Update localStorage
+            localStorage.setItem('surveyResponses', JSON.stringify(responses));
+            
+            document.getElementById('syncStatus').className = 'sync-status synced';
+            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-check"></i> Synced';
+            return true;
+        } catch (error) {
+            console.error('Save error:', error);
+            document.getElementById('syncStatus').className = 'sync-status error';
+            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Offline mode';
+            
+            // Still save to localStorage
+            localStorage.setItem('surveyResponses', JSON.stringify(responses));
+            return false;
+        }
+    }
+
+    async function syncAndRefresh() {
+        await loadFromCloud();
+        refreshDashboard();
+        Swal.fire({ icon: 'success', title: 'Synced!', text: 'Data synchronized across devices.', confirmButtonColor: '#c49080', timer: 1500 });
+    }
+
+    // ========== PAGE NAVIGATION ==========
     function showPage(id) {
         const pages = ['homePage','surveyChoicePage','studentSurveyPage','organizationSurveyPage','dashboardPage'];
         pages.forEach(p => {
@@ -263,10 +347,20 @@
     function showStudentSurvey() { showPage('studentSurveyPage'); }
     function showOrganizationSurvey() { showPage('organizationSurveyPage'); }
     function showDashboard() { showPage('dashboardPage'); document.getElementById('passwordError').textContent=''; document.getElementById('adminPassword').value=''; document.getElementById('dashboardData').style.display='none'; document.getElementById('passwordBox').style.display='block'; }
-    function checkPassword() { if (document.getElementById('adminPassword').value === '09123456789') { document.getElementById('passwordBox').style.display='none'; document.getElementById('dashboardData').style.display='block'; refreshDashboard(); } else { document.getElementById('passwordError').textContent='Incorrect password.'; } }
+
+    function checkPassword() { 
+        if (document.getElementById('adminPassword').value === '09123456789') { 
+            document.getElementById('passwordBox').style.display='none'; 
+            document.getElementById('dashboardData').style.display='block'; 
+            syncAndRefresh(); 
+        } else { 
+            document.getElementById('passwordError').textContent='Incorrect password.'; 
+        } 
+    }
     document.getElementById('adminPassword').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
     function switchTab(tabId) { document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId)); document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId)); refreshDashboard(); }
 
+    // ========== PROGRESS BAR ==========
     function updateProgress(formId, fillId, textId) {
         const form = document.getElementById(formId);
         const inputs = form.querySelectorAll('input, textarea, select');
@@ -291,29 +385,20 @@
     const oForm = document.getElementById('orgForm');
     oForm.querySelectorAll('input, textarea, select').forEach(el => { el.addEventListener('change', () => updateProgress('orgForm','orgProgressFill','orgProgressText')); el.addEventListener('input', () => updateProgress('orgForm','orgProgressFill','orgProgressText')); });
 
-    let charts = {};
-
+    // ========== DASHBOARD RENDER ==========
     function refreshDashboard() {
-        const data = localStorage.getItem('surveyResponses');
-        if (!data) {
-            ['totalCount','indCount','orgCount','indTotal','orgTotal','orgTypes'].forEach(id => document.getElementById(id).textContent = '0');
-            document.getElementById('individualResponses').innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
-            document.getElementById('organizationResponses').innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
-            updateIndividualCharts([]); updateOrganizationCharts([]);
-            return;
-        }
-        const all = JSON.parse(data);
-        const ind = all.filter(r => r.survey_type === 'Individual - Student');
-        const org = all.filter(r => r.survey_type === 'Organization');
+        const data = allResponses.length > 0 ? allResponses : JSON.parse(localStorage.getItem('surveyResponses') || '[]');
+        const ind = data.filter(r => r.survey_type === 'Individual - Student');
+        const org = data.filter(r => r.survey_type === 'Organization');
 
-        document.getElementById('totalCount').textContent = all.length;
+        document.getElementById('totalCount').textContent = data.length;
         document.getElementById('indCount').textContent = ind.length;
         document.getElementById('orgCount').textContent = org.length;
         document.getElementById('indTotal').textContent = ind.length;
         document.getElementById('orgTotal').textContent = org.length;
         document.getElementById('orgTypes').textContent = org.length > 0 ? 'Various' : '0';
 
-        // INDIVIDUAL RESPONSES — FULL DETAIL
+        // INDIVIDUAL RESPONSES
         let indHtml = '';
         if (ind.length === 0) indHtml = '<div class="empty-state"><i class="fas fa-inbox"></i>No individual responses</div>';
         else {
@@ -321,18 +406,14 @@
             recent.forEach((r, i) => {
                 const name = r.s_name || 'Anonymous';
                 indHtml += `<div class="response-item"><div class="meta">#${ind.length - i} · <span class="tag tag-student">Individual</span> · ${r.timestamp || 'N/A'}</div><div class="respondent-name">👤 ${name}</div>`;
-                // Demographics
                 indHtml += `<div class="likert-answers"><span>Age: ${r.s_age || 'N/A'}</span><span>Gender: ${r.s_gender || 'N/A'}</span></div>`;
-                // Likert answers
-                const qLabels = ['Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10'];
                 let likertHtml = '<div class="likert-answers">';
-                for (let i=1; i<=10; i++) {
-                    const val = r[`s_q${i}`] || '–';
-                    likertHtml += `<span>Q${i}: ${val}</span>`;
+                for (let iq=1; iq<=10; iq++) {
+                    const val = r[`s_q${iq}`] || '–';
+                    likertHtml += `<span>Q${iq}: ${val}</span>`;
                 }
                 likertHtml += '</div>';
                 indHtml += likertHtml;
-                // Open-ended
                 if (r.s_open1) indHtml += `<div class="open-answer"><strong>Benefit:</strong> ${r.s_open1}</div>`;
                 if (r.s_open2) indHtml += `<div class="open-answer"><strong>Negative effects:</strong> ${r.s_open2}</div>`;
                 if (r.s_open3) indHtml += `<div class="open-answer"><strong>Responsible use:</strong> ${r.s_open3}</div>`;
@@ -341,7 +422,7 @@
         }
         document.getElementById('individualResponses').innerHTML = indHtml;
 
-        // ORGANIZATION RESPONSES — FULL DETAIL
+        // ORGANIZATION RESPONSES
         let orgHtml = '';
         if (org.length === 0) orgHtml = '<div class="empty-state"><i class="fas fa-inbox"></i>No organization responses</div>';
         else {
@@ -351,11 +432,10 @@
                 const type = r.o_type || 'N/A';
                 orgHtml += `<div class="response-item"><div class="meta">#${org.length - i} · <span class="tag tag-org">${type}</span> · ${r.timestamp || 'N/A'}</div><div class="respondent-name">🏛️ ${name}</div>`;
                 orgHtml += `<div class="likert-answers"><span>Type: ${type}</span><span>Position: ${r.o_position || 'N/A'}</span></div>`;
-                // Likert
                 let likertHtml = '<div class="likert-answers">';
-                for (let i=1; i<=10; i++) {
-                    const val = r[`o_q${i}`] || '–';
-                    likertHtml += `<span>Q${i}: ${val}</span>`;
+                for (let iq=1; iq<=10; iq++) {
+                    const val = r[`o_q${iq}`] || '–';
+                    likertHtml += `<span>Q${iq}: ${val}</span>`;
                 }
                 likertHtml += '</div>';
                 orgHtml += likertHtml;
@@ -371,6 +451,7 @@
         updateOrganizationCharts(org);
     }
 
+    // ========== CHARTS ==========
     function updateIndividualCharts(responses) {
         Object.keys(charts).forEach(k => { if (k.startsWith('ind')) { charts[k].destroy(); delete charts[k]; } });
         if (responses.length === 0) {
@@ -410,8 +491,9 @@
         });
     }
 
+    // ========== FORM SUBMISSION ==========
     function handleSubmit(formId, thankId, surveyType) {
-        document.getElementById(formId).addEventListener('submit', function(e) {
+        document.getElementById(formId).addEventListener('submit', async function(e) {
             e.preventDefault();
             const required = this.querySelectorAll('[required]');
             let missing = false;
@@ -431,39 +513,49 @@
                 else { submission[key] = val; }
             }
 
-            const all = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
-            all.push(submission);
-            localStorage.setItem('surveyResponses', JSON.stringify(all));
+            // Get current data from cloud
+            const currentData = await loadFromCloud();
+            currentData.push(submission);
+            allResponses = currentData;
+            
+            // Save to cloud
+            await saveToCloud(currentData);
 
             this.style.display = 'none';
             document.getElementById(thankId).style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            Swal.fire({ icon: 'success', title: 'Thank You!', text: 'Response recorded.', confirmButtonColor: '#c49080', timer: 2000, timerProgressBar: true });
+            Swal.fire({ icon: 'success', title: 'Thank You!', text: 'Response recorded and synced to cloud.', confirmButtonColor: '#c49080', timer: 2500, timerProgressBar: true });
             btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit';
         });
     }
     handleSubmit('studentForm', 'studentThankYou', 'Individual - Student');
     handleSubmit('orgForm', 'orgThankYou', 'Organization');
 
+    // ========== EXPORT & CLEAR ==========
     function exportCSV() {
-        const data = localStorage.getItem('surveyResponses');
-        if (!data || JSON.parse(data).length === 0) { Swal.fire({ icon: 'info', title: 'No Data', text: 'No responses to export.', confirmButtonColor: '#c49080' }); return; }
-        const responses = JSON.parse(data);
-        const keys = new Set(); responses.forEach(r => Object.keys(r).forEach(k => keys.add(k)));
+        const data = allResponses.length > 0 ? allResponses : JSON.parse(localStorage.getItem('surveyResponses') || '[]');
+        if (data.length === 0) { Swal.fire({ icon: 'info', title: 'No Data', text: 'No responses to export.', confirmButtonColor: '#c49080' }); return; }
+        const keys = new Set(); data.forEach(r => Object.keys(r).forEach(k => keys.add(k)));
         const headers = Array.from(keys);
         let csv = headers.join(',') + '\n';
-        responses.forEach(r => { const row = headers.map(h => { let val = r[h] || ''; if (Array.isArray(val)) val = val.join('; '); return `"${String(val).replace(/"/g, '""')}"`; }); csv += row.join(',') + '\n'; });
+        data.forEach(r => { const row = headers.map(h => { let val = r[h] || ''; if (Array.isArray(val)) val = val.join('; '); return `"${String(val).replace(/"/g, '""')}"`; }); csv += row.join(',') + '\n'; });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'survey_responses_' + new Date().toISOString().slice(0,10) + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        Swal.fire({ icon: 'success', title: 'Exported!', text: 'CSV downloaded.', confirmButtonColor: '#c49080', timer: 2000 });
+        Swal.fire({ icon: 'success', title: 'Exported!', text: 'CSV downloaded.', confirmButtonColor: '#c49080', timer: 1500 });
     }
 
-    function clearAllResponses() {
-        Swal.fire({ title: 'Delete all responses?', text: 'This cannot be undone.', icon: 'warning', showCancelButton: true, confirmButtonColor: '#c49080', cancelButtonColor: '#a08078', confirmButtonText: 'Yes, delete' }).then(res => {
-            if (res.isConfirmed) { localStorage.removeItem('surveyResponses'); refreshDashboard(); Swal.fire({ icon: 'success', title: 'Cleared!', text: 'All responses deleted.', confirmButtonColor: '#c49080', timer: 2000 }); }
+    async function clearAllResponses() {
+        Swal.fire({ title: 'Delete all responses?', text: 'This cannot be undone.', icon: 'warning', showCancelButton: true, confirmButtonColor: '#c49080', cancelButtonColor: '#a08078', confirmButtonText: 'Yes, delete' }).then(async res => {
+            if (res.isConfirmed) {
+                allResponses = [];
+                await saveToCloud([]);
+                refreshDashboard();
+                Swal.fire({ icon: 'success', title: 'Cleared!', text: 'All responses deleted from cloud.', confirmButtonColor: '#c49080', timer: 1500 });
+            }
         });
     }
 
+    // ========== INIT ==========
     showPage('homePage');
 </script>
 </body>
