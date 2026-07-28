@@ -124,6 +124,8 @@
         .sync-status.synced { background:#d4edda; color:#155724; }
         .sync-status.syncing { background:#fff3cd; color:#856404; }
         .sync-status.error { background:#f8d7da; color:#721c24; }
+        .config-banner { background:#f8d7da; color:#721c24; border:1px solid #f1b0b7; border-radius:20px; padding:14px 20px; margin-bottom:18px; font-size:14px; display:none; }
+        .config-banner.show { display:block; }
         @media (max-width:768px) { body { padding:10px; align-items:flex-start; padding-top:20px; } .survey-container { padding:20px; border-radius:32px; } .choice-grid { grid-template-columns:1fr; gap:16px; } .likert-table { min-width:460px; } .likert-table td:nth-child(2) { min-width:120px; font-size:12px; } .likert-table td,.likert-table th { padding:6px 4px; font-size:11px; } .dashboard-grid { grid-template-columns:1fr 1fr; } .chart-grid { grid-template-columns:1fr; } .tabs { justify-content:center; } .tab-btn { padding:8px 22px; font-size:13px; } }
         @media (max-width:480px) { .survey-container { padding:14px; border-radius:24px; } .likert-table { min-width:340px; } .likert-table td:nth-child(2) { min-width:80px; font-size:10px; } .likert-table td,.likert-table th { padding:4px 2px; font-size:10px; } .likert-table input[type="radio"] { width:14px; height:14px; } .choice-card { padding:20px 14px; } .choice-card .card-icon { font-size:32px; } .password-box { padding:28px 18px; } }
         .spinner { display:inline-block; animation:spin 1s linear infinite; }
@@ -230,6 +232,7 @@
         <a class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</a>
         <h1><i class="fas fa-chart-simple" style="color:#c49080;"></i> Admin Dashboard</h1>
         <p class="subhead"><i class="fas fa-lock"></i> View responses &amp; analytics <span id="syncStatus" class="sync-status synced"><i class="fas fa-check"></i> Synced</span></p>
+        <div id="configBanner" class="config-banner"><i class="fas fa-triangle-exclamation"></i> Cloud storage is not configured yet (placeholder BIN_ID / API_KEY). Responses are only saving to this browser and will NOT sync across devices. See setup instructions in the code comments.</div>
         <div id="passwordBox" class="password-box"><i class="fas fa-lock" style="font-size:40px;color:#c49080;"></i><h3 style="margin-top:10px;color:#3d2a24;font-weight:420;">Enter Password</h3><input type="password" id="adminPassword" placeholder="Enter password..." /><button onclick="checkPassword()">Unlock <i class="fas fa-arrow-right"></i></button><div id="passwordError" class="password-error"></div></div>
         <div id="dashboardData" style="display:none;">
             <div class="dashboard-grid" id="statsGrid"><div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">Total Responses</div></div><div class="stat-box"><div class="num" id="indCount">0</div><div class="label">Individuals</div></div><div class="stat-box"><div class="num" id="orgCount">0</div><div class="label">Organizations</div></div></div>
@@ -251,42 +254,46 @@
 
 <script>
     // ========== CLOUD STORAGE USING JSONBIN.IO ==========
-    // Using a public JSONBin.io bin for cross-device sync
-    // You can create your own free bin at jsonbin.io and replace the BIN_ID and API_KEY
-    
-    const BIN_ID = '67d8c8f08a456b79668c2bcd'; // Your bin ID
-    const API_KEY = '$2a$10$fBzXlH5xQYzXlH5xQYzXlH5xQYzXlH5xQYzXlH'; // Your API key
+    // >>> SETUP REQUIRED <<<
+    // 1. Go to https://jsonbin.io and create a free account.
+    // 2. Click "Create Bin", paste this as the initial content: {"responses": []}
+    // 3. Copy the Bin ID shown in the URL/dashboard and paste it into BIN_ID below.
+    // 4. Go to Account -> API Keys, copy your X-Master-Key, and paste it into API_KEY below.
+    // Until you do this, the app runs in "offline mode" and each browser/device
+    // only stores its own responses locally - they will NOT be shared across devices.
+    const BIN_ID = '6a67f25cf5f4af5e29ca849c';
+    const API_KEY = '$2a$10$f0jX.UKXYSxT/w/2Ke6cP.LrJBmdxlBV.iDYOfa3sPjo4erG509eS';
+    const IS_CONFIGURED = BIN_ID && API_KEY && !BIN_ID.startsWith('REPLACE_') && !API_KEY.startsWith('REPLACE_');
     const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
-    
+
     let allResponses = [];
     let charts = {};
+    let lastCloudSaveOk = true;
 
     // ========== CLOUD FUNCTIONS ==========
     async function loadFromCloud() {
+        if (!IS_CONFIGURED) {
+            setSyncStatus('error', 'Not configured');
+            document.getElementById('configBanner').classList.add('show');
+            const local = localStorage.getItem('surveyResponses');
+            allResponses = local ? JSON.parse(local) : [];
+            return allResponses;
+        }
+        document.getElementById('configBanner').classList.remove('show');
         try {
-            document.getElementById('syncStatus').className = 'sync-status syncing';
-            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
-            
-            const response = await fetch(BIN_URL, {
+            setSyncStatus('syncing', 'Syncing...');
+            const response = await fetch(BIN_URL + '/latest', {
                 headers: { 'X-Master-Key': API_KEY }
             });
-            
-            if (!response.ok) throw new Error('Failed to load data');
+            if (!response.ok) throw new Error('Failed to load data (' + response.status + ')');
             const data = await response.json();
             allResponses = data.record?.responses || [];
-            
-            // Also save to localStorage as backup
             localStorage.setItem('surveyResponses', JSON.stringify(allResponses));
-            
-            document.getElementById('syncStatus').className = 'sync-status synced';
-            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-check"></i> Synced';
+            setSyncStatus('synced', 'Synced');
             return allResponses;
         } catch (error) {
             console.error('Load error:', error);
-            document.getElementById('syncStatus').className = 'sync-status error';
-            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Offline mode';
-            
-            // Fallback to localStorage
+            setSyncStatus('error', 'Offline mode');
             const local = localStorage.getItem('surveyResponses');
             allResponses = local ? JSON.parse(local) : [];
             return allResponses;
@@ -294,10 +301,13 @@
     }
 
     async function saveToCloud(responses) {
+        if (!IS_CONFIGURED) {
+            localStorage.setItem('surveyResponses', JSON.stringify(responses));
+            setSyncStatus('error', 'Not configured');
+            return false;
+        }
         try {
-            document.getElementById('syncStatus').className = 'sync-status syncing';
-            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
-            
+            setSyncStatus('syncing', 'Saving...');
             const response = await fetch(BIN_URL, {
                 method: 'PUT',
                 headers: {
@@ -306,30 +316,34 @@
                 },
                 body: JSON.stringify({ responses: responses })
             });
-            
-            if (!response.ok) throw new Error('Failed to save data');
-            
-            // Update localStorage
+            if (!response.ok) throw new Error('Failed to save data (' + response.status + ')');
             localStorage.setItem('surveyResponses', JSON.stringify(responses));
-            
-            document.getElementById('syncStatus').className = 'sync-status synced';
-            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-check"></i> Synced';
+            setSyncStatus('synced', 'Synced');
             return true;
         } catch (error) {
             console.error('Save error:', error);
-            document.getElementById('syncStatus').className = 'sync-status error';
-            document.getElementById('syncStatus').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Offline mode';
-            
-            // Still save to localStorage
+            setSyncStatus('error', 'Offline mode');
             localStorage.setItem('surveyResponses', JSON.stringify(responses));
             return false;
         }
     }
 
+    function setSyncStatus(cls, label) {
+        const el = document.getElementById('syncStatus');
+        if (!el) return;
+        el.className = 'sync-status ' + cls;
+        const icon = cls === 'synced' ? 'fa-check' : (cls === 'syncing' ? 'fa-spinner fa-spin' : 'fa-triangle-exclamation');
+        el.innerHTML = `<i class="fas ${icon}"></i> ${label}`;
+    }
+
     async function syncAndRefresh() {
         await loadFromCloud();
         refreshDashboard();
-        Swal.fire({ icon: 'success', title: 'Synced!', text: 'Data synchronized across devices.', confirmButtonColor: '#c49080', timer: 1500 });
+        if (IS_CONFIGURED) {
+            Swal.fire({ icon: 'success', title: 'Synced!', text: 'Data synchronized across devices.', confirmButtonColor: '#c49080', timer: 1500 });
+        } else {
+            Swal.fire({ icon: 'warning', title: 'Not configured', text: 'Cloud storage is not set up yet, so this dashboard is only showing responses submitted on this device.', confirmButtonColor: '#c49080' });
+        }
     }
 
     // ========== PAGE NAVIGATION ==========
@@ -507,24 +521,29 @@
             btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
 
             const formData = new FormData(this);
-            const submission = { timestamp: new Date().toLocaleString(), survey_type: surveyType };
+            const submission = { id: Date.now() + '-' + Math.random().toString(36).slice(2,8), timestamp: new Date().toLocaleString(), survey_type: surveyType };
             for (let [key, val] of formData.entries()) {
                 if (key === 's_devices' || key === 'e_devices' || key === 'e_industry') { if (!submission[key]) submission[key] = []; submission[key].push(val); }
                 else { submission[key] = val; }
             }
 
-            // Get current data from cloud
+            // Fetch the latest data right before writing, to minimize (not eliminate)
+            // the chance of overwriting a submission made by someone else moments earlier.
             const currentData = await loadFromCloud();
             currentData.push(submission);
             allResponses = currentData;
-            
-            // Save to cloud
-            await saveToCloud(currentData);
+
+            const ok = await saveToCloud(currentData);
 
             this.style.display = 'none';
             document.getElementById(thankId).style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            Swal.fire({ icon: 'success', title: 'Thank You!', text: 'Response recorded and synced to cloud.', confirmButtonColor: '#c49080', timer: 2500, timerProgressBar: true });
+
+            if (ok) {
+                Swal.fire({ icon: 'success', title: 'Thank You!', text: 'Response recorded and synced to cloud.', confirmButtonColor: '#c49080', timer: 2500, timerProgressBar: true });
+            } else {
+                Swal.fire({ icon: 'warning', title: 'Saved on this device only', text: 'We could not reach the cloud, so this response has NOT synced yet. Please tell the survey admin, or open this page again later on the same device to retry.', confirmButtonColor: '#c49080' });
+            }
             btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit';
         });
     }
